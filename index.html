@@ -83,4 +83,436 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);bo
 textarea{min-height:76px;resize:vertical}
 .row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
 .btn{
-  border:0;background
+  border:0;background:var(--ac);color:#fff;padding:10px 16px;
+  border-radius:10px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px
+}
+.btn:disabled{opacity:0.55;cursor:not-allowed}
+.btn.sec{background:var(--sf);color:var(--tx);border:1px solid var(--bd)}
+.btn.te{background:var(--te);color:#fff}
+.lnk{border:0;background:none;color:var(--ac);padding:4px 8px;cursor:pointer;font-weight:600}.lnk.dg{color:var(--dg)}
+.msg{background:var(--ac2);color:var(--tx);border:1px solid var(--bd);padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:14px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.w{font-size:18px}
+.badge{font-size:12px;background:var(--te2);color:var(--te);padding:3px 9px;border-radius:999px;font-weight:700}
+.en{color:var(--mu);margin-top:6px}.vi{margin-top:4px;font-weight:600}
+.ex{margin-top:8px;padding-left:12px;border-left:3px solid var(--ac);color:var(--mu);white-space:pre-line}
+.act{margin-top:8px;text-align:right}
+.empty,.info{color:var(--mu);text-align:center;padding:16px 0}
+.form{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:16px}
+.form>*{margin-bottom:10px}.form h2{font-size:18px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{background:var(--sf);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.tile.open{grid-column:1/-1;border-color:var(--te)}
+.tb{width:100%;border:0;background:none;padding:18px 12px;font-weight:700;font-size:17px;cursor:pointer;min-height:68px}
+.det{padding:0 16px 16px;text-align:left}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mu);font-size:14px;margin-bottom:10px;flex-wrap:wrap}
+.qprompt{font-size:21px;font-weight:800;margin:8px 0 14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.ok{border-color:var(--ok);background:var(--ok2);color:var(--ok)}
+.opt.no{border-color:var(--dg);background:var(--ac2);color:var(--dg)}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.ai-box{background:var(--sf);border:1px dashed var(--te);border-radius:16px;padding:18px;margin-top:16px}
+.ai-preview-item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px;border-bottom:1px solid var(--bd);font-size:14px}
+.ai-preview-item:last-child{border-bottom:0}
+</style></head>
+<body>
+<div class="wm" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-left">
+      <div class="logo-mini">VOCAB<span>STUDIO</span></div>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button type="button" class="tab on" data-t="1">Danh sách</button>
+        <button type="button" class="tab" data-t="2">Random từ</button>
+        <button type="button" class="tab" data-t="3">Tạo quiz</button>
+        <button type="button" class="tab" data-t="4">Thêm từ</button>
+      </nav>
+    </div>
+    <div class="brand-right" aria-label="YUHA">YUHA</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="hero-kicker">KHO TỪ VỰNG CÁ NHÂN · ĐỒNG BỘ SUPABASE</div>
+      <h1>VOCAB<br>NOTEBOOK</h1>
+      <p class="hero-sub">Học từ vựng, luyện random flashcard, tạo quiz trắc nghiệm và nạp từ mới nhanh chóng.</p>
+      <div class="hero-actions">
+        <button type="button" id="heroAdd" class="btn">Thêm từ ngay →</button>
+        <button type="button" id="heroQuiz" class="btn sec">Luyện quiz</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-badge">YUHA EDITION</div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div id="stWords" class="stat-num">0</div>
+          <div class="stat-lbl">Tổng từ vựng</div>
+        </div>
+        <div class="stat-box">
+          <div id="stCats" class="stat-num">0</div>
+          <div class="stat-lbl">Chủ đề</div>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <span>Sẵn sàng ôn tập mỗi ngày</span>
+        <span class="chip-yuha">YUHA</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="msg" class="msg" hidden></div>
+
+  <section id="p1">
+    <div class="row">
+      <input id="q" type="search" placeholder="Tìm từ, nghĩa, ví dụ…">
+      <select id="fc"></select>
+    </div>
+    <div class="row" style="align-items:center">
+      <button type="button" id="goAdd" class="btn">+ Thêm từ</button>
+      <button type="button" id="exp" class="btn sec">Xuất JSON</button>
+      <label class="btn sec" style="cursor:pointer">Nhập JSON<input id="imp" type="file" accept=".json,application/json" hidden></label>
+      <span id="count" class="info" style="padding:0;text-align:right"></span>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="p2" hidden>
+    <div class="row">
+      <select id="rc"></select>
+      <button type="button" id="rb" class="btn">🎲 Random 15 từ</button>
+    </div>
+    <div id="rinfo" class="info">Chọn chủ đề và bấm “Random 15 từ” để luyện nhanh.</div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="p3" hidden>
+    <div class="row">
+      <select id="qc"></select>
+      <select id="qm">
+        <option value="w2m">Từ → Chọn nghĩa</option>
+        <option value="m2w">Nghĩa → Chọn từ</option>
+      </select>
+      <button type="button" id="qb" class="btn">📝 Tạo quiz</button>
+    </div>
+    <div id="qinfo" class="info">Chọn chủ đề và bấm “Tạo quiz” để bắt đầu (cần ít nhất 4 từ có nghĩa).</div>
+    <div id="qbox"></div>
+  </section>
+
+  <section id="p4" hidden>
+    <div id="form" class="form">
+      <h2 id="fh">Thêm từ mới</h2>
+      <input id="cat" list="cats" placeholder="Mục / chủ đề (vd: IELTS Environment)">
+      <datalist id="cats"></datalist>
+      <input id="word" placeholder="Từ / cụm / cấu trúc (vd: mitigate impact)">
+      <input id="en" placeholder="Nghĩa tiếng Anh / cách dùng">
+      <input id="vi" placeholder="Nghĩa tiếng Việt">
+      <textarea id="ex" placeholder="Ví dụ (có thể nhiều dòng)"></textarea>
+      <div class="row">
+        <button type="button" id="save" class="btn">Lưu từ vựng</button>
+        <button type="button" id="cancel" class="btn sec">Xoá trắng / Huỷ</button>
+      </div>
+    </div>
+
+    <div class="ai-box">
+      <h2 style="margin:0 0 8px;font-size:18px">✨ Thêm từ tự động bằng AI từ file</h2>
+      <p class="info" style="text-align:left;padding:0 0 10px">
+        Chọn file văn bản/danh sách (<code>.txt</code>, <code>.csv</code>, <code>.md</code>, <code>.json</code>) để AI trích xuất từ vựng, nghĩa Anh/Việt và ví dụ rồi lưu thẳng vào Supabase.
+      </p>
+      <div class="row">
+        <input id="aiKey" type="password" placeholder="Gemini API Key (lưu cục bộ trên trình duyệt này)">
+        <input id="aiDefaultCat" list="cats" placeholder="Chủ đề mặc định nếu file không ghi">
+      </div>
+      <div class="row" style="align-items:center">
+        <input id="aiFile" type="file" accept=".txt,.csv,.md,.json,.tsv,text/*">
+        <button type="button" id="aiExtract" class="btn te">Phân tích file với AI</button>
+      </div>
+      <div id="aiStatus" class="info" style="text-align:left;padding:6px 0"></div>
+      <div id="aiPreview"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+window.addEventListener('error', e => {
+  const m = document.querySelector('#msg');
+  if (m) { m.hidden = false; m.textContent = 'Lỗi script: ' + (e.message || 'không rõ'); }
+});
+
+const CATS=["Khác"];
+let words=[],col=null,editId=null,quizItems=[],quizIdx=0,quizScore=0,quizAnswered=false,aiDrafts=[];
+const $=s=>document.querySelector(s);
+function h(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function msg(t){const m=$('#msg');if(!m)return;m.textContent=t;m.hidden=!t}
+
+function syncCats(){
+  const cs=[...new Set(words.map(w=>w.cat).filter(Boolean))];
+  $('#stWords').textContent=words.length;
+  $('#stCats').textContent=cs.length;
+  ['#fc','#rc','#qc'].forEach(s=>{
+    const el=$(s),v=el.value;
+    el.replaceChildren(new Option('Tất cả mục',''));
+    cs.forEach(c=>el.append(new Option(c,c)));
+    el.value=cs.includes(v)?v:'';
+  });
+  $('#cats').replaceChildren(...cs.map(c=>new Option(c,c)));
+}
+
+function switchTab(t){
+  const key=String(t);
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===key));
+  $('#p1').hidden=key!=='1';
+  $('#p2').hidden=key!=='2';
+  $('#p3').hidden=key!=='3';
+  $('#p4').hidden=key!=='4';
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.t==='4'&&!editId)openForm(null,false);
+  switchTab(b.dataset.t);
+}));
+$('#heroAdd').addEventListener('click',()=>openForm(null,true));
+$('#heroQuiz').addEventListener('click',()=>switchTab('3'));
+$('#goAdd').addEventListener('click',()=>openForm(null,true));
+
+function renderList(){
+  const q=$('#q').value.trim().toLowerCase(),c=$('#fc').value,box=$('#list');
+  box.replaceChildren();
+  const rows=words.filter(w=>(!c||w.cat===c)&&(!q||[w.word,w.en,w.vi,w.ex].join(' ').toLowerCase().includes(q)));
+  $('#count').textContent=rows.length+'/'+words.length+' mục';
+  if(!rows.length){box.append(h('p','empty',words.length?'Không có kết quả.':'Chưa có từ nào. Bấm “Thêm từ” để bắt đầu.'));return}
+  rows.forEach(w=>{
+    const card=h('article','card'),top=h('div','top');
+    top.append(h('span','badge',w.cat||CATS[0]),h('strong','w',w.word));card.append(top);
+    if(w.en)card.append(h('div','en',w.en));
+    if(w.vi)card.append(h('div','vi',w.vi));
+    if(w.ex)card.append(h('div','ex',w.ex));
+    const act=h('div','act'),e=h('button','lnk','Sửa'),d=h('button','lnk dg','Xoá');
+    e.type='button';d.type='button';
+    e.onclick=()=>openForm(w,true);
+    d.onclick=()=>{
+      if(d.dataset.s){col.doc(w.id).delete().catch(()=>msg('Không xoá được.'))}
+      else{d.dataset.s=1;d.textContent='Bấm lại để xoá';setTimeout(()=>{delete d.dataset.s;d.textContent='Xoá'},3000)}
+    };
+    act.append(e,d);card.append(act);box.append(card);
+  });
+}
+
+function openForm(w,goTab=true){
+  editId=w?w.id:null;
+  $('#fh').textContent=w?'Sửa mục':'Thêm từ mới';
+  $('#cat').value=w?(w.cat||''):($('#fc').value||'');
+  ['word','en','vi','ex'].forEach(k=>$('#'+k).value=w?(w[k]||''):'');
+  if(goTab)switchTab('4');
+  $('#word').focus();
+}
+$('#cancel').addEventListener('click',()=>{
+  const wasEdit=!!editId;
+  openForm(null,false);
+  if(wasEdit)switchTab('1');
+});
+$('#save').addEventListener('click',async()=>{
+  const d={
+    cat:$('#cat').value.trim()||CATS[0],
+    word:$('#word').value.trim(),
+    en:$('#en').value.trim(),
+    vi:$('#vi').value.trim(),
+    ex:$('#ex').value.trim()
+  };
+  if(!d.word){$('#word').focus();return}
+  try{
+    if(!col)throw new Error('Chưa khởi tạo kết nối Supabase');
+    if(editId)await col.doc(editId).update(d);
+    else await col.add({...d,ts:Date.now()});
+    openForm(null,false);msg('');switchTab('1');
+  }catch(e){msg('Không lưu được: '+(e.message||e))}
+});
+$('#q').addEventListener('input',renderList);
+$('#fc').addEventListener('change',renderList);
+
+$('#rb').addEventListener('click',()=>{
+  const c=$('#rc').value,pool=words.filter(w=>!c||w.cat===c),g=$('#grid');
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const pick=pool.slice(0,15);g.replaceChildren();
+  $('#rinfo').textContent=pick.length?pick.length+' từ · bấm vào ô để xem nghĩa':'Chưa có từ nào để random.';
+  pick.forEach(w=>{
+    const t=h('div','tile'),b=h('button','tb',w.word),dt=h('div','det');b.type='button';dt.hidden=true;
+    dt.append(h('span','badge',w.cat||CATS[0]));
+    if(w.vi)dt.append(h('div','vi',w.vi));
+    if(w.en)dt.append(h('div','en',w.en));
+    if(w.ex)dt.append(h('div','ex',w.ex));
+    b.onclick=()=>{dt.hidden=!dt.hidden;t.classList.toggle('open',!dt.hidden)};
+    t.append(b,dt);g.append(t);
+  });
+});
+
+function shuffle(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+function getMeaning(w){return [w.vi,w.en].filter(Boolean).join(' — ')}
+function renderQuizQuestion(){
+  const box=$('#qbox');box.replaceChildren();
+  if(!quizItems.length)return;
+  if(quizIdx>=quizItems.length){
+    const c=h('div','card');
+    c.append(h('div','qprompt','Hoàn thành quiz!'),h('div','vi','Điểm của bạn: '+quizScore+' / '+quizItems.length));
+    const again=h('button','btn','Làm lại quiz này');again.type='button';again.style.marginTop='12px';again.onclick=()=>$('#qb').click();
+    c.append(again);box.append(c);return;
+  }
+  quizAnswered=false;
+  const item=quizItems[quizIdx],card=h('div','card'),meta=h('div','qmeta');
+  meta.append(h('span',null,'Câu '+(quizIdx+1)+'/'+quizItems.length),h('span',null,'Điểm: '+quizScore));
+  card.append(meta,h('span','badge',item.cat||CATS[0]),h('div','qprompt',item.prompt));
+  const opts=h('div','opts');
+  item.options.forEach(optText=>{
+    const btn=h('button','opt',optText);btn.type='button';
+    btn.onclick=()=>{
+      if(quizAnswered)return;quizAnswered=true;
+      const isRight=optText===item.answer;if(isRight)quizScore++;
+      opts.querySelectorAll('button').forEach(b=>{
+        b.disabled=true;
+        if(b.textContent===item.answer)b.classList.add('ok');
+        else if(b===btn)b.classList.add('no');
+      });
+      const foot=h('div','qfoot');
+      foot.append(h('span','vi',isRight?'Chính xác!':'Chưa đúng — đáp án: '+item.answer));
+      const next=h('button','btn',quizIdx+1<quizItems.length?'Câu tiếp theo':'Xem kết quả');next.type='button';
+      next.onclick=()=>{quizIdx++;renderQuizQuestion()};
+      foot.append(next);card.append(foot);
+    };
+    opts.append(btn);
+  });
+  card.append(opts);box.append(card);
+}
+$('#qb').addEventListener('click',()=>{
+  const c=$('#qc').value,mode=$('#qm').value;
+  const pool=words.filter(w=>(!c||w.cat===c)&&w.word&&getMeaning(w));
+  if(pool.length<4){
+    $('#qbox').replaceChildren();
+    $('#qinfo').textContent='Cần ít nhất 4 từ có nghĩa trong phạm vi đã chọn để tạo trắc nghiệm 4 đáp án.';
+    return;
+  }
+  const picked=shuffle(pool).slice(0,Math.min(10,pool.length));
+  quizItems=picked.map(target=>{
+    const distractors=shuffle(pool.filter(x=>x.id!==target.id)).slice(0,3);
+    return mode==='w2m'
+      ?{cat:target.cat,prompt:target.word,answer:getMeaning(target),options:shuffle([getMeaning(target),...distractors.map(getMeaning)])}
+      :{cat:target.cat,prompt:getMeaning(target),answer:target.word,options:shuffle([target.word,...distractors.map(x=>x.word)])};
+  });
+  quizIdx=0;quizScore=0;
+  $('#qinfo').textContent='Đã tạo '+quizItems.length+' câu hỏi.';
+  renderQuizQuestion();
+});
+
+const AI_KEY_STORAGE='yuha_gemini_api_key';
+$('#aiKey').value=localStorage.getItem(AI_KEY_STORAGE)||'';
+$('#aiKey').addEventListener('input',()=>$('#aiKey').value.trim()?localStorage.setItem(AI_KEY_STORAGE,$('#aiKey').value.trim()):localStorage.removeItem(AI_KEY_STORAGE));
+
+function renderAiPreview(){
+  const box=$('#aiPreview');box.replaceChildren();
+  if(!aiDrafts.length)return;
+  const info=h('div','info','Đã trích xuất '+aiDrafts.length+' mục:');
+  info.style.textAlign='left';box.append(info);
+  aiDrafts.forEach((item,idx)=>{
+    const row=h('div','ai-preview-item'),left=h('div');
+    left.append(h('strong',null,item.word),h('span','badge',' '+item.cat),h('div','en',[item.vi,item.en].filter(Boolean).join(' · ')));
+    const rm=h('button','lnk dg','Bỏ');rm.type='button';
+    rm.onclick=()=>{aiDrafts.splice(idx,1);renderAiPreview()};
+    row.append(left,rm);box.append(row);
+  });
+  const saveAll=h('button','btn','Lưu '+aiDrafts.length+' từ lên Supabase');saveAll.type='button';saveAll.style.marginTop='12px';
+  saveAll.onclick=async()=>{
+    try{
+      if(!col)throw new Error('Chưa kết nối Supabase');
+      const now=Date.now();
+      const rows=aiDrafts.map((w,i)=>({id:newId(),cat:w.cat||CATS[0],word:w.word,en:w.en||'',vi:w.vi||'',ex:w.ex||'',ts:now-i}));
+      await api('',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(rows)});
+      await load();aiDrafts=[];renderAiPreview();
+      $('#aiStatus').textContent='Đã lưu thành công lên Supabase!';switchTab('1');
+    }catch(e){$('#aiStatus').textContent='Lỗi khi lưu lên Supabase: '+(e.message||e)}
+  };
+  box.append(saveAll);
+}
+
+$('#aiExtract').addEventListener('click',async()=>{
+  const key=$('#aiKey').value.trim(),file=$('#aiFile').files[0],defCat=$('#aiDefaultCat').value.trim()||CATS[0];
+  if(!key){$('#aiStatus').textContent='Vui lòng nhập Gemini API Key.';return}
+  if(!file){$('#aiStatus').textContent='Vui lòng chọn một file trước.';return}
+  $('#aiExtract').disabled=true;$('#aiStatus').textContent='Đang đọc file và gửi cho AI phân tích…';
+  try{
+    const text=(await file.text()).slice(0,25000);
+    const prompt='Trích xuất các từ vựng, cụm từ hoặc cấu trúc từ nội dung sau thành JSON array thuần túy (không markdown). Mỗi phần tử gồm: {"cat": string, "word": string, "en": string, "vi": string, "ex": string}. Nếu không có chủ đề riêng thì dùng "'+defCat+'". Nội dung:\n'+text;
+    const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key),{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+    });
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    const raw=(data.candidates?.[0]?.content?.parts?.[0]?.text||'').replace(/```json|```/gi,'').trim();
+    const parsed=JSON.parse(raw);
+    if(!Array.isArray(parsed))throw new Error('Dữ liệu AI trả về không phải danh sách');
+    aiDrafts=parsed.filter(x=>x&&x.word).map(x=>({
+      cat:String(x.cat||defCat).trim()||defCat,word:String(x.word).trim(),
+      en:String(x.en||'').trim(),vi:String(x.vi||'').trim(),ex:String(x.ex||'').trim()
+    }));
+    $('#aiStatus').textContent=aiDrafts.length?'Kiểm tra danh sách bên dưới rồi bấm Lưu:':'Không tìm thấy từ vựng nào trong file.';
+    renderAiPreview();
+  }catch(err){$('#aiStatus').textContent='Không phân tích được file: '+(err.message||err)}
+  finally{$('#aiExtract').disabled=false}
+});
+
+const SUPABASE_URL='https://qihdhtiubxkvbnxwmvhf.supabase.co';
+const SUPABASE_KEY='sb_publishable_LSkuaEdYkevXxiD2e7kmGg_8Dd-bY8c';
+let store=[];
+const H={apikey:SUPABASE_KEY,'Content-Type':'application/json'};
+if(SUPABASE_KEY.indexOf('eyJ')===0)H.Authorization='Bearer '+SUPABASE_KEY;
+const api=async(path,opt={})=>{
+  const r=await fetch(SUPABASE_URL+'/rest/v1/words'+path,{...opt,headers:{...H,...(opt.headers||{})}});
+  if(!r.ok)throw new Error('Supabase HTTP '+r.status);
+  const t=await r.text();return t?JSON.parse(t):null;
+};
+const newId=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const eq=id=>'?id=eq.'+encodeURIComponent(id);
+function refresh(){words=store.slice().sort((a,b)=>b.ts-a.ts);syncCats();renderList()}
+async function load(){
+  try{store=await api('?select=*&order=ts.desc&limit=5000');msg('');refresh()}
+  catch(e){msg('Không tải được dữ liệu Supabase ('+(e.message||e)+'). Bạn vẫn có thể chuyển tab hoặc xem lỗi chi tiết ở F12 -> Console.');refresh()}
+}
+col={
+  doc:id=>({
+    delete:async()=>{await api(eq(id),{method:'DELETE'});await load()},
+    update:async d=>{await api(eq(id),{method:'PATCH',body:JSON.stringify(d)});await load()}
+  }),
+  add:async d=>{await api('',{method:'POST',body:JSON.stringify({id:newId(),...d})});await load()}
+};
+$('#exp').addEventListener('click',()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(store,null,1)],{type:'application/json'}));
+  a.download='vocab-backup.json';a.click();
+});
+$('#imp').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());if(!Array.isArray(d))throw 0;
+    const have=new Set(store.map(w=>(w.word||'').toLowerCase())),b=Date.now(),rows=[];
+    d.forEach((w,i)=>{
+      if(!w||!w.word)return;
+      if(!w.id&&have.has(String(w.word).toLowerCase()))return;
+      have.add(String(w.word).toLowerCase());
+      rows.push({id:w.id||newId(),cat:w.cat||CATS[0],word:String(w.word),en:w.en||'',vi:w.vi||'',ex:w.ex||'',ts:w.ts||(b-i)});
+    });
+    if(rows.length)await api('',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows)});
+    await load();msg('Đã nhập '+rows.length+' mục.');
+  }catch(x){msg('File không hợp lệ hoặc không lưu được.')}
+  e.target.value='';
+});
+
+syncCats();
+renderList();
+load();
+setInterval(load,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+</script></body></html>
