@@ -25,18 +25,13 @@ body{
   font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;min-height:100vh;overflow-x:hidden
 }
-
-/* Watermark "yuha" chìm */
 .wm{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;display:grid;place-items:center;user-select:none}
 .wm::before{
   content:"yuha";font-size:clamp(80px,20vw,200px);font-weight:900;
   letter-spacing:0.18em;text-transform:lowercase;color:var(--tx);
   opacity:0.03;transform:rotate(-24deg);white-space:nowrap
 }
-
 .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 20px 48px}
-
-/* Top bar giống ảnh mẫu */
 .topbar{
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:16px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap
@@ -44,22 +39,18 @@ body{
 .brand-left{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .logo-mini{font-weight:900;font-size:15px;letter-spacing:0.06em;line-height:1.1;text-transform:uppercase}
 .logo-mini span{display:block;color:var(--ac);font-size:12px;letter-spacing:0.14em}
-
 .nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .tab{
   border:0;background:none;color:var(--tx);padding:8px 14px;border-radius:999px;
-  font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:.15s
+  font:inherit;font-size:15px;font-weight:600;cursor:pointer
 }
 .tab:hover{background:var(--sf)}
 .tab.on{background:var(--ac);color:#fff}
-
 .brand-right{
   font-weight:900;font-size:22px;letter-spacing:0.14em;
   color:var(--tx);text-transform:uppercase;padding:4px 10px;
   border-radius:8px;border:1.5px solid var(--bd);background:var(--sf)
 }
-
-/* Hero 2 cột giống ảnh mẫu */
 .hero{
   display:grid;grid-template-columns:1.15fr 0.85fr;gap:28px;
   align-items:center;padding:28px 0 24px;border-bottom:1px solid var(--bd);margin-bottom:24px
@@ -73,10 +64,9 @@ body{
 .hero h1{margin:0;font-size:clamp(34px,6vw,58px);line-height:1.05;font-weight:900;letter-spacing:-0.02em}
 .hero-sub{margin:12px 0 18px;font-size:18px;font-weight:600;color:var(--mu)}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
-
 .hero-card{
   background:var(--te);color:#fff;border-radius:28px;padding:28px;
-  position:relative;min-height:220px;display:flex;flex-direction:column;justify-content:space-between
+  min-height:220px;display:flex;flex-direction:column;justify-content:space-between
 }
 .hero-badge{
   align-self:flex-end;background:var(--ac);color:#fff;font-weight:800;
@@ -88,291 +78,9 @@ body{
 .stat-lbl{font-size:13px;opacity:0.9;margin-top:4px}
 .hero-foot{margin-top:16px;font-size:14px;opacity:0.92;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .chip-yuha{background:#fff;color:var(--te);font-weight:900;letter-spacing:0.12em;padding:4px 10px;border-radius:999px;font-size:12px}
-
-/* Controls & cards */
 input,select,textarea,button{font:inherit;color:var(--tx)}
 input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
 textarea{min-height:76px;resize:vertical}
 .row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
 .btn{
-  border:0;background:var(--ac);color:#fff;padding:10px 16px;
-  border-radius:10px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px
-}
-.btn:disabled{opacity:0.55;cursor:not-allowed}
-.btn.sec{background:var(--sf);color:var(--tx);border:1px solid var(--bd)}
-.btn.te{background:var(--te);color:#fff}
-.lnk{border:0;background:none;color:var(--ac);padding:4px 8px;cursor:pointer;font-weight:600}.lnk.dg{color:var(--dg)}
-
-.msg{background:var(--ac2);color:var(--tx);border:1px solid var(--bd);padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:14px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
-.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.w{font-size:18px}
-.badge{font-size:12px;background:var(--te2);color:var(--te);padding:3px 9px;border-radius:999px;font-weight:700}
-.en{color:var(--mu);margin-top:6px}.vi{margin-top:4px;font-weight:600}
-.ex{margin-top:8px;padding-left:12px;border-left:3px solid var(--ac);color:var(--mu);white-space:pre-line}
-.act{margin-top:8px;text-align:right}
-.empty,.info{color:var(--mu);text-align:center;padding:16px 0}
-.form{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:16px}
-.form>*{margin-bottom:10px}.form h2{font-size:18px;margin:0 0 10px}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.tile{background:var(--sf);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
-.tile.open{grid-column:1/-1;border-color:var(--te)}
-.tb{width:100%;border:0;background:none;padding:18px 12px;font-weight:700;font-size:17px;cursor:pointer;min-height:68px}
-.det{padding:0 16px 16px;text-align:left}
-
-.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mu);font-size:14px;margin-bottom:10px;flex-wrap:wrap}
-.qprompt{font-size:21px;font-weight:800;margin:8px 0 14px}
-.opts{display:grid;gap:8px}
-.opt{text-align:left;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:600}
-.opt:hover:not(:disabled){border-color:var(--ac)}
-.opt.ok{border-color:var(--ok);background:var(--ok2);color:var(--ok)}
-.opt.no{border-color:var(--dg);background:var(--ac2);color:var(--dg)}
-.qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-
-.ai-box{background:var(--sf);border:1px dashed var(--te);border-radius:16px;padding:18px;margin-top:16px}
-.ai-preview-item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px;border-bottom:1px solid var(--bd);font-size:14px}
-.ai-preview-item:last-child{border-bottom:0}
-</style></head>
-<body>
-<div class="wm" aria-hidden="true"></div>
-
-<div class="wrap">
-  <header class="topbar">
-    <div class="brand-left">
-      <div class="logo-mini">VOCAB<span>STUDIO</span></div>
-      <nav class="nav" aria-label="Điều hướng chính">
-        <button class="tab on" data-t="1">Danh sách</button>
-        <button class="tab" data-t="2">Random từ</button>
-        <button class="tab" data-t="3">Tạo quiz</button>
-        <button class="tab" data-t="4">Thêm từ</button>
-      </nav>
-    </div>
-    <div class="brand-right" aria-label="YUHA">YUHA</div>
-  </header>
-
-  <section class="hero">
-    <div>
-      <div class="hero-kicker">KHO TỪ VỰNG CÁ NHÂN · ĐỒNG BỘ SUPABASE</div>
-      <h1>VOCAB<br>NOTEBOOK</h1>
-      <p class="hero-sub">Học từ vựng, luyện random flashcard, tạo quiz trắc nghiệm và nạp từ mới nhanh chóng.</p>
-      <div class="hero-actions">
-        <button id="heroAdd" class="btn">Thêm từ ngay →</button>
-        <button id="heroQuiz" class="btn sec">Luyện quiz</button>
-      </div>
-    </div>
-    <div class="hero-card">
-      <div class="hero-badge">YUHA EDITION</div>
-      <div class="hero-stats">
-        <div class="stat-box">
-          <div id="stWords" class="stat-num">0</div>
-          <div class="stat-lbl">Tổng từ vựng</div>
-        </div>
-        <div class="stat-box">
-          <div id="stCats" class="stat-num">0</div>
-          <div class="stat-lbl">Chủ đề</div>
-        </div>
-      </div>
-      <div class="hero-foot">
-        <span>Sẵn sàng ôn tập mỗi ngày</span>
-        <span class="chip-yuha">YUHA</span>
-      </div>
-    </div>
-  </section>
-
-  <div id="msg" class="msg" hidden></div>
-
-  <!-- 1. DANH SÁCH -->
-  <section id="p1">
-    <div class="row">
-      <input id="q" type="search" placeholder="Tìm từ, nghĩa, ví dụ…">
-      <select id="fc"></select>
-    </div>
-    <div class="row" style="align-items:center">
-      <button id="goAdd" class="btn">+ Thêm từ</button>
-      <button id="exp" class="btn sec">Xuất JSON</button>
-      <label class="btn sec" style="cursor:pointer">Nhập JSON<input id="imp" type="file" accept=".json,application/json" hidden></label>
-      <span id="count" class="info" style="padding:0;text-align:right"></span>
-    </div>
-    <div id="list"></div>
-  </section>
-
-  <!-- 2. RANDOM TỪ -->
-  <section id="p2" hidden>
-    <div class="row">
-      <select id="rc"></select>
-      <button id="rb" class="btn">🎲 Random 15 từ</button>
-    </div>
-    <div id="rinfo" class="info">Chọn chủ đề và bấm “Random 15 từ” để luyện nhanh.</div>
-    <div id="grid" class="grid"></div>
-  </section>
-
-  <!-- 3. TẠO QUIZ -->
-  <section id="p3" hidden>
-    <div class="row">
-      <select id="qc"></select>
-      <select id="qm">
-        <option value="w2m">Từ → Chọn nghĩa</option>
-        <option value="m2w">Nghĩa → Chọn từ</option>
-      </select>
-      <button id="qb" class="btn">📝 Tạo quiz</button>
-    </div>
-    <div id="qinfo" class="info">Chọn chủ đề và bấm “Tạo quiz” để bắt đầu (cần ít nhất 4 từ có nghĩa).</div>
-    <div id="qbox"></div>
-  </section>
-
-  <!-- 4. THÊM TỪ (THỦ CÔNG + AI TỪ FILE) -->
-  <section id="p4" hidden>
-    <div id="form" class="form">
-      <h2 id="fh">Thêm từ mới</h2>
-      <input id="cat" list="cats" placeholder="Mục / chủ đề (vd: IELTS Environment)">
-      <datalist id="cats"></datalist>
-      <input id="word" placeholder="Từ / cụm / cấu trúc (vd: mitigate impact)">
-      <input id="en" placeholder="Nghĩa tiếng Anh / cách dùng">
-      <input id="vi" placeholder="Nghĩa tiếng Việt">
-      <textarea id="ex" placeholder="Ví dụ (có thể nhiều dòng)"></textarea>
-      <div class="row">
-        <button id="save" class="btn">Lưu từ vựng</button>
-        <button id="cancel" class="btn sec">Xoá trắng / Huỷ</button>
-      </div>
-    </div>
-
-    <div class="ai-box">
-      <h2 style="margin:0 0 8px;font-size:18px">✨ Thêm từ tự động bằng AI từ file</h2>
-      <p class="info" style="text-align:left;padding:0 0 10px">
-        Chọn file văn bản/danh sách (<code>.txt</code>, <code>.csv</code>, <code>.md</code>, <code>.json</code>) để AI trích xuất từ vựng, nghĩa Anh/Việt và ví dụ rồi lưu thẳng vào Supabase.
-      </p>
-      <div class="row">
-        <input id="aiKey" type="password" placeholder="Gemini API Key (lưu cục bộ trên trình duyệt này)">
-        <input id="aiDefaultCat" list="cats" placeholder="Chủ đề mặc định nếu file không ghi">
-      </div>
-      <div class="row" style="align-items:center">
-        <input id="aiFile" type="file" accept=".txt,.csv,.md,.json,.tsv,text/*">
-        <button id="aiExtract" class="btn te" type="button">Phân tích file với AI</button>
-      </div>
-      <div id="aiStatus" class="info" style="text-align:left;padding:6px 0"></div>
-      <div id="aiPreview"></div>
-    </div>
-  </section>
-</div>
-
-<script>
-const CATS=["Khác"];
-let words=[],col=null,editId=null,quizItems=[],quizIdx=0,quizScore=0,quizAnswered=false,aiDrafts=[];
-const $=s=>document.querySelector(s);
-function h(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function msg(t){const m=$('#msg');m.textContent=t;m.hidden=!t}
-
-function syncCats(){
-  const cs=[...new Set(words.map(w=>w.cat).filter(Boolean))];
-  $('#stWords').textContent=words.length;
-  $('#stCats').textContent=cs.length;
-  ['#fc','#rc','#qc'].forEach(s=>{
-    const el=$(s),v=el.value;
-    el.replaceChildren(new Option('Tất cả mục',''));
-    cs.forEach(c=>el.append(new Option(c,c)));
-    el.value=cs.includes(v)?v:'';
-  });
-  $('#cats').replaceChildren(...cs.map(c=>new Option(c,c)));
-}
-syncCats();
-
-function switchTab(t){
-  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===String(t)));
-  $('#p1').hidden=t!=='1';$('#p2').hidden=t!=='2';$('#p3').hidden=t!=='3';$('#p4').hidden=t!=='4';
-}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
-  if(b.dataset.t==='4'&&!editId)openForm(null,false);
-  switchTab(b.dataset.t);
-});
-$('#heroAdd').onclick=()=>openForm(null,true);
-$('#heroQuiz').onclick=()=>switchTab('3');
-$('#goAdd').onclick=()=>openForm(null,true);
-
-function renderList(){
-  const q=$('#q').value.trim().toLowerCase(),c=$('#fc').value,box=$('#list');
-  box.replaceChildren();
-  const rows=words.filter(w=>(!c||w.cat===c)&&(!q||[w.word,w.en,w.vi,w.ex].join(' ').toLowerCase().includes(q)));
-  $('#count').textContent=rows.length+'/'+words.length+' mục';
-  if(!rows.length){box.append(h('p','empty',words.length?'Không có kết quả.':'Chưa có từ nào. Bấm “Thêm từ” để bắt đầu.'));return}
-  rows.forEach(w=>{
-    const card=h('article','card'),top=h('div','top');
-    top.append(h('span','badge',w.cat||CATS[0]),h('strong','w',w.word));card.append(top);
-    if(w.en)card.append(h('div','en',w.en));
-    if(w.vi)card.append(h('div','vi',w.vi));
-    if(w.ex)card.append(h('div','ex',w.ex));
-    const act=h('div','act'),e=h('button','lnk','Sửa'),d=h('button','lnk dg','Xoá');
-    e.onclick=()=>openForm(w,true);
-    d.onclick=()=>{
-      if(d.dataset.s){col.doc(w.id).delete().catch(()=>msg('Không xoá được.'))}
-      else{d.dataset.s=1;d.textContent='Bấm lại để xoá';setTimeout(()=>{delete d.dataset.s;d.textContent='Xoá'},3000)}
-    };
-    act.append(e,d);card.append(act);box.append(card);
-  });
-}
-
-function openForm(w,goTab=true){
-  editId=w?w.id:null;
-  $('#fh').textContent=w?'Sửa mục':'Thêm từ mới';
-  $('#cat').value=w?(w.cat\vert{}\vert{}''):($('#fc').value||'');
-  ['word','en','vi','ex'].forEach(k=>$('#'+k).value=w?(w[k]||''):'');
-  if(goTab)switchTab('4');
-  $('#word').focus();
-}
-$('#cancel').onclick=()=>{
-  const wasEdit=!!editId;
-  openForm(null,false);
-  if(wasEdit)switchTab('1');
-};
-$('#save').onclick=async()=>{
-  const d={
-    cat:$('#cat').value.trim()||CATS[0],
-    word:$('#word').value.trim(),
-    en:$('#en').value.trim(),
-    vi:$('#vi').value.trim(),
-    ex:$('#ex').value.trim()
-  };
-  if(!d.word){$('#word').focus();return}
-  try{
-    if(!col)throw 0;
-    if(editId)await col.doc(editId).update(d);
-    else await col.add({...d,ts:Date.now()});
-    openForm(null,false);msg('');switchTab('1');
-  }catch(e){msg('Không lưu được. Kiểm tra mạng và cấu hình Supabase.')}
-};
-$('#q').oninput=renderList;$('#fc').onchange=renderList;
-
-$('#rb').onclick=()=>{
-  const c=$('#rc').value,pool=words.filter(w=>!c\vert{}\vert{}w.cat===c),g=$('#grid');
-  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
-  const pick=pool.slice(0,15);g.replaceChildren();
-  $('#rinfo').textContent=pick.length?pick.length+' từ · bấm vào ô để xem nghĩa':'Chưa có từ nào để random.';
-  pick.forEach(w=>{
-    const t=h('div','tile'),b=h('button','tb',w.word),dt=h('div','det');dt.hidden=true;
-    dt.append(h('span','badge',w.cat||CATS[0]));
-    if(w.vi)dt.append(h('div','vi',w.vi));
-    if(w.en)dt.append(h('div','en',w.en));
-    if(w.ex)dt.append(h('div','ex',w.ex));
-    b.onclick=()=>{dt.hidden=!dt.hidden;t.classList.toggle('open',!dt.hidden)};
-    t.append(b,dt);g.append(t);
-  });
-};
-
-function shuffle(arr){
-  const a=arr.slice();
-  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
-  return a;
-}
-function getMeaning(w){return [w.vi,w.en].filter(Boolean).join(' — ')}
-function renderQuizQuestion(){
-  const box=$('#qbox');box.replaceChildren();
-  if(!quizItems.length)return;
-  if(quizIdx>=quizItems.length){
-    const c=h('div','card');
-    c.append(h('div','qprompt','Hoàn thành quiz!'),h('div','vi','Điểm của bạn: '+quizScore+' / '+quizItems.length));
-    const again=h('button','btn','Làm lại quiz này');again.style.marginTop='12px';again.onclick=()=>$('#qb').click();
-    c.append(again);box.append(c);return;
-  }
-  quizAnswered=false;
-  const item=quizItems[quizIdx],card=h('div','card'),meta=h('div','qmeta');
-  meta.append(h('span',null,'Câu '+(quizIdx+1)+'/'+quizItems.length),h('span',null,'Điểm: '+quizScore));
-  card
+  border:0;background
