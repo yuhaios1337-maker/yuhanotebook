@@ -156,6 +156,7 @@ textarea{min-height:76px;resize:vertical}
       <button type="button" id="goAdd" class="btn">+ Thêm từ</button>
       <button type="button" id="exp" class="btn sec">Xuất JSON</button>
       <label class="btn sec" style="cursor:pointer">Nhập JSON<input id="imp" type="file" accept=".json,application/json" hidden></label>
+      <button type="button" id="dedupe" class="btn sec">Loại bỏ từ trùng</button>
       <span id="count" class="info" style="padding:0;text-align:right"></span>
     </div>
     <div id="list"></div>
@@ -411,6 +412,48 @@ col={
   }),
   add:async d=>{await api('',{method:'POST',body:JSON.stringify({id:newId(),...d})});await load()}
 };
+
+function normWord(s){
+  return String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+}
+
+function findDuplicateIds(list){
+  const seen=new Map();
+  const dupIds=[];
+  for(const w of list){
+    const key=normWord(w.word);
+    if(!key)continue;
+    if(!seen.has(key)){
+      seen.set(key,w);
+    }else{
+      const prev=seen.get(key);
+      if((Number(w.ts)||0)>(Number(prev.ts)||0)){
+        if(prev.id!=null)dupIds.push(prev.id);
+        seen.set(key,w);
+      }else{
+        if(w.id!=null)dupIds.push(w.id);
+      }
+    }
+  }
+  return [...new Set(dupIds)];
+}
+
+$('#dedupe').addEventListener('click',async()=>{
+  const dupIds=findDuplicateIds(store);
+  if(!dupIds.length){msg('Không có từ trùng.');return}
+  try{
+    msg('Đang xoá '+dupIds.length+' từ trùng...');
+    for(let i=0;i<dupIds.length;i+=50){
+      const chunk=dupIds.slice(i,i+50).map(id=>encodeURIComponent(id)).join(',');
+      await api('?id=in.('+chunk+')',{method:'DELETE'});
+    }
+    await load();
+    msg('Đã loại bỏ '+dupIds.length+' từ trùng.');
+  }catch(e){
+    msg('Không xoá được từ trùng: '+(e.message||e));
+  }
+});
+
 $('#exp').addEventListener('click',()=>{
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(store,null,1)],{type:'application/json'}));
@@ -419,17 +462,22 @@ $('#exp').addEventListener('click',()=>{
 $('#imp').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
-    const d=JSON.parse(await f.text());if(!Array.isArray(d))throw 0;
-    const have=new Set(store.map(w=>(w.word||'').toLowerCase())),b=Date.now(),rows=[];
+    const d=JSON.parse(await f.text());if(!Array.isArray(d))throw new Error('JSON phải là một mảng [...]');
+    const have=new Set(store.map(w=>normWord(w.word))),usedIds=new Set(store.map(w=>w.id));
+    const b=Date.now(),rows=[];
     d.forEach((w,i)=>{
       if(!w||!w.word)return;
-      if(!w.id&&have.has(String(w.word).toLowerCase()))return;
-      have.add(String(w.word).toLowerCase());
-      rows.push({id:w.id||newId(),cat:w.cat||CATS[0],word:String(w.word),en:w.en||'',vi:w.vi||'',ex:w.ex||'',ts:w.ts||(b-i)});
+      const nw=normWord(w.word);
+      if(!w.id&&have.has(nw))return;
+      let rid=w.id||newId();
+      while(usedIds.has(rid))rid=newId();
+      usedIds.add(rid);
+      if(nw)have.add(nw);
+      rows.push({id:rid,cat:w.cat||CATS[0],word:String(w.word),en:w.en||'',vi:w.vi||'',ex:w.ex||'',ts:w.ts||(b-i)});
     });
     if(rows.length)await api('',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows)});
     await load();msg('Đã nhập '+rows.length+' mục.');
-  }catch(x){msg('File không hợp lệ hoặc không lưu được.')}
+  }catch(x){msg('File không hợp lệ hoặc không lưu được: '+(x.message||x))}
   e.target.value='';
 });
 
@@ -438,4 +486,4 @@ renderList();
 load();
 setInterval(load,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
-</script></body></html>
+</script></body></html>[cite: 12]
