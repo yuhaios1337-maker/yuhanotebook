@@ -123,6 +123,13 @@ textarea{min-height:76px;resize:vertical}
 .rank-3{background:#cd7f3233;border-color:#cd7f32;color:#8d5524}
 .prog-bar{height:8px;background:var(--bd);border-radius:999px;overflow:hidden;margin-bottom:12px}
 .prog-fill{height:100%;background:var(--te);transition:width .25s ease}
+.btn-mega{
+  width:100%;padding:16px 20px;font-size:18px;font-weight:900;letter-spacing:0.02em;
+  border-radius:14px;background:linear-gradient(135deg,var(--ac),#c62828);color:#fff;
+  box-shadow:0 6px 18px rgba(229,57,53,0.28);margin-bottom:14px;transition:transform .12s ease,box-shadow .12s ease
+}
+.btn-mega:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(229,57,53,0.36)}
+.btn-mega:active{transform:translateY(0)}
 </style></head>
 <body>
 <div class="wm" aria-hidden="true"></div>
@@ -230,6 +237,10 @@ textarea{min-height:76px;resize:vertical}
       <h2>🎯 Luyện Quiz Đề Cương Tiếng Anh 11 (CK1)</h2>
       <div class="row">
         <input id="dcPlayer" type="text" placeholder="Nhập tên của bạn (vd: Minh Anh 11A1)…" maxlength="40">
+      </div>
+      <button type="button" id="dcStartAll" class="btn btn-mega">🔥 LÀM TẤT CẢ ĐỀ CƯƠNG (92 CÂU — ĐÚNG THỨ TỰ GỐC)</button>
+      <div style="font-size:13px;font-weight:700;color:var(--mu);margin:4px 0 8px">Hoặc tuỳ chỉnh từng phần nhỏ bên dưới:</div>
+      <div class="row">
         <select id="dcUnit">
           <option value="ALL">Tất cả (Unit 4 + Unit 5 — 92 câu)</option>
           <option value="Unit 4: ASEAN and Vietnam">Unit 4: ASEAN and Vietnam (50 câu)</option>
@@ -813,6 +824,13 @@ function renderDcQuestion() {
 }
 
 if ($('#dcStart')) $('#dcStart').addEventListener('click', () => startDcQuiz());
+if ($('#dcStartAll')) $('#dcStartAll').addEventListener('click', () => {
+  $('#dcUnit').value = 'ALL';
+  $('#dcType').value = 'ALL';
+  $('#dcOrder').value = 'seq';
+  $('#dcNum').value = DE_CUONG_ANH11.length;
+  startDcQuiz(DE_CUONG_ANH11.slice(), 'ALL');
+});
 
 syncCats();
 renderList();
