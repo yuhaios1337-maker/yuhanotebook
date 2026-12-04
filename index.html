@@ -84,6 +84,7 @@ textarea{min-height:76px;resize:vertical}
   border-radius:10px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px
 }
 .btn.sec{background:var(--sf);color:var(--tx);border:1px solid var(--bd)}
+.btn.te{background:var(--te);color:#fff}
 .lnk{border:0;background:none;color:var(--ac);padding:4px 8px;cursor:pointer;font-weight:600}.lnk.dg{color:var(--dg)}
 
 .msg{background:var(--ac2);color:var(--tx);border:1px solid var(--bd);padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:14px}
@@ -104,13 +105,24 @@ textarea{min-height:76px;resize:vertical}
 .det{padding:0 16px 16px;text-align:left}
 
 .qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mu);font-size:14px;margin-bottom:10px;flex-wrap:wrap}
-.qprompt{font-size:21px;font-weight:800;margin:8px 0 14px}
+.qprompt{font-size:19px;font-weight:800;margin:8px 0 14px;white-space:pre-line;line-height:1.45}
 .opts{display:grid;gap:8px}
 .opt{text-align:left;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:600}
 .opt:hover:not(:disabled){border-color:var(--ac)}
 .opt.ok{border-color:var(--ok);background:var(--ok2);color:var(--ok)}
 .opt.no{border-color:var(--dg);background:var(--ac2);color:var(--dg)}
 .qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+/* Đề cương Anh 11 & Bảng xếp hạng */
+.lb-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.lb-table th,.lb-table td{padding:10px 8px;border-bottom:1px solid var(--bd);text-align:left}
+.lb-table th{color:var(--mu);font-weight:700}
+.rank-badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:800;font-size:13px;background:var(--sf);border:1px solid var(--bd)}
+.rank-1{background:#ffd70033;border-color:#d4af37;color:#b8860b}
+.rank-2{background:#c0c0c033;border-color:#9e9e9e;color:#616161}
+.rank-3{background:#cd7f3233;border-color:#cd7f32;color:#8d5524}
+.prog-bar{height:8px;background:var(--bd);border-radius:999px;overflow:hidden;margin-bottom:12px}
+.prog-fill{height:100%;background:var(--te);transition:width .25s ease}
 </style></head>
 <body>
 <div class="wm" aria-hidden="true"></div>
@@ -122,6 +134,7 @@ textarea{min-height:76px;resize:vertical}
       <button type="button" class="tab" data-t="2">Random từ</button>
       <button type="button" class="tab" data-t="3">Tạo quiz</button>
       <button type="button" class="tab" data-t="4">Thêm từ</button>
+      <button type="button" class="tab" data-t="5">Đề cương Anh 11</button>
     </nav>
     <div class="brand-right" aria-label="YUHA">YUHA</div>
   </header>
@@ -210,6 +223,62 @@ textarea{min-height:76px;resize:vertical}
       </div>
     </div>
   </section>
+
+  <!-- 5. ĐỀ CƯƠNG ANH 11 -->
+  <section id="p5" hidden>
+    <div class="form">
+      <h2>🎯 Luyện Quiz Đề Cương Tiếng Anh 11 (CK1)</h2>
+      <div class="row">
+        <input id="dcPlayer" type="text" placeholder="Nhập tên của bạn (vd: Minh Anh 11A1)…" maxlength="40">
+        <select id="dcUnit">
+          <option value="ALL">Tất cả (Unit 4 + Unit 5 — 92 câu)</option>
+          <option value="Unit 4: ASEAN and Vietnam">Unit 4: ASEAN and Vietnam (50 câu)</option>
+          <option value="Unit 5: Global Warming">Unit 5: Global Warming (42 câu)</option>
+        </select>
+      </div>
+      <div class="row">
+        <select id="dcType">
+          <option value="ALL">Tất cả dạng bài</option>
+          <option value="Phonetics">Ngữ âm (Phonetics)</option>
+          <option value="Stress">Trọng âm (Stress)</option>
+          <option value="Grammar & Vocab">Ngữ pháp & Từ vựng (Grammar & Vocab)</option>
+          <option value="Error Identification">Tìm lỗi sai (Error Identification)</option>
+          <option value="Closest Meaning">Đồng nghĩa (Closest Meaning)</option>
+          <option value="Opposite Meaning">Trái nghĩa (Opposite Meaning)</option>
+          <option value="Word Form">Dạng từ (Word Form)</option>
+        </select>
+        <div class="num-wrap">
+          <span>Số câu:</span>
+          <input id="dcNum" type="number" min="1" max="92" value="20">
+        </div>
+        <select id="dcOrder">
+          <option value="shuffle">Trộn ngẫu nhiên câu hỏi</option>
+          <option value="seq">Làm đúng thứ tự đề cương</option>
+        </select>
+        <button type="button" id="dcStart" class="btn te">🚀 Bắt đầu làm bài</button>
+      </div>
+      <div style="font-size:13px;color:var(--mu)">
+        Mẹo: Bấm <b>“Làm lại các câu sai”</b> sau khi nộp bài để thuộc nhanh phần hay nhầm. Kết quả được lưu tự động vào Bảng xếp hạng bên dưới.
+      </div>
+    </div>
+
+    <div id="dcBox"></div>
+
+    <div class="card" style="margin-top:18px">
+      <div class="top" style="justify-content:space-between">
+        <strong class="w">🏆 Bảng xếp hạng Đề Cương Anh 11</strong>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="lbFilter" style="width:auto;padding:6px 10px;font-size:13px">
+            <option value="ALL">Tất cả phạm vi</option>
+            <option value="Unit 4: ASEAN and Vietnam">Unit 4</option>
+            <option value="Unit 5: Global Warming">Unit 5</option>
+          </select>
+          <button type="button" id="lbExport" class="lnk">Xuất KQ</button>
+        </div>
+      </div>
+      <div id="dcLeaderboard"></div>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -244,6 +313,8 @@ function switchTab(t){
   $('#p2').hidden=key!=='2';
   $('#p3').hidden=key!=='3';
   $('#p4').hidden=key!=='4';
+  $('#p5').hidden=key!=='5';
+  if(key==='5')renderDcLeaderboard();
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
   if(b.dataset.t==='4'&&!editId)openForm(null,false);
@@ -400,7 +471,31 @@ const api=async(path,opt={})=>{
 };
 const newId=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const eq=id=>'?id=eq.'+encodeURIComponent(id);
-function refresh(){words=store.slice().sort((a,b)=>b.ts-a.ts);syncCats();renderList()}
+const LB_CAT='__QUIZ_LB_ANH11__';
+
+function normWord(s){return String(s||'').trim().toLowerCase().replace(/\s+/g,' ')}
+function findDuplicateIds(list){
+  const seen=new Map(),dupIds=[];
+  for(const w of list){
+    if(w.cat===LB_CAT)continue;
+    const key=normWord(w.word);
+    if(!key)continue;
+    if(!seen.has(key))seen.set(key,w);
+    else{
+      const prev=seen.get(key);
+      if((Number(w.ts)||0)>(Number(prev.ts)||0)){if(prev.id!=null)dupIds.push(prev.id);seen.set(key,w)}
+      else if(w.id!=null)dupIds.push(w.id);
+    }
+  }
+  return [...new Set(dupIds)];
+}
+
+function refresh(){
+  words=store.filter(w=>w.cat!==LB_CAT).sort((a,b)=>b.ts-a.ts);
+  syncCats();
+  renderList();
+  renderDcLeaderboard();
+}
 async function load(){
   try{store=await api('?select=*&order=ts.desc&limit=5000');msg('');refresh()}
   catch(e){msg('Không tải được dữ liệu Supabase ('+(e.message||e)+').');refresh()}
@@ -413,31 +508,6 @@ col={
   add:async d=>{await api('',{method:'POST',body:JSON.stringify({id:newId(),...d})});await load()}
 };
 
-function normWord(s){
-  return String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
-}
-
-function findDuplicateIds(list){
-  const seen=new Map();
-  const dupIds=[];
-  for(const w of list){
-    const key=normWord(w.word);
-    if(!key)continue;
-    if(!seen.has(key)){
-      seen.set(key,w);
-    }else{
-      const prev=seen.get(key);
-      if((Number(w.ts)||0)>(Number(prev.ts)||0)){
-        if(prev.id!=null)dupIds.push(prev.id);
-        seen.set(key,w);
-      }else{
-        if(w.id!=null)dupIds.push(w.id);
-      }
-    }
-  }
-  return [...new Set(dupIds)];
-}
-
 $('#dedupe').addEventListener('click',async()=>{
   const dupIds=findDuplicateIds(store);
   if(!dupIds.length){msg('Không có từ trùng.');return}
@@ -449,24 +519,22 @@ $('#dedupe').addEventListener('click',async()=>{
     }
     await load();
     msg('Đã loại bỏ '+dupIds.length+' từ trùng.');
-  }catch(e){
-    msg('Không xoá được từ trùng: '+(e.message||e));
-  }
+  }catch(e){msg('Không xoá được từ trùng: '+(e.message||e))}
 });
 
 $('#exp').addEventListener('click',()=>{
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(store,null,1)],{type:'application/json'}));
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(words,null,1)],{type:'application/json'}));
   a.download='vocab-backup.json';a.click();
 });
 $('#imp').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
-    const d=JSON.parse(await f.text());if(!Array.isArray(d))throw new Error('JSON phải là một mảng [...]');
-    const have=new Set(store.map(w=>normWord(w.word))),usedIds=new Set(store.map(w=>w.id));
+    const d=JSON.parse(await f.text());if(!Array.isArray(d))throw new Error('JSON phải là mảng [...]');
+    const have=new Set(words.map(w=>normWord(w.word))),usedIds=new Set(store.map(w=>w.id));
     const b=Date.now(),rows=[];
     d.forEach((w,i)=>{
-      if(!w||!w.word)return;
+      if(!w||!w.word||w.cat===LB_CAT)return;
       const nw=normWord(w.word);
       if(!w.id&&have.has(nw))return;
       let rid=w.id||newId();
@@ -481,9 +549,275 @@ $('#imp').addEventListener('change',async e=>{
   e.target.value='';
 });
 
+/* ================= ĐỀ CƯƠNG ANH 11 & BẢNG XẾP HẠNG ================= */
+const DE_CUONG_ANH11 = [{"id":"u4_01","unit":"Unit 4: ASEAN and Vietnam","type":"Phonetics","q":"Choose the word which has a different sound in the part underlined:\n1. A. community   B. compliment   C. contribution   D. honour","opts":["A. community","B. compliment","C. contribution","D. honour"],"ans":3},{"id":"u4_02","unit":"Unit 4: ASEAN and Vietnam","type":"Phonetics","q":"Choose the word which has a different sound in the part underlined:\n2. A. cultural   B. current   C. volunteer   D. discussion","opts":["A. cultural","B. current","C. volunteer","D. discussion"],"ans":2},{"id":"u4_03","unit":"Unit 4: ASEAN and Vietnam","type":"Phonetics","q":"Choose the word which has a different sound in the part underlined:\n3. A. propose   B. issue   C. represent   D. organise","opts":["A. propose","B. issue","C. represent","D. organise"],"ans":1},{"id":"u4_04","unit":"Unit 4: ASEAN and Vietnam","type":"Phonetics","q":"Choose the word which has a different sound in the part underlined:\n4. A. promote   B. proposal   C. politics   D. programme","opts":["A. promote","B. proposal","C. politics","D. programme"],"ans":0},{"id":"u4_05","unit":"Unit 4: ASEAN and Vietnam","type":"Phonetics","q":"Choose the word which has a different sound in the part underlined:\n5. A. represent   B. relation   C. strengthen   D. development","opts":["A. represent","B. relation","C. strengthen","D. development"],"ans":2},{"id":"u4_06","unit":"Unit 4: ASEAN and Vietnam","type":"Stress","q":"Choose the word which has a different stress pattern from the others:\n6. A. compliment   B. leadership   C. politics   D. proposal","opts":["A. compliment","B. leadership","C. politics","D. proposal"],"ans":3},{"id":"u4_07","unit":"Unit 4: ASEAN and Vietnam","type":"Stress","q":"Choose the word which has a different stress pattern from the others:\n7. A. participant   B. beneficial   C. activity   D. traditional","opts":["A. participant","B. beneficial","C. activity","D. traditional"],"ans":1},{"id":"u4_08","unit":"Unit 4: ASEAN and Vietnam","type":"Stress","q":"Choose the word which has a different stress pattern from the others:\n8. A. approve   B. welcome   C. programme   D. poster","opts":["A. approve","B. welcome","C. programme","D. poster"],"ans":0},{"id":"u4_09","unit":"Unit 4: ASEAN and Vietnam","type":"Stress","q":"Choose the word which has a different stress pattern from the others:\n9. A. equality   B. development   C. understanding   D. activity","opts":["A. equality","B. development","C. understanding","D. activity"],"ans":2},{"id":"u4_10","unit":"Unit 4: ASEAN and Vietnam","type":"Stress","q":"Choose the word which has a different stress pattern from the others:\n10. A. appreciate   B. convenient   C. opportunity   D. environment","opts":["A. appreciate","B. convenient","C. opportunity","D. environment"],"ans":2},{"id":"u4_11","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"11. _____ part in cultural exchange programs is a great way to learn about different traditions and customs.","opts":["A. Take","B. Taking","C. To take","D. Taken"],"ans":1},{"id":"u4_12","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"12. The ASEAN Youth Volunteer Program involves _____ in community service projects throughout the region.","opts":["A. participation","B. participate","C. participating","D. participates"],"ans":2},{"id":"u4_13","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"13. _____ bonds with people from different backgrounds is essential for developing a sense of community.","opts":["A. Being created","B. To creating","C. To have created","D. Creating"],"ans":3},{"id":"u4_14","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"14. One of Minh's hobbies is _____ about ASEAN civilizations, cultural heritage, and regional integration through reliable sources.","opts":["A. being learned","B. to learn","C. learns","D. learning"],"ans":3},{"id":"u4_15","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"15. Quang was upset by _____ him the truth about the revised schedule for the international exchange program.","opts":["A. our not telling","B. us to tell","C. we didn't tell","D. not to tell"],"ans":0},{"id":"u4_16","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"16. The students discussed _____ a project to promote sustainable tourism and preserve the region's cultural identity.","opts":["A. do","B. done","C. did","D. doing"],"ans":3},{"id":"u4_17","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"17. The key to strengthening relationships within ASEAN is _____ mutual respect and understanding.","opts":["A. promote","B. promoted","C. promoting","D. to promoting"],"ans":2},{"id":"u4_18","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"18. The teacher emphasized the importance _____ students with knowledge about ASEAN history.","opts":["A. of providing","B. with provide","C. to be provide","D. of provided"],"ans":0},{"id":"u4_19","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"19. Viet Nam is committed to _____ its strategic role in ASEAN by promoting regional stability and sustainable economic growth.","opts":["A. maintain","B. maintaining","C. maintained","D. maintains"],"ans":1},{"id":"u4_20","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"20. Being a member of ASEAN means _____ collective responsibility for regional prosperity and long-term development.","opts":["A. take","B. to take","C. taking","D. taken"],"ans":2},{"id":"u4_21","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"21. Our school organizes a cultural _____ with a partner school overseas to strengthen students' intercultural competence.","opts":["A. barter","B. interchange","C. swap","D. exchange"],"ans":3},{"id":"u4_22","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"22. The health clinic relies on _____ to assist healthcare professionals and support vulnerable members of the community.","opts":["A. charities","B. representatives","C. volunteers","D. individuals"],"ans":2},{"id":"u4_23","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"23. What makes you believe that you are sufficiently _____ for the position in this international non-profit organization?","opts":["A. qualified","B. famous","C. available","D. better"],"ans":0},{"id":"u4_24","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"24. The ultimate _____ of this international organization must be the preservation of the environment.","opts":["A. result","B. goal","C. object","D. attack"],"ans":1},{"id":"u4_25","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"25. Young people will have the opportunity to join in exciting discussions on the issues and _____ cultural exchange.","opts":["A. eye-popping","B. eye-catching","C. eye-rolling","D. eye-opening"],"ans":3},{"id":"u4_26","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"26. The cultural exchange program welcomed ASEAN _____ to showcase their traditional arts and crafts.","opts":["A. representatives","B. tuberculosis","C. pedestrian","D. recipe"],"ans":0},{"id":"u4_27","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"27. Attending the seminar on cultural diversity was a(n) _____ experience that challenged my perspectives.","opts":["A. strong","B. voluntary","C. eye-opening","D. liveable"],"ans":2},{"id":"u4_28","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"28. The ceremony was held to _____ the volunteers who dedicated their time to community service.","opts":["A. operate","B. honor","C. influence","D. suffer"],"ans":1},{"id":"u4_29","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"29. International conferences provide valuable opportunities for countries to strengthen their _____ and expand diplomatic cooperation.","opts":["A. relations","B. expectations","C. tradition","D. interactions"],"ans":0},{"id":"u4_30","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"30. Don't worry about who will handle the task - that's merely a side _____; our priority is to address the underlying problem effectively.","opts":["A. action","B. event","C. issue","D. problem"],"ans":2},{"id":"u4_31","unit":"Unit 4: ASEAN and Vietnam","type":"Error Identification","q":"31. Find the underlined part that needs correction:\nStudents from Viet Nam who wish applying for the ASEAN scholarship must be approved by the Ministry of Education and Training.","opts":["A. from Viet Nam","B. applying for","C. approved by","D. Ministry of"],"ans":1},{"id":"u4_32","unit":"Unit 4: ASEAN and Vietnam","type":"Error Identification","q":"32. Find the underlined part that needs correction:\nHonour ancestors is an important part of many ASEAN cultures, and traditions are passed down through generations.","opts":["A. Honour","B. part","C. passed","D. through"],"ans":0},{"id":"u4_33","unit":"Unit 4: ASEAN and Vietnam","type":"Error Identification","q":"33. Find the underlined part that needs correction:\nThe MPAC is intended allowing the AEC and enhance ASEAN's inner integration with the help of improved infrastructure development.","opts":["A. allowing","B. enhance","C. integration","D. improved"],"ans":0},{"id":"u4_34","unit":"Unit 4: ASEAN and Vietnam","type":"Error Identification","q":"34. Find the underlined part that needs correction:\nNot everybody prefers study abroad to studying in his or her home country.","opts":["A. prefers","B. study","C. studying","D. home"],"ans":1},{"id":"u4_35","unit":"Unit 4: ASEAN and Vietnam","type":"Error Identification","q":"35. Find the underlined part that needs correction:\nOrganise cultural exchange programs can help promote greater understanding and appreciation of different cultures.","opts":["A. Organise","B. exchange programs","C. promote","D. different cultures"],"ans":0},{"id":"u4_36","unit":"Unit 4: ASEAN and Vietnam","type":"Closest Meaning","q":"36. CLOSEST in meaning to 'integrate':\nASEAN organised different projects and activities to integrate its members.","opts":["A. combine","B. interest","C. separate","D. upgrade"],"ans":0},{"id":"u4_37","unit":"Unit 4: ASEAN and Vietnam","type":"Closest Meaning","q":"37. CLOSEST in meaning to 'shortcoming':\nThe major shortcoming of ASEAN as an organisation is the inability to go through many declarations, agreements, and instruments that have proliferated over the years.","opts":["A. advantage","B. benefit","C. drawback","D. success"],"ans":2},{"id":"u4_38","unit":"Unit 4: ASEAN and Vietnam","type":"Closest Meaning","q":"38. CLOSEST in meaning to 'emblem':\nThe emblem of the Association of Southeast Asian Nations was designed basing on rice - the most important crop for the Southeast Asian people.","opts":["A. banner","B. logo","C. motto","D. slogan"],"ans":1},{"id":"u4_39","unit":"Unit 4: ASEAN and Vietnam","type":"Opposite Meaning","q":"39. OPPOSITE in meaning to 'prosperity':\nThe country's continued prosperity is dependent on the opportunities and achievements of all its residents.","opts":["A. poverty","B. inflation","C. insecurity","D. wealth"],"ans":0},{"id":"u4_40","unit":"Unit 4: ASEAN and Vietnam","type":"Opposite Meaning","q":"40. OPPOSITE in meaning to 'innocence':\nThe colour white symbolises a lot of things, and one is that it represents purity and innocence.","opts":["A. cleanness","B. immorality","C. honesty","D. guiltlessness"],"ans":1},{"id":"u4_41","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"41. Word Form (STRENGTH): One of the important goals of ASEAN is to _____ the cultural exchange and economic development of its member countries.","opts":["strengthen","strength","strong","strongly"],"ans":0},{"id":"u4_42","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"42. Word Form (STABLE): International programmes should aim to enhance cooperation for peace, _____ and development.","opts":["stable","stability","stabilize","stably"],"ans":1},{"id":"u4_43","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"43. Word Form (ECONOMY): In the past years, high _____ growth has enabled Viet Nam to increase people's living standards.","opts":["economical","economic","economy","economically"],"ans":1},{"id":"u4_44","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"44. Word Form (CONSISTENT): Viet Nam is _____ a friend and reliable partner to all nations, and a responsible member of the international community.","opts":["consistent","consistency","consistently","inconsistent"],"ans":2},{"id":"u4_45","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"45. Word Form (SOLVE): That ASEAN Summit tried to find appropriate _____ to further accelerate the course of building the ASEAN Community.","opts":["solve","solvable","solutions","solving"],"ans":2},{"id":"u4_46","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"46. Word Form (PEACEFUL): Viet Nam always desires to work with its partners to build and reinforce strategic trust for _____, cooperation and development.","opts":["peaceful","peace","peacefully","peacemaker"],"ans":1},{"id":"u4_47","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"47. Word Form (REPRESENT): Viet Nam will be the _____ of ASEAN and it will help promote regional economic integration and cooperation.","opts":["represent","representation","representative","representatively"],"ans":2},{"id":"u4_48","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"48. Word Form (MAINTAIN): Regular dialogue and cooperation contribute to the _____ of peace and security in the region.","opts":["maintain","maintenance","maintained","maintaining"],"ans":1},{"id":"u4_49","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"49. Word Form (COOPERATIVE): The meetings stated the need to strengthen regional _____ in ASEAN.","opts":["cooperative","cooperate","cooperation","cooperatively"],"ans":2},{"id":"u4_50","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"50. Word Form (ASSOCIATE): His mother is an active member of our school's parent-teacher _____ and she tried to arrange activities to raise money for it.","opts":["associate","associated","association","associating"],"ans":2},{"id":"u5_01","unit":"Unit 5: Global Warming","type":"Phonetics","q":"Choose the word which has a different sound in the part underlined:\n1. A. consume   B. conserve   C. compost   D. combust","opts":["A. consume","B. conserve","C. compost","D. combust"],"ans":2},{"id":"u5_02","unit":"Unit 5: Global Warming","type":"Phonetics","q":"Choose the word which has a different sound in the part underlined:\n2. A. pollution   B. solution   C. consume   D. dumping","opts":["A. pollution","B. solution","C. consume","D. dumping"],"ans":3},{"id":"u5_03","unit":"Unit 5: Global Warming","type":"Phonetics","q":"Choose the word which has a different sound in the part underlined:\n3. A. release   B. expose   C. raise   D. devise","opts":["A. release","B. expose","C. raise","D. devise"],"ans":0},{"id":"u5_04","unit":"Unit 5: Global Warming","type":"Phonetics","q":"Choose the word which has a different sound in the part underlined:\n4. A. radiate   B. climate   C. generate   D. immigrate","opts":["A. radiate","B. climate","C. generate","D. immigrate"],"ans":1},{"id":"u5_05","unit":"Unit 5: Global Warming","type":"Phonetics","q":"Choose the word which has a different sound in the part underlined:\n5. A. destroy   B. emit   C. effect   D. expert","opts":["A. destroy","B. emit","C. effect","D. expert"],"ans":3},{"id":"u5_06","unit":"Unit 5: Global Warming","type":"Stress","q":"Choose the word which has a different stress pattern from the others:\n6. A. discuss   B. decide   C. dirty   D. between","opts":["A. discuss","B. decide","C. dirty","D. between"],"ans":2},{"id":"u5_07","unit":"Unit 5: Global Warming","type":"Stress","q":"Choose the word which has a different stress pattern from the others:\n7. A. atmosphere   B. conference   C. chemical   D. production","opts":["A. atmosphere","B. conference","C. chemical","D. production"],"ans":3},{"id":"u5_08","unit":"Unit 5: Global Warming","type":"Stress","q":"Choose the word which has a different stress pattern from the others:\n8. A. emission   B. contribute   C. argument   D. pollutant","opts":["A. emission","B. contribute","C. argument","D. pollutant"],"ans":2},{"id":"u5_09","unit":"Unit 5: Global Warming","type":"Stress","q":"Choose the word which has a different stress pattern from the others:\n9. A. responsible   B. temperature   C. environment   D. renewable","opts":["A. responsible","B. temperature","C. environment","D. renewable"],"ans":1},{"id":"u5_10","unit":"Unit 5: Global Warming","type":"Stress","q":"Choose the word which has a different stress pattern from the others:\n10. A. underground   B. neighborhood   C. separate   D. dangerous","opts":["A. underground","B. neighborhood","C. separate","D. dangerous"],"ans":0},{"id":"u5_11","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"11. _____ that Mai is interested in environmental issues, Mike bought her a book about global warming.","opts":["A. Known","B. Knowing","C. To know","D. Know"],"ans":1},{"id":"u5_12","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"12. _____ badly by soot produced by their old coal stove, they decided to switch to an electric stove.","opts":["A. Affected","B. Affecting","C. To affect","D. Affect"],"ans":0},{"id":"u5_13","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"13. The students took part in green activities, _____ more than 100 native trees in the local park.","opts":["A. plant","B. planting","C. to plant","D. planted"],"ans":1},{"id":"u5_14","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"14. _____ in open fires, rubbish and organic waste produce a great amount of black carbon.","opts":["A. Burnt","B. Burning","C. To burn","D. Burn"],"ans":0},{"id":"u5_15","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"15. When _____ down for timber or farming, trees release a significant amount of carbon dioxide into the atmosphere.","opts":["A. cut","B. cutting","C. to cut","D. having cut"],"ans":0},{"id":"u5_16","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"16. _____ extensive research on climate change and its global effects, Mike became deeply interested in environmental studies.","opts":["A. Done","B. Doing","C. To do","D. Do"],"ans":1},{"id":"u5_17","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"17. _____ widely for cooking and heating, sunlight and wind can reduce use of fossil fuels.","opts":["A. Used","B. Using","C. To use","D. Use"],"ans":0},{"id":"u5_18","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"18. _____ toxic gases into the atmosphere, factories contribute greatly to global warming.","opts":["A. Releasing","B. Released","C. Have released","D. Being released"],"ans":0},{"id":"u5_19","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"19. _____ the dark clouds gathering in the sky, Sarah is bringing an umbrella before going outside.","opts":["A. Seeing","B. Seen","C. See","D. To see"],"ans":0},{"id":"u5_20","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"20. _____ by the rapid melting of polar ice, scientists have issued urgent warnings about the future impact of global warming.","opts":["A. Concern","B. Being concerned","C. Concerned","D. Concerning"],"ans":2},{"id":"u5_21","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"21. All of the disasters resulting from _____ will continue to have a devastating effect on socio-economic development.","opts":["A. floods","B. climate change","C. ecological balance","D. carbon footprint"],"ans":1},{"id":"u5_22","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"22. As temperature rise, polar ice caps _____ faster, adding more water to oceans.","opts":["A. flow","B. transport","C. produce","D. melt"],"ans":3},{"id":"u5_23","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"23. Higher sea levels can _____ to floods.","opts":["A. create","B. become","C. lead","D. happen"],"ans":2},{"id":"u5_24","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"24. The consequence of global warming become more serious, and its negative _____ on the environment and people gets stronger.","opts":["A. impact","B. affect","C. result","D. consequence"],"ans":0},{"id":"u5_25","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"25. Viet Nam has been named among the 12 countries most _____ for climate change by the World Bank.","opts":["A. at risk","B. at danger","C. in risk","D. ready"],"ans":0},{"id":"u5_26","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"26. Renewable energy can be replaced naturally without being _____ .","opts":["A. turned into","B. cut down","C. thrown away","D. used up"],"ans":3},{"id":"u5_27","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"27. Many species are in danger of _____ because their habitats are being destroyed.","opts":["A. extinction","B. destruction","C. pollution","D. existence"],"ans":0},{"id":"u5_28","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"28. Everyone should take action to _____ global warming and protect our planet.","opts":["A. increase","B. accelerate","C. combat","D. promote"],"ans":2},{"id":"u5_29","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"29. We should reduce the use of coal, which is the dirtiest fuel and biggest _____ of CO2 emissions.","opts":["A. resource","B. source","C. origin","D. base"],"ans":1},{"id":"u5_30","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"30. Rising sea levels can lead to the _____ of coastal cities and their surrounding areas.","opts":["A. appearance","B. flooding","C. overflow","D. drought"],"ans":1},{"id":"u5_31","unit":"Unit 5: Global Warming","type":"Error Identification","q":"31. Find the underlined part that needs correction:\nForests absorb carbon dioxide from the atmosphere, to help to reduce global temperatures.","opts":["A. absorb","B. from","C. to help","D. global"],"ans":2},{"id":"u5_32","unit":"Unit 5: Global Warming","type":"Error Identification","q":"32. Find the underlined part that needs correction:\nWhen wood or coal is burnt, tiny pieces of black dust, called soot, is produced.","opts":["A. When","B. is burnt","C. called","D. is produced"],"ans":3},{"id":"u5_33","unit":"Unit 5: Global Warming","type":"Error Identification","q":"33. Find the underlined part that needs correction:\nBlack carbon contributes burning crop waste and wildfires.","opts":["A. Black","B. contributes","C. crop waste","D. wildfires"],"ans":1},{"id":"u5_34","unit":"Unit 5: Global Warming","type":"Error Identification","q":"34. Find the underlined part that needs correction:\nHer grandpa is now suffering from ill health after many years of works in the coal industry.","opts":["A. Her","B. suffering","C. after","D. works"],"ans":3},{"id":"u5_35","unit":"Unit 5: Global Warming","type":"Error Identification","q":"35. Find the underlined part that needs correction:\nGrown crops in a sustainable manner, people can help reduce the environmental impact of farming.","opts":["A. Grown","B. sustainable","C. impact","D. farming"],"ans":0},{"id":"u5_36","unit":"Unit 5: Global Warming","type":"Closest Meaning","q":"36. CLOSEST in meaning to 'released':\nGases released from vehicles and factories are harmful.","opts":["A. run out","B. flow out","C. let out","D. given off"],"ans":3},{"id":"u5_37","unit":"Unit 5: Global Warming","type":"Closest Meaning","q":"37. CLOSEST in meaning to 'cause':\nWhich human activity is the main cause of global warming nowadays?","opts":["A. result","B. consequence","C. reason","D. impact"],"ans":2},{"id":"u5_38","unit":"Unit 5: Global Warming","type":"Closest Meaning","q":"38. CLOSEST in meaning to 'vulnerable':\nMany coastal communities are now vulnerable to the effects of rising sea levels caused by global warming.","opts":["A. resistant","B. sensitive","C. immune","D. protected"],"ans":1},{"id":"u5_39","unit":"Unit 5: Global Warming","type":"Opposite Meaning","q":"39. OPPOSITE in meaning to 'adequate':\nWe all have the right to an adequate standard of living for ourselves and our families including adequate housing.","opts":["A. not enough","B. not important","C. not expensive","D. not luxurious"],"ans":0},{"id":"u5_40","unit":"Unit 5: Global Warming","type":"Opposite Meaning","q":"40. OPPOSITE in meaning to 'deforestation':\nPeople should know about the consequences of deforestation which contributes to global warming.","opts":["A. afforestation","B. modernization","C. industrialization","D. socialization"],"ans":0},{"id":"u5_41","unit":"Unit 5: Global Warming","type":"Word Form","q":"41. Word Form (POLLUTE): These heat-trapping _____ are known as greenhouse gases and their impact is called the greenhouse effect.","opts":["pollute","pollutants","pollution","polluted"],"ans":1},{"id":"u5_42","unit":"Unit 5: Global Warming","type":"Word Form","q":"42. Word Form (EMIT): The conference will require reducing global CO2 _____ by 50 percent by 2030.","opts":["emit","emitted","emissions","emitting"],"ans":2}];
+
+let dcSession = null;
+const savedPlayer = localStorage.getItem('yuha_dc_player') || '';
+if ($('#dcPlayer')) $('#dcPlayer').value = savedPlayer;
+
+function getLeaderboardRecords() {
+  const localRecords = JSON.parse(localStorage.getItem('yuha_dc_lb') || '[]');
+  const remoteRecords = store
+    .filter(w => w.cat === LB_CAT)
+    .map(w => {
+      let meta = {};
+      try { meta = JSON.parse(w.ex || '{}'); } catch {}
+      return {
+        id: w.id,
+        name: w.word || 'Ẩn danh',
+        score: Number(meta.score) || 0,
+        total: Number(meta.total) || 1,
+        pct: Number(meta.pct) || 0,
+        sec: Number(meta.sec) || 0,
+        scope: meta.scope || 'ALL',
+        ts: Number(w.ts) || 0
+      };
+    });
+  const map = new Map();
+  [...localRecords, ...remoteRecords].forEach(r => {
+    const k = r.id || (r.name + '_' + r.ts);
+    map.set(k, r);
+  });
+  return [...map.values()];
+}
+
+async function saveLeaderboardRecord(rec) {
+  const localRecords = JSON.parse(localStorage.getItem('yuha_dc_lb') || '[]');
+  localRecords.push(rec);
+  localStorage.setItem('yuha_dc_lb', JSON.stringify(localRecords.slice(-200)));
+
+  try {
+    await api('', {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        id: rec.id,
+        cat: LB_CAT,
+        word: rec.name,
+        en: rec.scope,
+        vi: rec.score + '/' + rec.total + ' (' + rec.pct + '%)',
+        ex: JSON.stringify({ score: rec.score, total: rec.total, pct: rec.pct, sec: rec.sec, scope: rec.scope }),
+        ts: rec.ts
+      })
+    });
+    await load();
+  } catch (err) {
+    console.warn('Lưu bảng xếp hạng lên Supabase chưa thành công, đã lưu trên trình duyệt:', err);
+    renderDcLeaderboard();
+  }
+}
+
+function formatDuration(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return m > 0 ? m + 'p ' + s + 's' : s + 's';
+}
+
+function renderDcLeaderboard() {
+  const box = $('#dcLeaderboard');
+  if (!box) return;
+  const filterScope = $('#lbFilter') ? $('#lbFilter').value : 'ALL';
+  let records = getLeaderboardRecords();
+  if (filterScope !== 'ALL') {
+    records = records.filter(r => r.scope === filterScope);
+  }
+  records.sort((a, b) => (b.pct - a.pct) || (b.score - a.score) || (a.sec - b.sec) || (b.ts - a.ts));
+
+  box.replaceChildren();
+  if (!records.length) {
+    box.append(h('p', 'empty', 'Chưa có lượt làm bài nào. Nhập tên và bấm “Bắt đầu làm bài” để lên bảng xếp hạng!'));
+    return;
+  }
+
+  const table = h('table', 'lb-table');
+  const thead = document.createElement('thead');
+  const trH = document.createElement('tr');
+  ['Hạng', 'Tên học sinh', 'Điểm', 'Tỷ lệ', 'Thời gian', 'Phạm vi'].forEach(txt => trH.append(h('th', null, txt)));
+  thead.append(trH);
+  table.append(thead);
+
+  const tbody = document.createElement('tbody');
+  records.slice(0, 30).forEach((r, idx) => {
+    const tr = document.createElement('tr');
+    const tdRank = document.createElement('td');
+    const badge = h('span', 'rank-badge' + (idx < 3 ? ' rank-' + (idx + 1) : ''), String(idx + 1));
+    tdRank.append(badge);
+
+    const scopeLabel = r.scope === 'ALL' ? 'Unit 4 + 5' : r.scope.replace('Unit ', 'U').split(':')[0];
+    tr.append(
+      tdRank,
+      h('td', null, r.name),
+      h('td', null, r.score + '/' + r.total),
+      h('td', null, r.pct + '%'),
+      h('td', null, formatDuration(r.sec)),
+      h('td', null, scopeLabel)
+    );
+    tbody.append(tr);
+  });
+  table.append(tbody);
+  box.append(table);
+}
+
+if ($('#lbFilter')) $('#lbFilter').addEventListener('change', renderDcLeaderboard);
+if ($('#lbExport')) $('#lbExport').addEventListener('click', () => {
+  const recs = getLeaderboardRecords();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(recs, null, 2)], { type: 'application/json' }));
+  a.download = 'bang-xep-hang-anh11.json';
+  a.click();
+});
+
+function startDcQuiz(customPool, customScopeLabel) {
+  const nameInput = $('#dcPlayer');
+  const playerName = (nameInput.value || '').trim();
+  if (!playerName) {
+    msg('Vui lòng nhập tên người làm quiz trước khi bắt đầu!');
+    nameInput.focus();
+    return;
+  }
+  msg('');
+  localStorage.setItem('yuha_dc_player', playerName);
+
+  const unitVal = $('#dcUnit').value;
+  const typeVal = $('#dcType').value;
+  const orderVal = $('#dcOrder').value;
+  const countVal = Math.max(1, Math.min(92, parseInt($('#dcNum').value, 10) || 20));
+  $('#dcNum').value = countVal;
+
+  let pool = customPool || DE_CUONG_ANH11.filter(item =>
+    (unitVal === 'ALL' || item.unit === unitVal) &&
+    (typeVal === 'ALL' || item.type === typeVal)
+  );
+
+  if (!pool.length) {
+    msg('Không có câu hỏi nào khớp với bộ lọc đã chọn.');
+    return;
+  }
+
+  if (!customPool) {
+    pool = orderVal === 'shuffle' ? shuffle(pool) : pool.slice();
+    pool = pool.slice(0, Math.min(countVal, pool.length));
+  }
+
+  dcSession = {
+    player: playerName,
+    scope: customScopeLabel || unitVal,
+    items: pool,
+    idx: 0,
+    score: 0,
+    answered: false,
+    wrongItems: [],
+    startTime: Date.now()
+  };
+  renderDcQuestion();
+}
+
+function renderDcQuestion() {
+  const box = $('#dcBox');
+  box.replaceChildren();
+  if (!dcSession) return;
+
+  const s = dcSession;
+  if (s.idx >= s.items.length) {
+    const elapsedSec = Math.max(1, Math.round((Date.now() - s.startTime) / 1000));
+    const pct = Math.round((s.score / s.items.length) * 100);
+
+    const rec = {
+      id: 'lb_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      name: s.player,
+      score: s.score,
+      total: s.items.length,
+      pct: pct,
+      sec: elapsedSec,
+      scope: s.scope,
+      ts: Date.now()
+    };
+    saveLeaderboardRecord(rec);
+
+    const card = h('div', 'card');
+    card.append(
+      h('span', 'badge', 'Hoàn thành bài luyện tập'),
+      h('div', 'qprompt', 'Chúc mừng ' + s.player + '! Điểm: ' + s.score + ' / ' + s.items.length + ' (' + pct + '%)'),
+      h('div', 'en', 'Thời gian làm bài: ' + formatDuration(elapsedSec) + ' · Kết quả đã lưu vào Bảng xếp hạng.')
+    );
+
+    const actions = h('div', 'qfoot');
+    const retryBtn = h('button', 'btn te', '🔄 Làm lượt mới');
+    retryBtn.type = 'button';
+    retryBtn.onclick = () => startDcQuiz();
+    actions.append(retryBtn);
+
+    if (s.wrongItems.length > 0) {
+      const retryWrongBtn = h('button', 'btn', '⚡ Làm lại ' + s.wrongItems.length + ' câu sai');
+      retryWrongBtn.type = 'button';
+      retryWrongBtn.onclick = () => startDcQuiz(shuffle(s.wrongItems), s.scope);
+      actions.append(retryWrongBtn);
+    }
+
+    card.append(actions);
+    box.append(card);
+    return;
+  }
+
+  s.answered = false;
+  const item = s.items[s.idx];
+  const card = h('div', 'card');
+
+  const prog = h('div', 'prog-bar');
+  const fill = h('div', 'prog-fill');
+  fill.style.width = Math.round(((s.idx) / s.items.length) * 100) + '%';
+  prog.append(fill);
+
+  const meta = h('div', 'qmeta');
+  meta.append(
+    h('span', null, 'Thí sinh: ' + s.player + ' · Câu ' + (s.idx + 1) + '/' + s.items.length),
+    h('span', null, 'Đúng: ' + s.score)
+  );
+
+  const tags = h('div', 'top');
+  tags.append(h('span', 'badge', item.unit), h('span', 'badge', item.type));
+
+  card.append(prog, meta, tags, h('div', 'qprompt', item.q));
+
+  const opts = h('div', 'opts');
+  item.opts.forEach((optText, optIdx) => {
+    const btn = h('button', 'opt', optText);
+    btn.type = 'button';
+    btn.onclick = () => {
+      if (s.answered) return;
+      s.answered = true;
+      const isRight = optIdx === item.ans;
+      if (isRight) s.score++;
+      else s.wrongItems.push(item);
+
+      opts.querySelectorAll('button').forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.ans) b.classList.add('ok');
+        else if (b === btn) b.classList.add('no');
+      });
+
+      const foot = h('div', 'qfoot');
+      foot.append(h('span', 'vi', isRight ? '✅ Chính xác!' : '❌ Chưa đúng — Đáp án: ' + item.opts[item.ans]));
+      const next = h('button', 'btn te', s.idx + 1 < s.items.length ? 'Câu tiếp theo →' : 'Nộp bài & Xem xếp hạng');
+      next.type = 'button';
+      next.onclick = () => { s.idx++; renderDcQuestion(); };
+      foot.append(next);
+      card.append(foot);
+    };
+    opts.append(btn);
+  });
+
+  card.append(opts);
+  box.append(card);
+}
+
+if ($('#dcStart')) $('#dcStart').addEventListener('click', () => startDcQuiz());
+
 syncCats();
 renderList();
+renderDcLeaderboard();
 load();
 setInterval(load,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
-</script></body></html>[cite: 12]
+</script></body></html>
