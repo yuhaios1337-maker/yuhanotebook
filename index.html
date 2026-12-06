@@ -213,25 +213,75 @@ body.quiz-focus #suLbCard{display:none!important}
 body.quiz-focus .tf-table td{font-size:16.5px;padding:14px}
 body.quiz-focus .tf-chk{width:44px;height:44px;font-size:18px}
 
-/* Chế độ tập trung khi làm quiz (phóng to câu hỏi, ẩn các phần khác) */
+/* Chế độ tập trung khi làm quiz (phóng to toàn màn hình, ẩn các phần khác) */
 body.quiz-focus .topbar,
 body.quiz-focus .hero,
 body.quiz-focus #dcSetupCard,
 body.quiz-focus #dcLbCard,
 body.quiz-focus #p3SetupCard{display:none!important}
-body.quiz-focus .wrap{max-width:860px;padding-top:18px;padding-bottom:60px}
-body.quiz-focus .card{padding:26px 24px;border-radius:22px;box-shadow:0 12px 36px rgba(0,0,0,0.08)}
-body.quiz-focus .qmeta{font-size:16px;margin-bottom:14px}
-body.quiz-focus .badge{font-size:14px;padding:5px 12px}
-body.quiz-focus .qprompt{font-size:clamp(22px,3.2vw,28px);line-height:1.6;margin:14px 0 22px}
-body.quiz-focus .opts{gap:12px}
-body.quiz-focus .opt{font-size:clamp(17px,2.2vw,20px);padding:16px 20px;border-radius:14px;border-width:1.5px}
-body.quiz-focus .qnote{font-size:15px;line-height:1.6;margin-top:16px;padding:14px 16px;background:var(--te2);color:var(--tx);border:1px solid var(--te);border-radius:12px}
-body.quiz-focus .qfoot{margin-top:20px}
-body.quiz-focus .qfoot .vi{font-size:17px}
-body.quiz-focus .qfoot .btn{padding:13px 22px;font-size:16px}
-.quiz-focus-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.quiz-focus-title{font-weight:800;font-size:15px;color:var(--mu)}
+body.quiz-focus .wrap{
+  max-width:1160px;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:20px 24px 68px;
+}
+body.quiz-focus #p3,
+body.quiz-focus #p5,
+body.quiz-focus #p6{
+  width:100%;
+}
+body.quiz-focus .card{
+  padding:34px 36px;
+  border-radius:26px;
+  box-shadow:0 16px 48px rgba(0,0,0,0.09);
+}
+body.quiz-focus .qmeta{font-size:18px;margin-bottom:16px}
+body.quiz-focus .badge{font-size:15px;padding:6px 14px}
+body.quiz-focus .qprompt{font-size:clamp(26px,3.6vw,34px);line-height:1.55;margin:16px 0 26px}
+body.quiz-focus .opts{gap:16px}
+body.quiz-focus .opt{
+  font-size:clamp(19px,2.4vw,23px);
+  padding:20px 24px;
+  min-height:78px;
+  border-radius:16px;
+  border-width:2px;
+  border-bottom-width:4px;
+}
+body.quiz-focus .opt::before{
+  width:34px;
+  height:34px;
+  font-size:15px;
+  border-radius:10px;
+}
+body.quiz-focus .qnote{font-size:16.5px;line-height:1.65;margin-top:20px;padding:16px 20px;background:var(--te2);color:var(--tx);border:1px solid var(--te);border-radius:14px}
+body.quiz-focus .qfoot{margin-top:24px}
+body.quiz-focus .qfoot .vi{font-size:18.5px}
+body.quiz-focus .qfoot .btn{padding:15px 26px;font-size:17.5px}
+@media(max-width:640px){
+  body.quiz-focus .wrap{padding:14px 14px 64px}
+  body.quiz-focus .card{padding:22px 18px;border-radius:20px}
+}
+.quiz-focus-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.quiz-focus-title{font-weight:800;font-size:16px;color:var(--mu)}
+
+/* Dòng chữ NÀ NÁ NA NA YUHA ở dưới trong Focus Mode */
+.focus-yuha-footer{
+  display:none;
+  position:fixed;
+  left:0;right:0;bottom:14px;
+  text-align:center;
+  font-weight:900;
+  font-size:clamp(14px,2vw,17px);
+  letter-spacing:0.22em;
+  color:var(--mu);
+  opacity:0.65;
+  pointer-events:none;
+  user-select:none;
+  z-index:5;
+}
+body.quiz-focus .focus-yuha-footer{display:block}
 
 /* Multi-palette themes (Đỏ-Ngọc mặc định, Xanh dương, Tím mộng mơ, Hoàng hôn cam) */
 :root[data-palette="ocean"]{
@@ -340,6 +390,7 @@ body.quiz-focus .qfoot .btn{padding:13px 22px;font-size:16px}
 </style></head>
 <body>
 <div class="wm" aria-hidden="true"></div>
+<div class="focus-yuha-footer" aria-hidden="true">NÀ NÁ NA NA YUHA</div>
 
 <div class="wrap">
   <header class="topbar">
