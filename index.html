@@ -107,7 +107,7 @@ textarea{min-height:76px;resize:vertical}
 .qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mu);font-size:14px;margin-bottom:10px;flex-wrap:wrap}
 .qprompt{font-size:19px;font-weight:800;margin:8px 0 14px;white-space:pre-line;line-height:1.55}
 .u-part{text-decoration:underline;text-decoration-thickness:1.75px;text-underline-offset:4px;color:inherit;background:none;padding:0;border-radius:0}
-.qnote{font-size:13px;color:var(--mu);margin-top:10px;padding:8px 12px;background:var(--bg);border-radius:10px;border:1px dashed var(--bd);white-space:pre-line}
+.qnote{font-size:13px;color:var(--mu);margin-top:10px;padding:8px 12px;background:var(--bg);border-radius:10px;border:1px dashed var(--bd)}
 .opts{display:grid;gap:8px}
 .opt{
   text-align:left;padding:13px 16px;
@@ -146,49 +146,7 @@ textarea{min-height:76px;resize:vertical}
 }
 .qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 
-/* Bảng tích 2 bên Đúng / Sai cho Đề cương Lịch sử */
-.passage-box{
-  background:var(--bg);border-left:4px solid var(--te);border-top:1px solid var(--bd);
-  border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);
-  padding:14px 16px;border-radius:12px;margin:10px 0 16px;
-  font-size:15.5px;line-height:1.65;white-space:pre-line;font-weight:500
-}
-.tf-table{
-  width:100%;border-collapse:separate;border-spacing:0;
-  border:1.5px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--bg)
-}
-.tf-table th{
-  background:var(--sf);padding:11px 12px;font-size:14px;font-weight:800;
-  border-bottom:1.5px solid var(--bd);text-align:left
-}
-.tf-table th.tf-col{width:76px;text-align:center;border-left:1px solid var(--bd)}
-.tf-table td{
-  padding:12px 14px;border-bottom:1px solid var(--bd);vertical-align:middle;font-size:15.5px;line-height:1.5
-}
-.tf-table tr:last-child td{border-bottom:none}
-.tf-table td.tf-cell{
-  text-align:center;border-left:1px solid var(--bd);padding:8px
-}
-.tf-check{
-  width:42px;height:42px;border-radius:11px;border:2px solid var(--bd);
-  background:var(--sf);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
-  font-size:18px;font-weight:900;color:transparent;
-  transition:all .14s ease;user-select:none
-}
-.tf-check:hover:not(:disabled){border-color:var(--te);background:var(--te2)}
-.tf-check.picked{
-  border-color:var(--te);background:var(--te);color:#fff;transform:scale(1.04)
-}
-.tf-check.ok{
-  border-color:var(--ok)!important;background:var(--ok2)!important;color:var(--ok)!important;
-  box-shadow:0 2px 10px rgba(21,115,71,0.2)
-}
-.tf-check.no{
-  border-color:var(--dg)!important;background:var(--ac2)!important;color:var(--dg)!important
-}
-.tf-check:disabled{cursor:default}
-
-/* Đề cương & Bảng xếp hạng */
+/* Đề cương Anh 11 & Bảng xếp hạng */
 .lb-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
 .lb-table th,.lb-table td{padding:10px 8px;border-bottom:1px solid var(--bd);text-align:left}
 .lb-table th{color:var(--mu);font-weight:700}
@@ -206,19 +164,66 @@ textarea{min-height:76px;resize:vertical}
 .btn-mega:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(229,57,53,0.36)}
 .btn-mega:active{transform:translateY(0)}
 
+
+/* Bảng câu hỏi Đúng / Sai (tích 2 bên Đúng / Sai) */
+.tf-table{
+  width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;
+  border:1.5px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--bg)
+}
+.tf-table th{
+  background:var(--sf);color:var(--tx);font-weight:800;font-size:14px;
+  padding:11px 12px;border-bottom:1.5px solid var(--bd);text-align:left
+}
+.tf-table th.tf-col{width:76px;text-align:center;border-left:1px solid var(--bd)}
+.tf-table td{
+  padding:12px;border-bottom:1px solid var(--bd);vertical-align:middle;line-height:1.5;font-size:15px
+}
+.tf-table tr:last-child td{border-bottom:none}
+.tf-table td.tf-cell{
+  text-align:center;border-left:1px solid var(--bd);padding:8px
+}
+.tf-chk{
+  width:38px;height:38px;border-radius:10px;border:2px solid var(--bd);border-bottom-width:3.5px;
+  background:var(--bg);color:var(--tx);font-weight:900;font-size:16px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .08s ease,background-color .15s ease,border-color .15s ease;
+  user-select:none;-webkit-tap-highlight-color:transparent
+}
+.tf-chk:not(:disabled):active{transform:translateY(2px);border-bottom-width:2px}
+.tf-chk.picked{
+  border-color:var(--te);background:var(--te2);color:var(--te)
+}
+.tf-chk.ok{
+  border-color:var(--ok)!important;background:var(--ok2)!important;color:var(--ok)!important;
+  box-shadow:0 2px 10px rgba(21,115,71,0.18)
+}
+.tf-chk.no{
+  border-color:var(--dg)!important;background:var(--ac2)!important;color:var(--dg)!important
+}
+.tf-row-ok{background:rgba(21,115,71,0.05)}
+.tf-row-no{background:rgba(198,40,40,0.05)}
+.tf-explain-list{margin-top:12px;display:grid;gap:8px}
+.tf-explain-item{
+  font-size:13.5px;padding:9px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);line-height:1.5
+}
+.tf-explain-item.ok{border-color:var(--ok);background:var(--ok2)}
+.tf-explain-item.no{border-color:var(--dg);background:var(--ac2)}
+body.quiz-focus #suSetupCard,
+body.quiz-focus #suLbCard{display:none!important}
+body.quiz-focus .tf-table td{font-size:16.5px;padding:14px}
+body.quiz-focus .tf-chk{width:44px;height:44px;font-size:18px}
+
 /* Chế độ tập trung khi làm quiz (phóng to câu hỏi, ẩn các phần khác) */
 body.quiz-focus .topbar,
 body.quiz-focus .hero,
 body.quiz-focus #dcSetupCard,
 body.quiz-focus #dcLbCard,
-body.quiz-focus #suSetupCard,
-body.quiz-focus #suLbCard,
 body.quiz-focus #p3SetupCard{display:none!important}
 body.quiz-focus .wrap{max-width:860px;padding-top:18px;padding-bottom:60px}
 body.quiz-focus .card{padding:26px 24px;border-radius:22px;box-shadow:0 12px 36px rgba(0,0,0,0.08)}
 body.quiz-focus .qmeta{font-size:16px;margin-bottom:14px}
 body.quiz-focus .badge{font-size:14px;padding:5px 12px}
-body.quiz-focus .qprompt{font-size:clamp(21px,3vw,26px);line-height:1.6;margin:14px 0 20px}
+body.quiz-focus .qprompt{font-size:clamp(22px,3.2vw,28px);line-height:1.6;margin:14px 0 22px}
 body.quiz-focus .opts{gap:12px}
 body.quiz-focus .opt{font-size:clamp(17px,2.2vw,20px);padding:16px 20px;border-radius:14px;border-width:1.5px}
 body.quiz-focus .qnote{font-size:15px;line-height:1.6;margin-top:16px;padding:14px 16px;background:var(--te2);color:var(--tx);border:1px solid var(--te);border-radius:12px}
@@ -239,7 +244,7 @@ body.quiz-focus .qfoot .btn{padding:13px 22px;font-size:16px}
       <button type="button" class="tab" data-t="3">Tạo quiz</button>
       <button type="button" class="tab" data-t="4">Thêm từ</button>
       <button type="button" class="tab" data-t="5">Đề cương Anh 11</button>
-      <button type="button" class="tab" data-t="6">Đề cương Lịch sử</button>
+      <button type="button" class="tab" data-t="6">Đề cương Sử 11</button>
     </nav>
     <div class="brand-right" aria-label="YUHA">YUHA</div>
   </header>
@@ -391,24 +396,24 @@ body.quiz-focus .qfoot .btn{padding:13px 22px;font-size:16px}
     </div>
   </section>
 
-  <!-- 6. ĐỀ CƯƠNG LỊCH SỬ 11 -->
+  <!-- 6. ĐỀ CƯƠNG SỬ 11 -->
   <section id="p6" hidden>
     <div id="suSetupCard" class="form">
-      <h2>🏛️ Luyện Quiz Đề Cương Lịch Sử 11 (HK1: 2026–2027)</h2>
+      <h2>🏛️ Luyện Quiz Đề Cương Lịch Sử 11 (CK1)</h2>
       <div class="row">
         <input id="suPlayer" type="text" placeholder="Nhập tên của bạn (vd: Đại Nghĩa 11A1)…" maxlength="40">
       </div>
-      <button type="button" id="suStartAll" class="btn btn-mega">🔥 LÀM TẤT CẢ ĐỀ CƯƠNG LỊCH SỬ (32 CÂU — ĐÚNG THỨ TỰ GỐC)</button>
-      <div style="font-size:13px;font-weight:700;color:var(--mu);margin:4px 0 8px">Hoặc tuỳ chỉnh từng phần nhỏ bên dưới:</div>
+      <button type="button" id="suStartAll" class="btn btn-mega">🔥 LÀM TẤT CẢ ĐỀ CƯƠNG SỬ 11 (30 TRẮC NGHIỆM + 2 CÂU ĐÚNG/SAI)</button>
+      <div style="font-size:13px;font-weight:700;color:var(--mu);margin:4px 0 8px">Hoặc tuỳ chỉnh từng phần bên dưới:</div>
       <div class="row">
         <select id="suPart">
-          <option value="ALL">Tất cả (Phần I Trắc nghiệm + Phần II Đúng/Sai — 32 câu)</option>
-          <option value="Phần I: Trắc nghiệm">Phần I. Câu hỏi trắc nghiệm (30 câu)</option>
-          <option value="Phần II: Đúng / Sai">Phần II. Chọn đáp án Đúng / Sai (2 câu lớn — 8 ý)</option>
+          <option value="ALL">Tất cả đề cương (30 câu Trắc nghiệm + 2 câu Đúng/Sai)</option>
+          <option value="Phần I: Trắc nghiệm nhiều lựa chọn">Phần I: Trắc nghiệm nhiều lựa chọn (30 câu)</option>
+          <option value="Phần II: Trắc nghiệm Đúng / Sai">Phần II: Trắc nghiệm Đúng / Sai (2 câu — 8 ý)</option>
         </select>
         <div class="num-wrap">
           <span>Số câu:</span>
-          <input id="suNum" type="number" min="1" max="32" value="15">
+          <input id="suNum" type="number" min="1" max="32" value="32">
         </div>
         <select id="suOrder">
           <option value="seq">Làm đúng thứ tự đề cương</option>
@@ -417,7 +422,7 @@ body.quiz-focus .qfoot .btn{padding:13px 22px;font-size:16px}
         <button type="button" id="suStart" class="btn te">🚀 Bắt đầu làm bài</button>
       </div>
       <div style="font-size:13px;color:var(--mu)">
-        Phần II hỗ trợ <b>bảng tích 2 bên Đúng / Sai</b> cho từng ý a, b, c, d. Sau khi nộp bài có thể bấm <b>“Làm lại các câu sai”</b>.
+        Phần II (Đúng / Sai) hỗ trợ <b>tích 2 cột Đúng / Sai</b> cho từng ý a, b, c, d và chấm điểm chuẩn từng ý. Kết quả lưu tự động vào Bảng xếp hạng bên dưới.
       </div>
     </div>
 
@@ -429,8 +434,8 @@ body.quiz-focus .qfoot .btn{padding:13px 22px;font-size:16px}
         <div style="display:flex;gap:8px;align-items:center">
           <select id="suLbFilter" style="width:auto;padding:6px 10px;font-size:13px">
             <option value="ALL">Tất cả phạm vi</option>
-            <option value="Phần I: Trắc nghiệm">Phần I (Trắc nghiệm)</option>
-            <option value="Phần II: Đúng / Sai">Phần II (Đúng / Sai)</option>
+            <option value="Phần I: Trắc nghiệm nhiều lựa chọn">Phần I (Trắc nghiệm)</option>
+            <option value="Phần II: Trắc nghiệm Đúng / Sai">Phần II (Đúng / Sai)</option>
           </select>
           <button type="button" id="suLbExport" class="lnk">Xuất KQ</button>
         </div>
@@ -452,7 +457,7 @@ const $=s=>document.querySelector(s);
 function h(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function formatPromptNode(cls, raw){
   const el=h('div',cls);
-  const parts=String(raw||'').split(/([u][\s\S]*?\[\/u\])/g);
+  const parts=String(raw||'').split(/(\[u\][\s\S]*?\[\/u\])/g);
   parts.forEach(p=>{
     if(!p)return;
     if(p.startsWith('[u]')&&p.endsWith('[/u]')){
@@ -464,4 +469,1086 @@ function formatPromptNode(cls, raw){
   return el;
 }
 function msg(t){const m=$('#msg');if(!m)return;m.textContent=t;m.hidden=!t}
-const CUSTOM_OK_AUDIO_SRC = "data:audio/mpeg;base64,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
+const CUSTOM_OK_AUDIO_SRC = "data:audio/mpeg;base64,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EhEkMyBaGIA4qDGAxWCNchMqnESMskFQhMeHhiiDPy/RkBhgwTIIVvv/G1////jeP5XyaZqQat0GM4ogu7IcyogniXdvZi6aiKSE2Jk4Vp/MoqwlmP/7gGT1APSlXtTrCVyoAAANIAAAARPteUesqRpgAAA0gAAABCplhUP2GMiY7i47MNMRlxv/////////43APcykucpd0YuAjajEmKU5S9nffTjOwwGtsSWGCLlIPW6NugAIVAiEHMDCiAAIh8rBKcOI42agSAY0NJpQgILxFAUgnEjUaA0b0zBwbMXElNTKmUHF4iMl5r2B04FUXctrwk9DkWrEBjiUamZ3G08NA5pFtAgqd9S/wFEDagFoNQmCQlHhoA8UmTUWNhPab0///////1/mHCxrcTyxtOanVLtTHgpkW/VsBVP3k1T/ONNteXm7T2j0cMRqLmHrWX0WBTX//////////tlQpexxsDEYihVS8PtHsEB7JCV8rysKNa+HrvdOkAAAAAAcAAiEfCgaCh1QAqKsfYaFxRMs2EtLYGLxpEeaYAjivnqKCSAkHBUHzPTUuQUWETYKDDXvjjhUoi8E6TCAgW3AMVs7A//uQZP+G94ZezTuafMgAAA0gAAABGKV3PQ3h8ugAADSAAAAECkCpTuIQ6GYkKBERhBRizAsIGBbZIed0SPovGLFrpo3zUSLV43B/BGgwf9//////+uv/547ZrcaPSB3M8lFUnavgqR4cjYpj/TyGOLUzs63NGZIUaDAjPntN/xIGGp+y///////////HUqrOFDjlGHHCO5jkIiLhDz9cZ8t7aq71z4+Xt2rI3QEAAA6UBhYMwYLNocJlUJAAqgEMH6xJzJg8wwDjANPFut1VmegLAxEVzJE0xswMKNWDleGaJSEAqACQovA2SkBoUnB07UjfkoDAJA05dQEZkS5qnESzbRaVoAkGlMiYdiEahoWF8IAD6Jint/2+//////8f6njTzZjeFNERENPuB0E6Q10YiaUe3yFvlfBZEuzoxzT7TjtiubLP/G3pXw3zrf//////////xaY7KE9VK5JAzF9iJwceSZXrmDE+X1NX7BEmc4bEAAAAAAcABF8zCxQeHG9HIMtUYUDmegphAELWItdGDhQGIJeWyWapSsV5hGkJ//uQZOMG9oReTut6evoAAA0gAAABGO13Oo3l9KgAADSAAAAETtiO1BH4RkAIEx2TBnUgwcyhUXTqXQQlwQdsglNBdNUVBe1OkwXgVUQijwTs3oBX+wqNvS7jYo7dJU0rVeCRWf509P2u////5MYv94vFzqDFzZ7GLu1KVGvQ1JOUmXEuqoVq4Wo1aR6dROS5vD1RX4m+HOsJW3bncbOs41////////jtxut5ZwFlMyu2iRDXsDD3T2E1O4M1IbpLzMKui6+NZjAAIWTj4rcoaHnDKigQEs92BJHbJSFF1sF8ZC6LeNKpLsnkTosxicCK2OrRP/DtcoIBgTi6ihyLiqBG7P7YrC0IxMnwPIjEah0vX////89j/4f1XqN0k5RgwARGBC6zNc1iklMVfOspXAjkAhClDARzIqNBN//+iKozgZRphCMFUDbSwZkTv5XwIiFAAlUprigRPQEI0wZeKgIhCtCLiV4mNuQ6RcDCWbxqGoegN2H1RAzco4jVwSCXRfZu3mkgZjwZiiVKeQEg00the16yxXbVFYcMpyvhgE/h//uQZNWA9nRezmt5e3gAAA0gAAABET1ZS6wkVagAADSAAAAEXbkMO+ePjVP///S73WNZpjPzSWeqmcJztUQmaqgXiJ/ErBI/vd5AcI7yNQ/HrHe/mqz0YHjc6xLEiPd////+5cyaLYBhg01gGWUW4A72HlJHCddRUR/oDdqYDABIQAAAAAdK04pBuVjEt0gE0xxUXFZhqlxI5yFsa3uNLyvPZLWDyFbb4O6ucog+LJo6Qhg2CH3uy97dNPygiFWrN6p2w7ligvWpvr4PNL0xp3dNfgDn/6zrVrZSdp2iPpsXiG4YyXQNi6TSXUUVHczUXk3QUUGlsZB220oxt1NSh////Uy2anXOQvlR2i6Vby06nO5ran0z8GkeoHBiyigQRBAAAKgjzN7GqjXqLOEC41YHIrAxgLIgqyKqQask+qOiSoz69ldVGLy1GiWBVl+cVQRB8nXFYniZrRDJVc4Y/kw8b7NUSkDnwm3IfM+baXev//fcWqQlcRudSUqrUOwh1iYsGI1yaLoPldzbp29aOFG5rMFmflKoNblr1a////1L//uAZOeA9VZg0msPRXgAAA0gAAABE/2BSew1fKgAADSAAAAEiKoizTN5yjLUmj0LLmpH1OGSiZ5XXsM21SNAKyAABOBa4GMBaoNNagQIkZsCErrpgRQWlpB5eCU7VrS9U9aCJ+aaRRxyCdl5W/oIBQiQPyIipg77EvGE9/25ek23Y7JSMiGAb99LBP//JyRY0BLj/vn/K4ExICAjCgagOJVJNH68LSSNHCpw4uiRNUJnc9Mn///vj7jjVoXPHWfreIZ8OxpZUM47ZBArtzK8SFJDIBAQsVnDigio1jKdO0mwZwZFCURVkS54WdZs2FGjbo3soVqGrFaR3RwR/s2pvFZy26XUei6iZywPRXreFdHSzxdKhrWhv/LE+w9uW1SjTYzJBcYeBMPCg/c8spLKExQn7l5CPDCYpmCqx5Y8xs8r//lqti7JlF9SjFJgNi1ZpySZSAugx7ZrxgmMkAAA+lJxRZa8IYYzzJWCBB//+4Bk5oD04WDT+y9dOAAADSAAAAESNYFV7LEU4AAANIAAAATU8SkLc3Co6WQwoRhBFLJX6jL183FrTAmrTck50GO1iYFowYgQBBwzc25oTa7u7IAdpsA6JmXoIf//BKHzhcPV9f1/3oyoXyPYgXj9ZSsx9FSTUvW2+eao9U4oe6OXDO9lf//19XzWwqMnw8xPyTWKS0nvuWFJ9dkt0j6BV5CKqitQQzAAAKBpx0lbYtYkmvgooMQs5F3GJUBI/oVHIiF5IPyJ4nvruZHn1ke29n7SJHGUt3DxgpwVCKBIasE8759tyBIP9mevsa5EtQMpW8//+RC+pIeo////heyRIfSxVr3siVkD91XP2ZgTFI9Hjw+niexGNpZJ5k1//8T97qqaSYxO0UKJxuoTrJMpnWGpPOm7FFTxEWQa6nr3Zs4oiABAUSr44EJkdQiE5YIXRdAZesOMKNUoFGBkwZgGKqTSOqGMXiVkwNJ4+P/7cGT0APRSXlZ7LFUqAAANIAAAARJpeVfsJXSoAAA0gAAABCrco6rdKpG4f83VXZH0rJCi36HwJJ31fnFCQquHiK+jf///9qDrgibzf/Xvf40iXFQQLgFJlhPI7jV1hvFZ9qdPoZKFnmiWb5WZ2fqe7//////K7hn+LZm2nCSLMckrHkzkzcpxTQIEZBopyjuBRTIAUrFtxk4WIaiMFbkHnCdhTonchgAdydn48iMF2kLM4zKo40Co+9LNMnsPq9+Q4v6UHGY3wYOFVyhi5Qw0qj+0urbw7UaDSPJ///2MGUYOGEN/PpybM0LBkwMBs4iFM2jIRPrpqBsH6jCbyg5eCkiV///9OqUoZGIZZRazKhzRYUYS046QUpYyvk5ZCq7SyosZGAKmql4xM2DMq26JPmGxAdJcmsr/+4Bk74D022BU+yxdOAAADSAAAAETMXVV7D0vqAAANIAAAAToAcbYviFgyFuKLFQTHYBDvUGkSIDDIkcwgvGSjzhCJR20nOI1jDx7okhXDExRs/iJ6w/mYPn//2ILQWFRQZPWvnTqPuBIBgjDAmHDH5poSRNE/VKKYwXlX0s6d////+deaVR3RCCFMqPKEemM7Qotwdt5rlVINOmZR2B0UAACjDnEJahRiGkQbomkqo4aoIfEKIDtgsYkSVTl3yos7AzLn9ceKwPuJ3I0nzTO1nGCINz5t4vAPMx+J7ZVo8V34yeviH+1V+nGiK1f53p//8XHIlFwZXdddJjGD8S2IQEExEpLteFq+VvqzncoecJhsDK7/////hP1quxBkYd2G3g/kxg/TbBSPThRVhBDwcm0tIDoQgATW5eWhCLyF5EuSGDEKDAdsBaRYVQGkUxFekQ9Ah9N6hWsItSwzlTpvQJLHaWaHCmF+9hHYv/7cGT5gPSNXlZ7DEUoAAANIAAAARINe1nsMQ+gAAA0gAAABAv1Vjsa1Lq0rVv5Q0eKh5////IuMB4VGuKVx9RUPjBdsT4sEBwjGyI1S5gdOUVKw8D9j4EJYOt6vT////mIqvHUiSECzbiouaKn2o4lFURCaeV2PKkclzggSEAAAq1L1sk1RCUyyOhWVL4AvFVFlqkzrJGkmlj0b1BQRdUckczEpb2Q1bMIG27VCzVZJpCeszwmElGK0q5jsKMeG6yR3dHpTwGAitf//3Uh6BQuUQDfUfEPxUPd0PcGloBHgcppktkAcZDaGcseKiMx7eMu1/////GG2MokzacQhxS5IiiNlMWH7YixIIKdEalg0oWrJWSBnUABDkUfIABUYKDB2ENhEAbGCsSVCjIBSBwaBLA4gYikBg7/+3Bk8wD0r17VeyxFOAAADSAAAAESIXlZ7LEUoAAANIAAAASdhN1SInLnGXu+BQQoB5dqTNp1dMPprjwayLiO83NDPHGpFj3YGYmjfv///lXgQRCAXPKFywwP1E889j6EiKHQ6AVLvVCLDHo4UqqZkxKhIcGIWKI4+TJ////+Je+W+Ig/0soP77w5EdCqw5mRAHcGC0n1uSYwR3UUQUlJwSyBzDTXG6bhIgp0JChcVTZLUKSsjbgYi40viICo+/IcLATxhw0As6c2oJMREEYLguBODyYzDVa6DmYNUgPinvRlYlMcd8luYljiCNP//5X9M+uypLEo9b79kOL0KLHlIkRafYQRZCMwb3PuVMZHZKBvSJbap53V///zfuc7g0+ZW2nu2QPXy2B6qFXPGs8bPqCxIqWtzUgN//uAZOoA9MZe1XsvQ9gAAA0gAAABEyV7V+y9D6AAADSAAAAE4QkSm3dwZJCWQPHg1EEROB5xwq4ILMgho0tELmGO2IbrolAstjlCgZYdqF11UFj2oBdyqqtD+IakfTF1alRwg1HdIVlkIqmy9zJcRId////9500VFXKkR6/9/90vKK2NE8yICZFdiiCFQNztN0J9LYI9wRZIh1diox3///+83afqu4nmb3Uob5V3ilh2WDLfQVZJ9ayl/JvUQyAWYQBAJLfCtRmBjKNDgIQyKRyy5BWFOBewSMbuISVyycyjmG3xALF9FvzBaHF6LM4Qz3RbUjtEbKBYgLN9J6y6DLW8GJEjtFlT9E5g71P//9euGUr28pPere7hl5FfY7LVDqi52Tx97xqmmbl9xfZSaGkj4ekvQo5Uf//7+oim3zT/fbHbSyOdrIHaObJStm2x7GmxLLlr5GRCFFAACWk9zbJEhSoPC9lSkmcqCFD/+4Bk9YD08l3Vey9cugAADSAAAAETeXlZ7DE2YAAANIAAAAQMIqgUkign0GUI6ybynPWfN/xd+xCYqOIwmAS5W9UJbbHXS66lKhbgVCAhO9JguUDYPKr/u+BSa+zhTUcsf34+yq8R7OC1ApexIO0qRUP5dJUyivDm4HJYx2f///+Kl2kZwOc7xBD9Rs7iktOp5Ye2UDweEc2tqJByqpNUIwYSAARpOckLRwJRWr2xyEXYa5DY9AOBhQMeRpFOwCc/pKMhmpB53yPyj4dC6Zics2ifTR26kEls980qczyjFB0XXOsKxjOttYSMmJH3jzFj8YT1jQaJ8h0Gv8R+DrYtGEkMElOEFwG5ktVDxrnt62HOArNcUXFE3/x/1PrevDikXyKJEeEs/VBgzGFwH9j4Q/VxYKD7WjNEESEIKIycQILSJGXeSLFyCa2BBGWXtQQmAsFS6ZxQydNS5/LBSgx6QR/KiYgW6mysUhxHIP/7cGT9APTQXtT7L1xIAAANIAAAARINd1nssREoAAA0gAAABNZLqi0RlcE1Ld/GbVd9pp2SDN4k/3KkfUQ37BF26VGH9M9sUUbCK7D/sSZq3tuUqj6mtJq7AaqTr1yqisomvey+2fyUn/jhb9y1RUUfb09TmT8JgmOdn6RPJD7dxVUFEBIAWmVZx0gxnSCFUEfIJDWBkrsjU6dZIaJPX5UL+0iIpQj1lXj0pt4FBgxj0OBtIy/vBaKpAN+Hrb4QYfpzQVYilkpViCNRQEaIPls9tMwHrSPb/SEIC05Rgf3ff8/y/sgekFTS+uimjuLenPH58MehMfbBClB5s4ZenUP26Wnc2YZ/lQ9RlOvarO5nVF9+0WA3VmWLIcVdHn8kW1WLLK0IAgBI29enWI3CQdJhroB+B7brijT/+3Bk8gD0vF7Vey9D6AAADSAAAAESZXtX7L1toAAANIAAAARnxKUjyItZBzSi0EO7if5txh/T4T+DYXvzmGobksx/KKxcb7v6uw8EDO7qDZdFH+k2C4s0K1EN57JIabtQv//qPfC4w3OlHY1sdoacuMC5CVMdNFCLEFh/186NmKrdguZoPtSnLJM7FpikdvQ1XebU3OVEviJxWNGJduUBkpfAk+B2ebvMXD//////YqSVtrYJRlMQTK3JwQaMCpuk1iYAB1B701TDTJNK4ZEnL6A0wkSZ4Q0Hu4GAE3Ytznk9STTWLutQTJn751ZDYe4b6CSFQbgz5rrkgiUhBDfAclEgKDQaCilJA4MB8YHpORddVQk6ELlzLGBGqG24m8bNjrvfJuYBuNJuyUg7/eVL2fIz/zn6+OYy//uAZOcA1Qde1XsvS2gAAA0gAAABE71vW+ylGygeACWEAAACbxkZM+klh5AgolfZLr3/2RBAIMP/////78l////PprXiYosRCIABRJzjIxojR4iNQoNCU/hkVG4iXQ8aFSxQlm+0XUaKd8NuLYTZxjj2cGEGaPORkCD0RRe4fJqxeTdTlJZRO0rmJfXKKEe4b+DRBtaBQSoGnCcXKgp5ba+fZ9hH9lsgfYhDdhehocQl9CiStoeIRNpDo1Q90jH6UlyZ8/rsTZJ650lCVnXwnCEOhKKEmiY70QTtx/EjYGAAEBcfyugGSFpSdDkb//+tLzIEJuMrNNj2BFSDAC6N28YAkRlkRjRJMbEcIzY9W+ODpcyoV+nZIhVV0RZD1uokVYMo2FBPB+iFnyi6IxxbEu+exOpi5ue/AjAN5JDoY2hDIckXyr6qcYED/yItvHhWBQHiAc+ot7Xl9ZTsZCiDfh5DB0OgOtDIVht/Fkz/+5Bk6ADEwmDW+y9D2g7gCoIAAAATcYdX7L0PYF0WaMwBD4D7EBLNRVnxUv11LjPGWV9KO7q45FR9ja0Eef8GwNAfEI8qI47y8EEP87DQUI8wIUKFv///b+j41hBmQzAMbUeFLgRYrKa6iVgJ3MSk2x3sBjZFvTjAaNEHtiBJTDM15LOlbspcxeGkynefFBoBGyqszKKU1xFUrHczSLTUMSQ6CfLfgpo4YCHHwfRLlotCiv4N3rmpxM0cyfY5JXeUV2Z1g4qjzLljMziJZDT3lKb3zFH9xq79yR/meK7FfIyHxB85xocxiqcCPBiecjIPdWQAEIP/////9yjvb///DVXX9QBWUgASTTmT3JRXZOglFgsmKCHOLLV4kBEJdhaaF8GUdSuaiVoiIvIp5RhZDuEyHEqWFTHhuc9orLrWdicHg91WeHE/5HF06d/0yiHOm95b/iNFrZOiRl8v9fwOn8utzn6kK7jhj4a9XXuWX4NXL/3P3v//LO/9zfL+ZN521aa35aN6gpDWSRAhf68fH/7DNdmm25HB1BhBcqMnEQT/+4Bk+YDE4lbXe09EWg/FqiEAI+CTKXdb7Ky3oDeAZsgAAAAc1KDTAL0BxCRxSc5IR0aJ9KiaKFiRUvfcLB6+TwgJg0xGI7ccNFgusz7B16w1l4zWtNnMB4mwvLEO/+2i80GDF/zc3mVTaX7PV/UCCjSx7UEZC3f18pLCWycIKQVHjxgrwErT9wNHHdmW/eMekUdx0cFL4i3q5KuIHj2GOOs8NpiEZd1WA4ZVCgqNO/FXpe/8SHuq2uWVWVZAlGzLywsGaKGnJ2Y5JnTDIouWkIIEwYQRZx2AQhhljVyAR1KbYNFZ3OxUoIuSQGgM0zzhyWU0QnOTDDdcz5zBZM3+UU1z/5bXUcJGJ228aLviIicUdKLhiVqi0kvL+qq0N2VYbF1WSEgMX2FOfqzUoQTIGV6L2hn6VApWeaVWuHQ5TQ4MdxFMyRMgwOzq68Py8OoT+Cr/ZLm2xHfG1mJLVgjjBKnEWwKtjgXQImRVYv/7gGT0APSeXlZ7L0toAAAP8AAAARPNh1nsvQ/gAAA0gAAABKRhZKZGHSqcnlPz4XJFp3YC4CWFLXAQhMfJnSQ9/4JZpzShS6Yw0pVsrmiEaKUU3LL89VRa7XdvffldR+oBO91D+ek2vRJVaizd25Id8VXx3mHOZUwSvyE5fFGwHRi7eMEeXEt8l3/FjT5h7IO5UNm1AiDpgxhIK3QTIjLeMOqa5BSLWgsnsOb+AbCkKLs7D7aCkD0iJttNS8OKAAcRBpZMK0+MjVIHANVIgUmHsngIgIUkLUVnV1UJQL/MEpKK8zgehhFCVQ3lm6tHekibyw+V2UVqKQQJNSWPnkn6iLCkbHNND0HHbESzUHV5svxBnKVcMtihZ0bUxplVmK/at9ELz/CSCkr9VfHUvI/BhN19kpcFywxXzj6zbWF2C/17hWy3EXxtf+SBCJFVmMfUc0YiApkgJ4sqJdQMBoSc4CDt2NsVq5qMmLE0//twZP8A9QhiVvspRqgAAA0gAAABFIGJWeytGqAAADSAAAAE2mjAkUUK0dLPd0os/faimcm1WSvt9Z6ujs+9NW3PlxrG7kPoHSGWJRmRblf/iWjpW1CenbIVPJ1KQciNbllq//wt5Av8i3ql7+rfBDu+WMRl0mq9979tycduVmX7c1t5uCIs6CYgWlE5M99RlFz2RRLv/uwCtYWeSsXlohiBIBgACYARF4J4kEMcZE10xjAwJQcC0gMjl2JYBIoZFiIDWft0GRkS6fbCXMlUdLQjweNIX9zw2xVkBLt8WE95VEcwc9NfnIJkqvUI3p6TroOg7lxYwWa5/j4fkkfaBIdKgQh0u5of6T/TRf/Prt8jB//EKJTWALCh2IAfVsAuvIpRpIeTkpxbjl/+9GpZ2EEvM1pR6dxBtf/7gGTnAPTgYFV7K0ZSAAANIAAAARKxhVfsrLmoAAA0gAAABCU3CoQaNrcMqICQCz50qpS/ZKgICguTl0Ag+YANJo0PHzmGfgcCFUOJ6vLnWjYsOfuL6hdnRBpwqTbhIFA0PZUdf/7c8OkdxZUoqJG9mJw0niklC900Og79/Fbir6ND9qG+sPRlUym/ZcW+NlnH1/xFEyovYolHqE5Z8qGxBPPto0NfOkemWgcaPPChMO91PX+ruKxjosf3pqKlZQITLMnBVpEE7pAePKzEBgioXaBSyso9RFJGFlR6CEW3SGj4vHRlR76kvMJbs1hqDbfvgrlj6QiJl9P7nysQNZn///k8BuDDWr2XDyw6HohKQghjz4HOULiJkjPYnUQhNdNfADkmBe/IrtOSbsxR6f+yWw0+/SRYxoD0q1mV4dw9T4GfIrzFxYNgpV2nX+mYJQTEaGiejas4piAGQp28SCB18uIDwFO6A4AatByA//uAZPKA9KZhVXssRZgAAA0gAAABE8l3Xe1haagAADSAAAAEGEbZEIQK4cdgBuilEEnmxQS9MtxD4eGpSQZCfBG3LmCcG9ncjIcZzvmKTlH/Wqf/tr/MsY6STOcVmYByO08xQ0cBOKGuPm8n874G8kiM7WIpzA6PrLDyhbtqHTTFDPm1m5gSB/MuYYlOa6ullC8yon4F+2ER4ElzTvONa+f/tu5B0Uvi+8m0Y1RyAGgovcQAhCd4cTI35JJBEgGkMopRxkalkXCwe8/0jGxoi51gLQ6TbY5zONCAikuTahs4eoRLco+sufH4afPo3Jn/OopIhbyyIF20ayElyTM7nVtlQEQS8Zx6t3ak/ir/YLEn6HPhVuXl/pNeQvf/qU4f3HYaz61iLyrDZwikh1smQHjbECdo8kRCRCqZbvXf+v/8jLJ2vv6TatPiIJqiAA0CG+AUwOU+5VXOMSR4he4nhtRYLAhCkhtCA9HiW3L/+3Bk/YD0zF5W+y9EygAADSAAAAETsX1d7L0RaAAANIAAAAQDHkce1jBAgnCUo4XqiwRkhwqP0TpzwlyE5DvA2yXe63mK4/+afooWIWiA/eTWkwN0nB9y+ljd1ny81aktvP3bUPSIedNT2jyvSSN7SQtfNdb3K18mjaUK69ztIqWfBqXI0673vpFqRdVmt1uJK+zvn+6/RTpEMiM+vqTr6pWUNCMyELEFy4FEk5tgdfAbDToiIXDfdelM8RnA5GQdiAZjYuQajnb1DZYFebKQoxK0Q018GCjSctqvW88T6mlZ1SthT7k7NN4X5Ba//tUffpkiZPX7nUydbjsnT+dQP8jyXNOz5yvT41rY0R5cbgUGqpYZy+iy2tr0/n6kOrpMVlHi9h4zYvxC7ypjlBsTU53/+ccomBe///uAZOyA9PlhVnssTZoAAA0gAAABFCWJVey9dqAAADSAAAAEI0yILIboINRAk4jKSblpAOPCZwwIYScqEMVQwIp+3b40FeiEMmQKllqeEQTFsa44K1avqAR7On/Nsh5biTz/IUyy/yelPX/1g2w+EWFrh7lVhopZctOhnnB+WafKX/Wn+hflXNEUvg+H4f3dlz90/3t31//rxlTX7bh0JrJ56GsP36XwU2/oyq8un0IvZ//NQ7RGc1C17EIVYkMQKERJxRKIoqQDQJk0tYgmaDVkoE+BJlmU5pg57h8cBTXZwqAeT6pVG2a7eITg41PclDe48omubz8A3IoS5iOk9+tqJFxAy7mLjWGm1pm9OKwPlvsIb/NP0qvcZdlJDcm4Shsmn8T7eWq//8u5cT93Sa177pHuSK/gwf2qPj6QR5oti7M+93/8w12mbLS5VuMQrMAnac2wJLbm0sRMHIGmA18yHAy2jUNFRgF3Sav/+4Bk8ID0x15Ueys/IAAADSAAAAESmYNX7L12oAAANIAAAARg46j1YQrk1V2USlw/tjeeGxUtT2G4YhMxKFFGk8ymAAMLiPkePP9NZ03DXjFWmTCRicZBajM+tFQ86iedlZvrLLZHmuxPGyxaxOVBZEWUgVVugTySmo/66lBdpQ6XZzi+eJnZDkx8ETC5hJ2OF3I3t/VcVkWW0hYzEhARBDXEkBYlshAsaxIk1QlWQyxZYPHiNcenvwRGx6GZ49cC23YlAOJb3jI0fGntwRAOxF8XgfxGt42CRgAJv2wDcGK3s8GSs///3uISsbhXIft8hjIpJmV5hk14ivUk3qTk5kqi1OepJqPtQWBsaRjFTSMQ7K5Q25r/34+OP7uWbIEoQ2/ITaEyIwwejFidpv+ppMCCPyBpkk3bUzU0MAEA1ZzbsAdOFjJsYQscYyo+Z0KaUNIX0BAIITRoRAE0Wm/LF0uw5CNjAYYbpCHJkP/7cGT+APSTXtX7EF4aAAANIAAAARKte13sxPkgAAA0gAAABMrblMx4ChTCgCyLwOou9FVIBrkYitQJjSZ3Bqv//2QIvFRCn0kTJGIOLH+HOlb2mhbUHUa/rOs2VUnzU68+TWwiciuqfA9P/oNmyiodFSkiPca3dKKIHUpg6CityCBf/4icMDvadYmzUyQAAAAE18LJg41iIixMAAWRELMcJzQqKDRUDXV6isyR5C3FDUlDnxiXwZLqZ0I6zFPVoQWHA8psOBmKaghhOQMQMlRp5CjuQ4uMnw9x////RnQ1LtsJEIYd0Ryc19n147C9i43hlKr+nt/ius71VrqepA8OCUIFw9mDdxzK1H//+MuV7mjuZq+Op/0ZMkRBsONIE7HHFCgh1///+NMHC0GBJBG05oaoIAAAWtP/+4Bk9ID09GHUey9VuAAADSAAAAETYX9V7Sy5KAAANIAAAATGhW8KinLEtAALGQWKIigZMK15F1VSAWMqmaTDs7QTT+RN+bNDTRWX0r+KquiaIQKIQoel2k10lVTPbUeZ0DIcTMpE9+04ZjIUYB9EyByPZYfFNEh4lySS202Lx6OzLar4R/dU25ryWZFk206XRE7po2lrv//jl2dPlJXdupf7v/+aaYOPxS6po1sMOpX////NrVBuUFGpZUZlMQAIEmvFLItGBYlhloSZCUMTXESgCp0MUNW9RRaYvVxqShoHfmYzSXKWvWiM686lKloMELKa23nchEyasvzq5fea9a///6/nf03TQw1Q20YE/G3XUC+dnQFx6QZ2hEVKL5hyyyRwyTPHzQg2PI5t1Elcon1kVm///8+lBAkNObNLrmGVWyT89HDQlEtVY6syZUUuv///5cv2dOrkyqlzZGVFIggN6dOsRvGXo8ioBf/7gGT8APUvYdN7L0XIAAANIAAAARPdg1HstXhoAAA0gAAABFY7JqRRYtstJUSYs1PN6z5tr1q2+tHDM7q/Hp6tf1O0jtqsYdRtlqReK4ZR06QFMq31dZ5aKRWkFaVpDlIqC2pKdh7GIiTU0Wyrd1raWeGvJCUsQmJGjVZjFGD6ef///Kn0OHbisdVzH3MdcFCn6DKWSzxWP//+/knkoOzS6XpjZWRjMBgN28RAAJkyziQlgnIAlPGH6LzR8DOEjRJsUAMGtwl/mZyF/cZNKr9mKyynqw/EU3UxVRE0PxJB1hYVlxfGRYW1pFe+zOTOoT0W0jOhGG4X2A+hNWmm/JifHRtFSmdlpndn87p7oWTkqr1ir+tZ74k4pT3//1SHV23Zw8kG6j6ng3zZlZIFZQPibGlmQlHhM0H9f/xFh44q6joah1RoZ2QwGQ5bxCAEHDmgEzCh0YOu6hZRIYBJM6iIsSf5czL2IDqVB8oO//twZP4A9QhiVHsPXbgAAA0gAAABEfmJUew1GOAAADSAAAAEMDrVYnve4Uh6VAfB0SAnIC2jswk9g8ytJzrzOTvy5aUOXTm0IU4Y3pN8+UpIX+zx+3ys8Y+JpCaCgUaAlBRBaCD40VV43/7v7fdf7DNeVnzo193aMt1I6e49QvEromh/v1s3/K+EJrk9rX6Vd6dkABFR2YENAsYzQRBKa5BgmDA66BgVWos2ENugicpOVSFeQgQ2JkJusPPlDjiKrxmtPAkLQZtLo4LshY0dTVzF91c46oovYAwjgqKwBsbbDUlhgkOOnTZV0cb+OtTR84sLIe0zdDXU2pTWbgtHq7pk2S1fMuKtjbGo8QPq5zXHjrsYfB0xUXz/E3PUGZ8F5rMqrVDoYmirsxYEJSMtQFIMcCSRsQEGlP/7gGTwAPUIYVJ7DEXaAAANIAAAARJ5g0nsMM/oAAA0gAAABO4q8QDgZfChDYadlUbnV5zVvIZJyXy242aqKLlYcnURCTnZu+AoNDLjs28i1nRJc4IS5RAiRStR3/3Dj0xfx212ntpuf12eN3QNY7Wie9cjJefZ3IbaiXRwrWppzXzd9eGm/pc5zsVnu3+bvb/P+/dTVqXQkipFhENIVCIZVu2hgHQHwF1i/S6UhDCRRRIFUCZ6fEx1ElbzSGZOnc6gLgraab4C02HeIcTVgSqREUFvQsrMEAfi9NWqXtLu5QexRTiNJzCBR0ryyOUCupuYurIO4yOttHBuHrrLmMKOQcwgDXkP36x9MOq5YRNIm5nsZZsPA+Btkj2kMOMmkFULKJrRolK+P5eLQbCjLKyNqiIRmUgtN//5WENDKga4LAiCX1Jro+gbRhKXOU1rUMpbK/2VxiUkxgzCcqLBsiITJdRlQSD8ybM3OFZM//twZPoA9JdhUXssQ8oAAA0gAAABEbF9Reww0OgAADSAAAAEArJd6MzuSzWEj6TmjMgYgYAKaxBrcH1C2BZXWbm3qk7vGcuEMTpRnED2I1plK5ZIeAI9Mi0rOhLcHHniT9MMpaOhB1HKiCOsK8tUrlaf/kUFAsJg1VmXOJmGQGOWSYEULXGSJnmDRFAqIYQRTmi8K1Glu6XzU3X66bYF/P67NiOQp5CuuaXJwsksMQEi6AYYrqiVRPF9VkWS+Rz4RmoRYQzaVMAM2actCpwskYGTjHq9eC2g3JNKj0PZm+/WDGSyGofpYlWu7s+G7zXVaKOp6T9M/aWeOm1nK+URIMX7d6lOfENWbDOvGaD4SOIIlVWQAETEkwvAJ+mINhA40hGcB0wiUfQoo0Yos5GSlMMUL/syfzlSkv/7cGT0APSyYU77D0OyAAANIAAAARIdf0HsJHPIAAA0gAAABD9auQHZKMQqSJi3crltn5w4K3HbFrd0VqzN4u5R+N31ceMrTnu5z3HrD0nui2O7LV/f7W7Q/W1KH1Mxx/6zDvWgtxCocqC13pbSqsjhBihkqUEW4nggOzgQhiJuoqPe99Mk4SjHPqV4IXZ3ZxCsm+3GBQsEZCAeK84UMMQBK0wAlcDRSvkMlEFS7JWisHafKIIKtpQ6c3kiM7ydnNNNwAN4FMnFjEUdXMXPAoOE6aI80wz06G4ZGCaOlqXUatSMUYrlB55dLexTH2GY7LzD00CsEokYnpwFvC5TJkZVzSkbXz+FW0zP5/5S7K1wvPNNuH+yyL7PlGxWoYICVpmTU4XsEHl73c1jjOqyuqtE3LMwEz0s7Bz/+4Bk6oD0rmHQewk02AAADSAAAAESGXs57DBz6AAANIAAAAQsgCmmbA2I2QBIcWBDmE9kUS5idMACoErTmj3WkRCXkppOk9McFKH9uhwo054KSnM7rb1TtVVul4IDgpq7jzHZ47gtswd9mcgWoa+/jayyl/6OLVzGq2lLWWZmH+rTywoiXfdm5Gw+IZ8hop2W/c75/fPfW92zEP+1yapMsYTPQd5PXrQWPza33bnuGi2lUleFZ1RCFHZZwQMaSAlNIAAiKSNQNAZlqdOQPCQjgSpDDiNxGwPlsRymcLDw8KxH4c6na49QTrCCkrDAwcDV9nXTg+32lS18rPMlpY8emZOWZhyhVYW1VxQm52JxctTzUodjjEfoclrUiyT2U5rJcwwsREkDL5mVY60HpAyh5nMnTepZRVutTqNmU6Y00dXAQh/EqKiE5aHWprCWOBtjMejy6pEOiKCk9LOYyHUBVonel+EKYiVSCV25iv/7cGT7gPUZXk/7L0tSAAANIAAAARMNd0nssNHoAAA0gAAABLAcduCPrbS1W5v8oS/zvg6JpFmTDTZRNITrIW4jqIGUEEgTJyINtHFireObXuGqPyFN0tWELM3Nsxu16WNMJwuLU0IeLLw3GBHIww4c1dTcYyxNBU3cnRLv4S7ghZ1aJnIks2M45jAkfigsSZjgSmGBAgOBQZ4JWUVCDzBMhog4h0UQCQyljNUOsIxQGFBmw7tFdyaUOs6AgUe6FoSdamMAPgkZH548VFTTFqptIJNPSc62YqoUNCTpE66HkOrHXbOETNKRFGzBrExVoIwsQ8mXQaUokyxqw9tZXZkRVD60g7W7NVs6ToyaIjJeG3XqXvH11tfBmjjIjW3FRuvMMPRxEFRwqYdBqsI4OB6HhogCAha0Y7H/+4Bk6AD1B2JP+wxD8AAADSAAAAES4YdB7CRxwAAANIAAAAR0zwbNKmRAFJyTQUayApojMCllHGhKPiFSsBfRuapxEZId177ShUB8wEC546QUaQKGZFQ0iGtOlkHuCp4cJ4SK7qCJW2SGTmUqQrxix6HOIMHigju7sbjXq2cuFLIJYVZxDFE8hoji6epGkCFoW48bSqetWq6VztJXM2/rnj6ioy+Up5qpSFBSPkYKmixjliY4b7scqR61Z2dGt4YQDE0lhW4fQKcQngLzwOuWMFDXMXyJKCAlDSzs8vFsMXd200oHiYDzsNSScYCzCI0HyjVs5phNlrYuYnaZfRSc0XGtgppPmeaAxYlUMvBqiXgq6bS8fel4LROeVGW2vIqT5Y2EUDnfddGMSzXd3z67/Yrz1+l9t/an/9Ho1Uy2WvSoxUDgsBkTzVEjCXwidjo2kzMRDwwAxuNukrTGY2XFQiC5esecDnAo8tTDEv/7gGTwgPTHYlB7DEPYAAANIAAAARK5fTvsJQ+IAAA0gAAABApHr1avFm5vW1d+VNV/QTX5FPWdFQgZB0NpBo2QxSRrI11EogFVVs1SJEvdss1H1lsQaaUTc05ic2Y7BBC9gjTixrP9RnH3mZBeGTVvTqPXUYUS7SgmdTvPh9YuwoD4tLtTUw8sOkTCDFmEbJQuF4XMvWppSbq4p3cwbXXHkhTJFLw1XHFmMhbAQqA1ya6cwQNtgxTX2jSxsZBHEPxIBtCQDhxnbwOIyXgl1aUfXmSLw7DI5dMVoeIXl0kXEjCZh8hTIy8p68lGIMm1AhGj8bUicqPOOiGMm3uMNrZWZ80tmW8lzYhsfWrtOvCfzvD7O78z024/+rIk+Ubr+Ec6UQR4Z03gmXzU29mRrr0mzZeWdSDvt/3JFBIgnzxnHrqA2QKkowPRGhNxDJNIciNJKdjAJuu0PUiSVLFuWLLPCzCSjdFpO5XgH+oW//twZP2A9K9iT/sJNFgAAA0gAAABEf1rQewkc+gAADSAAAAEIkirZ2GLC1PZhIyssF6T9OliLNGr0p7uFXF5vP2tFWk3vvWp0v5vW2lINrR6AyrVx9uxVdsNDnstvreXrHIp3t2a02Zlr6bF9W7/OUpB2bQ9ZdpHb+ercRUFqyyB6Bwv7ZnIdm+7TPiqFahWhVQQXpbbnKCFwxdL02LAuKiwBoEy1AmEiBhB+XggMoyrTaKMppS87TDdXo+pAVkdkhqSLZ9eBIocN0ZXO21Zi5b3pmC+Qtdo132yjFWRYwqgNloOMozjKCWrBppadxxdaUIYzdTSvWpRk6lFpYiQoFmqamnVedlmGdYnJqshftOrlDKpraqva9Y+n4ynU806ygEytGyFzTmVQm03OTOMrVYAErezfukEx//7gGT1APTAYlB7DDPYAAANIAAAARS9iT3sPYvAAAA0gAAABGSUGYQkAiA6YGVc8SEBAF+2rssRQX/xOdXK9mUwZHHak5WJ5LMGWGapxOcUE5Ja+zkY4RQz9WvmHpIQOUODYr/X1dMihdj5THHGfV2aNUTlVuKF6CDFkGNObWl7Jc1bGHI4+hV7eKx9PLMyVdK29fUuW7x9qXpDLHDSUQrx5xkYc2JRQ4jHGA4HVpZ44SiTIhaWp7ZUER2WRxMIWEMrhQNEaIMEIoIVBVJIphKCAsgtaG2TOwu6XrykgqWWP5OK5NIYMEiNcfJRGtMICmbCJslSQlW7UBAA8WlGjCsr87GDSItOLIZNQwY204VtxaK4airg37rKyBedvCJrpQwHvxnx5Rb1rfX/tvzWbtmft4a9KbNtnv03wv0a1l/nJLyHO5LF0VmeGlEBWoHEqk1ygYsVBQvWQAEBjQZdKD6RirlOBIZfVgSKy8mh//twZPqA9S9fzfsvS3IAAA0gAAABEsV1NawxEcgAADSAAAAEQQRKNVK+XcsoAkWl6i77qRda9h0Q0nTGFfpmkO6QSTSLhWOtyRFM04kROwEWp0aTAcG/Z29NTn//fDIyr61Nblwp+WQjK7fPuPctEVezmtTRs0XvgqLYkSyubN/nInlOSnUy6FmLPg0LOW7y/Y7ac+u/dCu4OFRESCd6R6bQAInoIUISRgamChbJ5Uk05K1FVI5HmrTvD2mMadzTpcBmvUv9Z+1Yr61VXQyeWNUgo/xvG5LTbL2x22aspjH0bKNkgTAmEnaEhIxG3XjZ3zbvKaledLmvtNMazfPfZv5urrxW6pnPiY2Yj/WzO4dLzS6LKkoKWyiztk7kXKZbP02L2197QSakaZVKJbDUIIwUsrGAQlAk9//7gGTnAPSSXk37CTRQAAANIAAAARKpiTXMMM8gAAA0gAAABBAlMFk6AADOS/g9lzWnYxZW405QQzGV0KyQMFQ+zGoioRGkHGyh+ervEwgVY1hpZyqxa1ZO7o7FjIJWrGKVSJlRgptv8F02YYjjCs1WjFtTWmfkugVQiZlEfYgNVygsxBXUjmECGoIFkt1P6rJuvkmd9TLphgjEdDFQ4YILupXuVu0eiIVbOqw3nzrXC7oBPZOgkGhDDCdJmynCjrU39S3Ya47SV2sggYCjyARI1kUgy9h9sB8xcKwu29CyRrqlWKWHhuEgbVoGS7ASUE6JIUTVylYW4SKBycBe2aeSgLGR9/dGiVYQmrZGI1456bm/LPjw38R/2ze1N53dnXn0Red89D+nt2e7yDoO5JW7awJ6ffw+LJVaEVUMRq/sxKJNAagCWheBxhZCXIMEERCwHHLwlvYecVlLhw2/suafH3auTJMLWSlA6joN//twZPeA9HphzWMMNFgAAA0gAAABEtF5Mawkc8gAADSAAAAEB31FNFchagM0gjjoEIakp193MMpAIVhZ55wlaCpmnXt/LGzST2yjTUyyMpFVKy5sgNJbhPUCh5HQVXFB3FjdvCIISfmQfIJNT0eSvncLqGIGQAMrQSWjWDhjkYCgugZ4SWdDO7EWC4hGoVHi8gzKYJxkjM+IgV/GaBPjBNdmKRTTEr4g3aHZxEDpsEiMM9+oQgRR79NyaEzL0TcE2hKcikoRo4kKaR5qOvQIr44mXHDvKtmEMuaOGSx6syMdJA99c9VoZaEXDnzjAjHHKxBNTj8i/mcbWORrF2FLqhslqXBpEM617dEcuQKsPS2PGLNjYPoW2OKFgl5qYZnORxNIyZFhmopUaZhJCRYC3CEF4gSZDQtkkP/7cGTvAPSeYktjKTRAAAANIAAAARJZhy/MGHPIAAA0gAAABAwVnEStQh43fchMDwMjUNL1QwD7xSDYLEJA3TliVDKrI3Im1KxbT0oI5LS8WPDyggt3nF+zE4hk336ssgxXE+s1Xv5CIuSzkSVlnLQkdlC03z9Lbb/P22czx43W+Y+SfNfps7YnlN9dsTdYQUORSRDGGlPVpUj7TU9rtFGNXfimjXBzQkI9UHBJMjASUSa5AJTRIcGJcNmq0JTk1/OnksMSp9Ym67QYeht6JNdpQ1GMC+bNyStAuSLCFYwgqK8MNvqb28ZI/UmMPlEiMocHXJ8wbRp6knOi2Zb2c49pGyqhzfJlBQqSmNKZlhbge/28e6CtohyHJVHHbwW9UHTRnJvbC5IbEzFoYOC5KjmXgRHDu7MiAyr/+4Bk5gD0wmJM8ylEWAAADSAAAAESzX057CTR6AAANIAAAASJS8wtDPMbFFJyA6imJCIII6aGKGCQCtbKX9l95327N8ZAdEsoUfFxd6GBxsgBlYvSkSN9Sg+NThOrfjlWZxYp9tRTanEie9SazVGo8OprseI10sbdUR6NcsOdYRHG8ilsrstyXFIMuo7iU+auZpdNWLeHHIhjxMwNytBpA6ZNPa9XEMHaPG6Kcgf7WySwsxAhSogTUaOGaHtDkndQaCi1zIDW6r+hlmj7SkFCCaQI37EAlmNpSMLIGy2WwhNQGeSEPLYUiM23tiKJRzCtFMpEhhkHKz2Y8oaswsjdHetUx0r06ZbPelMfOZ8Xph2p5g2L018Rr39+zmMYzV/+09n/lmjdKr73xvMR0tlb1FGkaM0zmJQa48Tf65IHJMyAYpIGXHGLBkwARAgUYQhWQYcGFQigKYI8Eedlq0kqgUbKQkkscRKfjdas6f/7cGTzAPSxW0vjCUUyAAANIAAAARHxhzPMJRGgAAA0gAAABMqJsYpVSo7vUuIzAFk04ECiJoUY+RpaKgii4lJdc+c1+diaAV8qrNfOi6Ccedg5zSLe8hn5VLPaebcv2Xb62Trs7tny8mWd38O1zEQrGLvdd5wqfnKAgZzYQ7mrShCPTJpJFVtva4WkUUoIQBhIREycoZniDRI4EW8K0C6TDFoQykCzRksZdtgb+Q1JhImPCObBscXJxw6qRURIUVSKBV0OyGEd0E5FzmTLUWXjVtkUshi1NGNb6YklM6TU1omNeUzsz0RPWSThaWWNh0aUgpO6iOUY5bozUdyyllf5/31/2/+/Jh/9a8eWnpxqBoOes9NMQTtX9mAYFEM6MqlfKJDJ1IB4Vaw75pGFhg7rFx0oHEq1VJX/+4Bk6oD0amFK4wwzsgAADSAAAAEStYkrjTDPAAAANIAAAATTzOQ0d22RV41ChGFkBKPT2Cycm0LEQqRIdNGLexE3CayoUBtEFFYuysxWYtjcPjEsNTZEiGdB2jIxa93UWZk1X9/2mtUIecQSPMFhI3eZLb47W/j4+vZbf/3c41lKXVbnxPb2kt6B5zLKhAK4VhewQ2S/sdxiN++sKG012HBABTGc1hCowBIo8mW2NFdxS08EF/i6QD0MsHhZUj4VicubUqm+WFd80TiW5aNrGHb1IMDSP0VHKHI5BNbly5iBNFO5GT9sbhsVUCKGMzp1vgwybeXeXxisvO5TFDJKBaER4m1mZ3rS33/GfzSDIvFPsM85l8279JVntpLw9NzaKgDyCghXiStTLPLgbRLMpoUbikirSiM5gNQmcJa8mOAkDtBCYu6JcSOEjM1ZE4ryBACAb4IBpUlT/VQhQOkSCJYUxa0eNDJRVQ5T4v/7cGT9gPSlYktrKTQwAAANIAAAARJhiTHMJNEgAAA0gAAABG1cmiOmQqjJU4l8oGo22oqo04t16mE68oUog8Fv8yS6OURES1YBo6m5ropUu82PjNSuq++zbWzdvrs3z/vj5mt+z4zs14iQQkhY68PYeo04j0RzGkshVTRnSFEhLkVSC0ZoiGiOFSgh1Qc00FYRAAmIhsTDK4SCQfZE/cnJYDEIqHJ55BKLCYrFtOZeosvAue1WvHqZthTUq0Wagv2WPek3UiafPLWUSh0FCEohC4vjpmp3GrSKz2TzI2dfG0tNzNMt0JmV02u3ed/8Z8/2nzMxn7Rn7ff9/rMfvH16JoSJ3bwlHTtEsDLLlNCUkqspoJ6pCxhVGuwbexsKCTMDouIdzBDQpRGW4XCSHkbhsgkwEgFki6r/+3Bk9AD0k2FK4wwzYgAADSAAAAES2YUz7CTPiAAANIAAAAQmolA5pHbviEWy4kWAqDhP45bjQ6BY4S1lHthpNySRM47Y0/xsVuNTOdRNYIOQON+9WSefJ2v2bd1oZ28Ns5fQqYev4Z/uv6//8Pj5n8Z+9leKMjl5Lvu65LCyZOur4JLTLQZJgc1KOztjRXvgyAGVjVEQEaByNebuCEIkAi+Cg6NTV2IoHQ22NaMCtaZnDUreW1NtDIpBIGnKl0zKEjw31pUurCJEWStCpdRaTErMJpVSdIEqUfKdNNrW4r25wlafc0ztqNzas2iA6AAHCRg7FmGAk1VkHjftn5nIRtvGIekg4OlWRQdV7nBSCFGFeomsDVgoUSkzoyIHiYd0REuhEiFS5DHYACKNFsB6BmKl6HFL9ujB//uAZOmA9KFhSnMsM9IAAA0gAAABEhl7K8ywzsgAADSAAAAEaU8Pza/ZeBMprhRx4E7i0eTxckcq/Ezhb0+aMIjBro9tsw+DNUkeTKJ4ixtzzkBf5WQnebIDx+3zUacp2RbEDinVHrftJa0pM+LhF3lmyN22eseK+nmTGLcQyfdvUe2h9eciKQbXx10ZeEU3g8kq1NBbpRNVaVNBBkVmMncOgRgElRwVNRaxRQHFjSq8EqxYBWlAJBCz21WGdN72gkfBIeTaKHDLO6FGWSdNNoUHRwkaLttHxy10kjox7a4xGu7QNtbSaSuwyvTHRXyajUJ+3OHSp9voEE08nDfnYfRM5CUqWhlVt/s2RZsYW8oM1uzUluZCF28yd6iG2GAhupoMKP0+crDJb2ygV3WVMzP6+7SBBYwxwv8Q9RhKkC8kGkwRqquU0lVm0Yg/0Nsrd5ukNBcXIwuk2TtkIlchmZZC9ESBHc8hF0ivaFD/+3Bk+4D0kGFKW0kc4gAADSAAAAER4YEzzDDPKAAANIAAAASBZ01oV6hrVtia8Zb5hAy/HwPatToomGcgnqW+SO+fMVD4gzHZLvidbaNUdlQRSvb3Mln1+Vb/xbd0LvH+Od3c39JqYgpFA9lyY0DiBhkoAQXVELmIVEM22003G2BoBQNKDqYMM4OkfEApCILzES2ZqfakxRkUOOFIms25i5EwEpnNRW5bBIiwA2iqS7oKmBGgXQEgiYaQkhKymeVNarcsjpNs06cvWNLIWbuKbErRts2pJEkvJbNuoM1aUo3CctjSt5LOZmZeyzO8X3+Xh//GcI+COVJZnnlZC1JSfvs0Qn3H2Ih5JrTDnJOtaEaSK+21aFcKiBBAJpzGqqdnlkRZwMAVEInJ0DEWSpetUUm09mcISghh//twZPWA9KRiSvMpNEAAAA0gAAABEm15L8wk0YgAADSAAAAEvI5KLWJhxFM6amIF1ngICZkEURhEI0VrU3QePCd73QmStl6yK9Qky+FbmNfI00obfjWL2rTs604FIPTT2EI+5R1ipUynAVCUhq1XpUoc1TBHWPh3923zznng9cwRFWMNB1aZ4JxVdoJK3SuMwoqxcI8fPbA44UYbSskASSEK/CgbhMwTNLgqugGQQ62ix39AKQkQ8GpTFAt9DowJWCJpdFNfVnYxr4NsLYtbn/ORRljUch3IejpX4JLEbOusVVfJ+xjw+I4WxCXFJxHMKIhHhJ8MzhoRQku6FfeGRK0Nc7u8JcSLhAQV1YUJaCQqF1mHgbv8rRbTbTjBqEzxJJhIQhGggITM04RCQScyhMZsb2rGetxDIP/7gGTsAPTgX0x7OElQAAANIAAAARHdeSuMJHPIAAA0gAAABJLg8fCsE4MrKkJKS4qohWaSaaWnc8lsYxWa6LYIthssWf0kUhE20rDak1tDPo7CqSHGqBtpVVYatDKCoG7V+MzHHEo1KNNf9vrUgwpgSG5YUT9hrDVVZmNaoIVwpjpjdZWWty2yWNtAgP4vwFMGrjIL9aKwxLl4tACJQ9gdCmA3aPDoygigdWwKoVrYillaoriqweJWR86Sql1SqTlkkrq5zFtWEVOcm5RKrdkjInXRDIaDInOnRwBAguDRkqYVMhlDnIEwMgNXji9DW+e1xe9NMrRKJKr6QBcyXAAaFhP/Ods5b5h2lrbx9jLy/QjqpWP5KZ2R5A0M83oUopdUn/ly4eZFs5uJWJRt3OPeN2OnLnG5Bc6g5dXz3OtXZ8jsVZLUSapxOP/3qlCCGG3nlAHBxCLCcqfr2PmPMzNClYlUGL/8Mibior2H//twZPsA9ENiSuMJHFAAAA0gAAABEKlrLawkb8gAADSAAAAE///u51Sgv42ePeIZpaJcUvpHMe/HYaeMsSLsXmU1iQabcmmmoACAIJ/d/////7bFA0oGmfU9LatfU/1VTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVf/7UGT+gPODLkZrDDHwAAANIAAAAQrZBRWMDM/AAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+zBk8ILyJDtF4aEz8AAADSAAAAEC3AEVAAAAAAAAP8AAAARVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAAB/gAAACAAAD/AAAAEAAAH+AAAAIAAAP8AAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAH+AAAAIAAAP8AAAAQAAAf4AAAAgAAA/wAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAf4AAAAgAAA/wAAABAAAB/gAAACAAAD/AAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAAB/gAAACAAAD/AAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=";
+let _okAudio=null,_actx=null;
+function playCustomOkAudio(){
+  try{
+    if(!_okAudio){
+      _okAudio=new Audio(CUSTOM_OK_AUDIO_SRC);
+      _okAudio.preload='auto';
+    }
+    _okAudio.pause();
+    _okAudio.currentTime=0;
+    const p=_okAudio.play();
+    if(p&&p.catch)p.catch(()=>{});
+  }catch(_){}
+}
+function playQuizFx(type){
+  try{
+    if(navigator.vibrate){
+      if(type==='tap')navigator.vibrate(10);
+      else if(type==='ok')navigator.vibrate([15,35,25]);
+      else if(type==='no')navigator.vibrate([45,35,45]);
+    }
+  }catch(_){}
+  if(type==='ok'){
+    playCustomOkAudio();
+    return;
+  }
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!_actx)_actx=new AC();
+    if(_actx.state==='suspended')_actx.resume();
+    const now=_actx.currentTime;
+    const tone=(freq,start,dur,vol,wave='sine',slideTo=null)=>{
+      const o=_actx.createOscillator(),g=_actx.createGain();
+      o.type=wave;
+      o.frequency.setValueAtTime(freq,start);
+      if(slideTo){
+        o.frequency.exponentialRampToValueAtTime(slideTo,start+dur);
+      }
+      g.gain.setValueAtTime(0.0001,start);
+      g.gain.linearRampToValueAtTime(vol,start+0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001,start+dur);
+      o.connect(g);g.connect(_actx.destination);
+      o.start(start);o.stop(start+dur+0.025);
+    };
+    if(type==='tap'){
+      tone(360,now,0.035,0.05,'sine',240);
+    }else if(type==='no'){
+      tone(210,now,0.13,0.1,'sawtooth',165);
+      tone(165,now+0.1,0.2,0.09,'sawtooth',125);
+    }
+  }catch(_){}
+}
+
+function syncCats(){
+  const cs=[...new Set(words.map(w=>w.cat).filter(Boolean))];
+  $('#stWords').textContent=words.length;
+  $('#stCats').textContent=cs.length;
+  ['#fc','#rc','#qc'].forEach(s=>{
+    const el=$(s),v=el.value;
+    el.replaceChildren(new Option('Tất cả mục',''));
+    cs.forEach(c=>el.append(new Option(c,c)));
+    el.value=cs.includes(v)?v:'';
+  });
+  $('#cats').replaceChildren(...cs.map(c=>new Option(c,c)));
+}
+
+function switchTab(t){
+  const key=String(t);
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===key));
+  $('#p1').hidden=key!=='1';
+  $('#p2').hidden=key!=='2';
+  $('#p3').hidden=key!=='3';
+  $('#p4').hidden=key!=='4';
+  $('#p5').hidden=key!=='5';
+  $('#p6').hidden=key!=='6';
+  if(key==='5')renderDcLeaderboard();
+  if(typeof renderSuLeaderboard==='function')renderSuLeaderboard();
+  if(key==='6')renderSuLeaderboard();
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.t==='4'&&!editId)openForm(null,false);
+  switchTab(b.dataset.t);
+}));
+$('#goAdd').addEventListener('click',()=>openForm(null,true));
+
+function renderList(){
+  const q=$('#q').value.trim().toLowerCase(),c=$('#fc').value,box=$('#list');
+  box.replaceChildren();
+  const rows=words.filter(w=>(!c||w.cat===c)&&(!q||[w.word,w.en,w.vi,w.ex].join(' ').toLowerCase().includes(q)));
+  $('#count').textContent=rows.length+'/'+words.length+' mục';
+  if(!rows.length){box.append(h('p','empty',words.length?'Không có kết quả.':'Chưa có từ nào. Bấm “+ Thêm từ” để bắt đầu.'));return}
+  rows.forEach(w=>{
+    const card=h('article','card'),top=h('div','top');
+    top.append(h('span','badge',w.cat||CATS[0]),h('strong','w',w.word));card.append(top);
+    if(w.en)card.append(h('div','en',w.en));
+    if(w.vi)card.append(h('div','vi',w.vi));
+    if(w.ex)card.append(h('div','ex',w.ex));
+    const act=h('div','act'),e=h('button','lnk','Sửa'),d=h('button','lnk dg','Xoá');
+    e.type='button';d.type='button';
+    e.onclick=()=>openForm(w,true);
+    d.onclick=()=>{
+      if(d.dataset.s){col.doc(w.id).delete().catch(()=>msg('Không xoá được.'))}
+      else{d.dataset.s=1;d.textContent='Bấm lại để xoá';setTimeout(()=>{delete d.dataset.s;d.textContent='Xoá'},3000)}
+    };
+    act.append(e,d);card.append(act);box.append(card);
+  });
+}
+
+function openForm(w,goTab=true){
+  editId=w?w.id:null;
+  $('#fh').textContent=w?'Sửa mục':'Thêm từ mới';
+  $('#cat').value=w?(w.cat||''):($('#fc').value||'');
+  ['word','en','vi','ex'].forEach(k=>$('#'+k).value=w?(w[k]||''):'');
+  if(goTab)switchTab('4');
+  $('#word').focus();
+}
+$('#cancel').addEventListener('click',()=>{
+  const wasEdit=!!editId;
+  openForm(null,false);
+  if(wasEdit)switchTab('1');
+});
+$('#save').addEventListener('click',async()=>{
+  const d={
+    cat:$('#cat').value.trim()||CATS[0],
+    word:$('#word').value.trim(),
+    en:$('#en').value.trim(),
+    vi:$('#vi').value.trim(),
+    ex:$('#ex').value.trim()
+  };
+  if(!d.word){$('#word').focus();return}
+  try{
+    if(!col)throw new Error('Chưa khởi tạo kết nối Supabase');
+    if(editId)await col.doc(editId).update(d);
+    else await col.add({...d,ts:Date.now()});
+    openForm(null,false);msg('');switchTab('1');
+  }catch(e){msg('Không lưu được: '+(e.message||e))}
+});
+$('#q').addEventListener('input',renderList);
+$('#fc').addEventListener('change',renderList);
+
+function shuffle(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+
+$('#rb').addEventListener('click',()=>{
+  const c=$('#rc').value;
+  const n=Math.max(1,parseInt($('#rn').value,10)||15);
+  $('#rn').value=n;
+  const pool=shuffle(words.filter(w=>!c||w.cat===c));
+  const pick=pool.slice(0,n);
+  const g=$('#grid');g.replaceChildren();
+  $('#rinfo').textContent=pick.length?pick.length+' từ · bấm vào ô để xem nghĩa':'Chưa có từ nào để random.';
+  pick.forEach(w=>{
+    const t=h('div','tile'),b=h('button','tb',w.word),dt=h('div','det');b.type='button';dt.hidden=true;
+    dt.append(h('span','badge',w.cat||CATS[0]));
+    if(w.vi)dt.append(h('div','vi',w.vi));
+    if(w.en)dt.append(h('div','en',w.en));
+    if(w.ex)dt.append(h('div','ex',w.ex));
+    b.onclick=()=>{dt.hidden=!dt.hidden;t.classList.toggle('open',!dt.hidden)};
+    t.append(b,dt);g.append(t);
+  });
+});
+
+function getMeaning(w){return [w.vi,w.en].filter(Boolean).join(' — ')}
+function setQuizFocus(on){
+  document.body.classList.toggle('quiz-focus',!!on);
+  if(on)window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderQuizQuestion(){
+  const box=$('#qbox');box.replaceChildren();
+  if(!quizItems.length){setQuizFocus(false);return}
+  setQuizFocus(true);
+  if(quizIdx>=quizItems.length){
+    const c=h('div','card');
+    c.append(h('div','qprompt','Hoàn thành quiz!'),h('div','vi','Điểm của bạn: '+quizScore+' / '+quizItems.length));
+    const foot=h('div','qfoot');
+    const again=h('button','btn','🔄 Làm lại quiz này');again.type='button';again.onclick=()=>$('#qb').click();
+    const exit=h('button','btn sec','← Quay lại cài đặt');exit.type='button';exit.onclick=()=>{quizItems=[];box.replaceChildren();setQuizFocus(false)};
+    foot.append(again,exit);c.append(foot);box.append(c);return;
+  }
+  quizAnswered=false;
+  const bar=h('div','quiz-focus-bar');
+  bar.append(h('span','quiz-focus-title','📝 Chế độ làm bài tập trung'));
+  const exitBtn=h('button','lnk dg','✕ Thoát quiz');exitBtn.type='button';
+  exitBtn.onclick=()=>{quizItems=[];box.replaceChildren();setQuizFocus(false)};
+  bar.append(exitBtn);box.append(bar);
+  const item=quizItems[quizIdx],card=h('div','card'),meta=h('div','qmeta');
+  meta.append(h('span',null,'Câu '+(quizIdx+1)+'/'+quizItems.length),h('span',null,'Điểm: '+quizScore));
+  card.append(meta,h('span','badge',item.cat||CATS[0]),h('div','qprompt',item.prompt));
+  const opts=h('div','opts');
+  item.options.forEach(optText=>{
+    const btn=h('button','opt',optText);btn.type='button';
+    btn.onpointerdown=()=>{if(!quizAnswered)playQuizFx('tap')};
+    btn.onclick=()=>{
+      if(quizAnswered)return;quizAnswered=true;
+      const isRight=optText===item.answer;if(isRight)quizScore++;
+      playQuizFx(isRight?'ok':'no');
+      btn.blur();
+      opts.querySelectorAll('button').forEach(b=>{
+        b.disabled=true;
+        b.blur();
+        b.classList.remove('no','ok');
+        if(b.textContent===item.answer)b.classList.add('ok');
+        else if(b===btn)b.classList.add('no');
+      });
+      const foot=h('div','qfoot');
+      foot.append(h('span','vi',isRight?'Chính xác!':'Chưa đúng — đáp án: '+item.answer));
+      const next=h('button','btn',quizIdx+1<quizItems.length?'Câu tiếp theo':'Xem kết quả');next.type='button';
+      next.onclick=()=>{quizIdx++;renderQuizQuestion()};
+      foot.append(next);card.append(foot);
+    };
+    opts.append(btn);
+  });
+  card.append(opts);box.append(card);
+}
+$('#qb').addEventListener('click',()=>{
+  const c=$('#qc').value,mode=$('#qm').value;
+  const qCount=Math.max(1,parseInt($('#qn').value,10)||10);
+  $('#qn').value=qCount;
+  const pool=words.filter(w=>(!c||w.cat===c)&&w.word&&getMeaning(w));
+  if(pool.length<4){
+    $('#qbox').replaceChildren();
+    $('#qinfo').textContent='Cần ít nhất 4 từ có nghĩa trong phạm vi đã chọn để tạo trắc nghiệm 4 đáp án.';
+    return;
+  }
+  const picked=shuffle(pool).slice(0,Math.min(qCount,pool.length));
+  quizItems=picked.map(target=>{
+    const distractors=shuffle(pool.filter(x=>x.id!==target.id)).slice(0,3);
+    return mode==='w2m'
+      ?{cat:target.cat,prompt:target.word,answer:getMeaning(target),options:shuffle([getMeaning(target),...distractors.map(getMeaning)])}
+      :{cat:target.cat,prompt:getMeaning(target),answer:target.word,options:shuffle([target.word,...distractors.map(x=>x.word)])};
+  });
+  quizIdx=0;quizScore=0;
+  $('#qinfo').textContent='Đã tạo '+quizItems.length+' câu hỏi.';
+  renderQuizQuestion();
+});
+
+const SUPABASE_URL='https://qihdhtiubxkvbnxwmvhf.supabase.co';
+const SUPABASE_KEY='sb_publishable_LSkuaEdYkevXxiD2e7kmGg_8Dd-bY8c';
+let store=[];
+const H={apikey:SUPABASE_KEY,'Content-Type':'application/json'};
+if(SUPABASE_KEY.indexOf('eyJ')===0)H.Authorization='Bearer '+SUPABASE_KEY;
+const api=async(path,opt={})=>{
+  const r=await fetch(SUPABASE_URL+'/rest/v1/words'+path,{...opt,headers:{...H,...(opt.headers||{})}});
+  if(!r.ok)throw new Error('Supabase HTTP '+r.status);
+  const t=await r.text();return t?JSON.parse(t):null;
+};
+const newId=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const eq=id=>'?id=eq.'+encodeURIComponent(id);
+const LB_CAT='__QUIZ_LB_ANH11__';
+const SU_LB_CAT='__QUIZ_LB_SU11__';
+
+function normWord(s){return String(s||'').trim().toLowerCase().replace(/\s+/g,' ')}
+function findDuplicateIds(list){
+  const seen=new Map(),dupIds=[];
+  for(const w of list){
+    if(w.cat===LB_CAT||w.cat===SU_LB_CAT)continue;
+    const key=normWord(w.word);
+    if(!key)continue;
+    if(!seen.has(key))seen.set(key,w);
+    else{
+      const prev=seen.get(key);
+      if((Number(w.ts)||0)>(Number(prev.ts)||0)){if(prev.id!=null)dupIds.push(prev.id);seen.set(key,w)}
+      else if(w.id!=null)dupIds.push(w.id);
+    }
+  }
+  return [...new Set(dupIds)];
+}
+
+function refresh(){
+  words=store.filter(w=>w.cat!==LB_CAT&&w.cat!==SU_LB_CAT).sort((a,b)=>b.ts-a.ts);
+  syncCats();
+  renderList();
+  renderDcLeaderboard();
+}
+async function load(){
+  try{store=await api('?select=*&order=ts.desc&limit=5000');msg('');refresh()}
+  catch(e){msg('Không tải được dữ liệu Supabase ('+(e.message||e)+').');refresh()}
+}
+col={
+  doc:id=>({
+    delete:async()=>{await api(eq(id),{method:'DELETE'});await load()},
+    update:async d=>{await api(eq(id),{method:'PATCH',body:JSON.stringify(d)});await load()}
+  }),
+  add:async d=>{await api('',{method:'POST',body:JSON.stringify({id:newId(),...d})});await load()}
+};
+
+$('#dedupe').addEventListener('click',async()=>{
+  const dupIds=findDuplicateIds(store);
+  if(!dupIds.length){msg('Không có từ trùng.');return}
+  try{
+    msg('Đang xoá '+dupIds.length+' từ trùng...');
+    for(let i=0;i<dupIds.length;i+=50){
+      const chunk=dupIds.slice(i,i+50).map(id=>encodeURIComponent(id)).join(',');
+      await api('?id=in.('+chunk+')',{method:'DELETE'});
+    }
+    await load();
+    msg('Đã loại bỏ '+dupIds.length+' từ trùng.');
+  }catch(e){msg('Không xoá được từ trùng: '+(e.message||e))}
+});
+
+$('#exp').addEventListener('click',()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(words,null,1)],{type:'application/json'}));
+  a.download='vocab-backup.json';a.click();
+});
+$('#imp').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());if(!Array.isArray(d))throw new Error('JSON phải là mảng [...]');
+    const have=new Set(words.map(w=>normWord(w.word))),usedIds=new Set(store.map(w=>w.id));
+    const b=Date.now(),rows=[];
+    d.forEach((w,i)=>{
+      if(!w||!w.word||w.cat===LB_CAT||w.cat===SU_LB_CAT)return;
+      const nw=normWord(w.word);
+      if(!w.id&&have.has(nw))return;
+      let rid=w.id||newId();
+      while(usedIds.has(rid))rid=newId();
+      usedIds.add(rid);
+      if(nw)have.add(nw);
+      rows.push({id:rid,cat:w.cat||CATS[0],word:String(w.word),en:w.en||'',vi:w.vi||'',ex:w.ex||'',ts:w.ts||(b-i)});
+    });
+    if(rows.length)await api('',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows)});
+    await load();msg('Đã nhập '+rows.length+' mục.');
+  }catch(x){msg('File không hợp lệ hoặc không lưu được: '+(x.message||x))}
+  e.target.value='';
+});
+
+/* ================= ĐỀ CƯƠNG ANH 11 & BẢNG XẾP HẠNG ================= */
+const DE_CUONG_ANH11 = [{"id":"u4_01","unit":"Unit 4: ASEAN and Vietnam","type":"Phonetics","q":"1. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. [u]c[/u]ommunity   B. [u]c[/u]ompliment   C. [u]c[/u]ontribution   D. [u]h[/u]onour","opts":["A. community","B. compliment","C. contribution","D. honour"],"ans":3,"note":"Phát âm: A. community /kəˈmjuːnəti/ (c = /k/), B. compliment /ˈkɒmplɪmənt/ (c = /k/), C. contribution /ˌkɒntrɪˈbjuːʃn/ (c = /k/) vs D. honour /ˈɒnə(r)/ (h âm câm)."},{"id":"u4_02","unit":"Unit 4: ASEAN and Vietnam","type":"Phonetics","q":"2. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. cult[u]u[/u]ral   B. c[u]u[/u]rrent   C. volunt[u]ee[/u]r   D. disc[u]u[/u]ssion","opts":["A. cultural","B. current","C. volunteer","D. discussion"],"ans":2,"note":"Phát âm: A. cultural /ˈkʌltʃərəl/ (u = /ʌ/), B. current /ˈkʌrənt/ (u = /ʌ/), D. discussion /dɪˈskʌʃn/ (u = /ʌ/) vs C. volunteer /ˌvɒlənˈtɪə(r)/ (ee = /ɪə/)."},{"id":"u4_03","unit":"Unit 4: ASEAN and Vietnam","type":"Phonetics","q":"3. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. prop[u]o[/u]se   B. iss[u]u[/u]e   C. repr[u]e[/u]sent   D. org[u]a[/u]nise","opts":["A. propose","B. issue","C. represent","D. organise"],"ans":1,"note":"Phát âm: A. propose /prəˈpəʊz/ (o = /əʊ/), C. represent /ˌreprɪˈzent/ (e = /e/), D. organise /ˈɔːɡənaɪz/ (a = /ɔː/) vs B. issue /ˈɪʃuː/ (u = /uː/)."},{"id":"u4_04","unit":"Unit 4: ASEAN and Vietnam","type":"Phonetics","q":"4. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. pr[u]o[/u]mote   B. pr[u]o[/u]posal   C. p[u]o[/u]litics   D. pr[u]o[/u]gramme","opts":["A. promote","B. proposal","C. politics","D. programme"],"ans":0,"note":"Phát âm: A. promote /prəˈməʊt/ (o = /əʊ/), B. proposal /prəˈpəʊzl/ (o = /əʊ/), D. programme /ˈprəʊɡræm/ (o = /əʊ/) vs C. politics /ˈpɒlətɪks/ (o = /ɒ/)."},{"id":"u4_05","unit":"Unit 4: ASEAN and Vietnam","type":"Phonetics","q":"5. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. repr[u]e[/u]sent   B. r[u]e[/u]lation   C. str[u]e[/u]ngthen   D. d[u]e[/u]velopment","opts":["A. represent","B. relation","C. strengthen","D. development"],"ans":2,"note":"Phát âm: A. represent /ˌreprɪˈzent/ (e = /e/), C. strengthen /ˈstreŋθn/ (e = /e/), D. development /dɪˈveləpmənt/ (e = /e/) vs B. relation /rɪˈleɪʃn/ (e = /ɪ/)."},{"id":"u4_06","unit":"Unit 4: ASEAN and Vietnam","type":"Stress","q":"Chọn từ có vị trí trọng âm khác các từ còn lại:\n6. A. compliment   B. leadership   C. politics   D. proposal","opts":["A. compliment","B. leadership","C. politics","D. proposal"],"ans":3,"note":"Trọng âm: A. compliment /ˈkɒmplɪmənt/ (âm 1), B. leadership /ˈliːdəʃɪp/ (âm 1), C. politics /ˈpɒlətɪks/ (âm 1) vs D. proposal /prəˈpəʊzl/ (âm 2)."},{"id":"u4_07","unit":"Unit 4: ASEAN and Vietnam","type":"Stress","q":"Chọn từ có vị trí trọng âm khác các từ còn lại:\n7. A. participant   B. beneficial   C. activity   D. traditional","opts":["A. participant","B. beneficial","C. activity","D. traditional"],"ans":1,"note":"Trọng âm: A. participant /pɑːˈtɪsɪpənt/ (âm 2), C. activity /ækˈtɪvəti/ (âm 2), D. traditional /trəˈdɪʃənl/ (âm 2) vs B. beneficial /ˌbenɪˈfɪʃl/ (âm 3)."},{"id":"u4_08","unit":"Unit 4: ASEAN and Vietnam","type":"Stress","q":"Chọn từ có vị trí trọng âm khác các từ còn lại:\n8. A. approve   B. welcome   C. programme   D. poster","opts":["A. approve","B. welcome","C. programme","D. poster"],"ans":0,"note":"Trọng âm: B. welcome /ˈwelkəm/ (âm 1), C. programme /ˈprəʊɡræm/ (âm 1), D. poster /ˈpəʊstə(r)/ (âm 1) vs A. approve /əˈpruːv/ (âm 2)."},{"id":"u4_09","unit":"Unit 4: ASEAN and Vietnam","type":"Stress","q":"Chọn từ có vị trí trọng âm khác các từ còn lại:\n9. A. equality   B. development   C. understanding   D. activity","opts":["A. equality","B. development","C. understanding","D. activity"],"ans":2,"note":"Trọng âm: A. equality /iˈkwɒləti/ (âm 2), B. development /dɪˈveləpmənt/ (âm 2), D. activity /ækˈtɪvəti/ (âm 2) vs C. understanding /ˌʌndəˈstændɪŋ/ (âm 3)."},{"id":"u4_10","unit":"Unit 4: ASEAN and Vietnam","type":"Stress","q":"Chọn từ có vị trí trọng âm khác các từ còn lại:\n10. A. appreciate   B. convenient   C. opportunity   D. environment","opts":["A. appreciate","B. convenient","C. opportunity","D. environment"],"ans":2,"note":"Trọng âm: A. appreciate /əˈpriːʃieɪt/ (âm 2), B. convenient /kənˈviːniənt/ (âm 2), D. environment /ɪnˈvaɪrənmənt/ (âm 2) vs C. opportunity /ˌɒpəˈtjuːnəti/ (âm 3)."},{"id":"u4_11","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"11. _____ part in cultural exchange programs is a great way to learn about different traditions and customs.","opts":["A. Take","B. Taking","C. To take","D. Taken"],"ans":1,"note":"Ngữ pháp (Danh động từ làm chủ ngữ): Đứng đầu câu làm chủ ngữ chỉ hành động/hoạt động nên dùng V-ing → Taking part in... (Việc tham gia vào...)."},{"id":"u4_12","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"12. The ASEAN Youth Volunteer Program involves _____ in community service projects throughout the region.","opts":["A. participation","B. participate","C. participating","D. participates"],"ans":2,"note":"Cấu trúc: involve + V-ing (bao gồm việc làm gì) → involves participating."},{"id":"u4_13","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"13. _____ bonds with people from different backgrounds is essential for developing a sense of community.","opts":["A. Being created","B. To creating","C. To have created","D. Creating"],"ans":3,"note":"Ngữ pháp (Danh động từ làm chủ ngữ): Creating bonds... (Việc tạo dựng sự gắn kết...) làm chủ ngữ số ít cho động từ 'is'."},{"id":"u4_14","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"14. One of Minh's hobbies is _____ about ASEAN civilizations, cultural heritage, and regional integration through reliable sources.","opts":["A. being learned","B. to learn","C. learns","D. learning"],"ans":3,"note":"Ngữ pháp (Danh động từ làm bổ ngữ sau 'to be'): One of Minh's hobbies is + V-ing → is learning (một trong những sở thích của Minh là tìm hiểu...)."},{"id":"u4_15","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"15. Quang was upset by _____ him the truth about the revised schedule for the international exchange program.","opts":["A. our not telling","B. us to tell","C. we didn't tell","D. not to tell"],"ans":0,"note":"Ngữ pháp (Danh động từ phủ định có tính từ sở hữu): Giới từ 'by' + tính từ sở hữu + not + V-ing → by our not telling (bởi việc chúng tôi không nói cho anh ấy sự thật)."},{"id":"u4_16","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"16. The students discussed _____ a project to promote sustainable tourism and preserve the region's cultural identity.","opts":["A. do","B. done","C. did","D. doing"],"ans":3,"note":"Cấu trúc: discuss + V-ing (thảo luận làm gì) → discussed doing."},{"id":"u4_17","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"17. The key to strengthening relationships within ASEAN is _____ mutual respect and understanding.","opts":["A. promote","B. promoted","C. promoting","D. to promoting"],"ans":2,"note":"Ngữ pháp: Sau 'is' dùng danh động từ V-ing (promoting) để diễn tả nội dung/biện pháp của 'the key' (chìa khóa để củng cố quan hệ là thúc đẩy...)."},{"id":"u4_18","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"18. The teacher emphasized the importance _____ students with knowledge about ASEAN history.","opts":["A. of providing","B. with provide","C. to be provide","D. of provided"],"ans":0,"note":"Cụm từ cố định: the importance of + V-ing (tầm quan trọng của việc làm gì) → of providing."},{"id":"u4_19","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"19. Viet Nam is committed to _____ its strategic role in ASEAN by promoting regional stability and sustainable economic growth.","opts":["A. maintain","B. maintaining","C. maintained","D. maintains"],"ans":1,"note":"Cấu trúc: be committed to + V-ing (cam kết làm gì — lưu ý 'to' ở đây là giới từ) → committed to maintaining."},{"id":"u4_20","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"20. Being a member of ASEAN means _____ collective responsibility for regional prosperity and long-term development.","opts":["A. take","B. to take","C. taking","D. taken"],"ans":2,"note":"Cấu trúc: mean + V-ing (có nghĩa là, đồng nghĩa với việc) → means taking (là thành viên ASEAN đồng nghĩa với việc cùng gánh vác trách nhiệm chung)."},{"id":"u4_21","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"21. Our school organizes a cultural _____ with a partner school overseas to strengthen students' intercultural competence.","opts":["A. barter","B. interchange","C. swap","D. exchange"],"ans":3,"note":"Từ vựng: cultural exchange (n): giao lưu văn hóa. Các từ khác: barter (hàng đổi hàng), swap (trao đổi đồ)."},{"id":"u4_22","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"22. The health clinic relies on _____ to assist healthcare professionals and support vulnerable members of the community.","opts":["A. charities","B. representatives","C. volunteers","D. individuals"],"ans":2,"note":"Từ vựng: volunteers (n): tình nguyện viên (phòng khám dựa vào các tình nguyện viên để hỗ trợ nhân viên y tế)."},{"id":"u4_23","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"23. What makes you believe that you are sufficiently _____ for the position in this international non-profit organization?","opts":["A. qualified","B. famous","C. available","D. better"],"ans":0,"note":"Từ vựng: be qualified for (adj): đủ trình độ, đủ năng lực/tiêu chuẩn cho vị trí nào đó."},{"id":"u4_24","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"24. The ultimate _____ of this international organization must be the preservation of the environment.","opts":["A. result","B. goal","C. object","D. attack"],"ans":1,"note":"Từ vựng: ultimate goal (n): mục tiêu tối thượng / mục tiêu cuối cùng."},{"id":"u4_25","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"25. Young people will have the opportunity to join in exciting discussions on the issues and _____ cultural exchange.","opts":["A. eye-popping","B. eye-catching","C. eye-rolling","D. eye-opening"],"ans":3,"note":"Từ vựng: eye-opening (adj): mở mang tầm mắt, đem lại nhiều trải nghiệm mới mẻ."},{"id":"u4_26","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"26. The cultural exchange program welcomed ASEAN _____ to showcase their traditional arts and crafts.","opts":["A. representatives","B. tuberculosis","C. pedestrian","D. recipe"],"ans":0,"note":"Từ vựng: representatives (n): những người đại diện (chào đón đại diện các nước ASEAN)."},{"id":"u4_27","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"27. Attending the seminar on cultural diversity was a(n) _____ experience that challenged my perspectives.","opts":["A. strong","B. voluntary","C. eye-opening","D. liveable"],"ans":2,"note":"Từ vựng: an eye-opening experience: một trải nghiệm mở mang tầm mắt."},{"id":"u4_28","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"28. The ceremony was held to _____ the volunteers who dedicated their time to community service.","opts":["A. operate","B. honor","C. influence","D. suffer"],"ans":1,"note":"Từ vựng: honor / honour (v): vinh danh, tôn vinh (buổi lễ được tổ chức để vinh danh các tình nguyện viên)."},{"id":"u4_29","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"29. International conferences provide valuable opportunities for countries to strengthen their _____ and expand diplomatic cooperation.","opts":["A. relations","B. expectations","C. tradition","D. interactions"],"ans":0,"note":"Từ vựng: strengthen relations (v): củng cố / thắt chặt mối quan hệ ngoại giao."},{"id":"u4_30","unit":"Unit 4: ASEAN and Vietnam","type":"Grammar & Vocab","q":"30. Don't worry about who will handle the task - that's merely a side _____; our priority is to address the underlying problem effectively.","opts":["A. action","B. event","C. issue","D. problem"],"ans":2,"note":"Cụm từ: side issue (n): vấn đề phụ, chuyện bên lề (trái với 'underlying problem' - vấn đề cốt lõi)."},{"id":"u4_31","unit":"Unit 4: ASEAN and Vietnam","type":"Error Identification","q":"31. Find the underlined part that needs correction:\nStudents [u]from Viet Nam[/u] who wish [u]applying for[/u] the ASEAN scholarship must be [u]approved by[/u] the [u]Ministry of[/u] Education and Training.","opts":["A. from Viet Nam","B. applying for","C. approved by","D. Ministry of"],"ans":1,"note":"Tìm lỗi sai: 'wish + to V' (mong muốn làm gì) → sửa 'applying for' thành 'to apply for'."},{"id":"u4_32","unit":"Unit 4: ASEAN and Vietnam","type":"Error Identification","q":"32. Find the underlined part that needs correction:\n[u]Honour[/u] ancestors is an important [u]part[/u] of many ASEAN cultures, and traditions are [u]passed[/u] down [u]through[/u] generations.","opts":["A. Honour","B. part","C. passed","D. through"],"ans":0,"note":"Tìm lỗi sai: Động từ đứng đầu câu làm chủ ngữ phải chia ở dạng V-ing → sửa 'Honour' thành 'Honouring'."},{"id":"u4_33","unit":"Unit 4: ASEAN and Vietnam","type":"Error Identification","q":"33. Find the underlined part that needs correction:\nThe MPAC is intended [u]allowing[/u] the AEC and [u]enhance[/u] ASEAN's inner [u]integration[/u] with the help of [u]improved[/u] infrastructure development.","opts":["A. allowing","B. enhance","C. integration","D. improved"],"ans":0,"note":"Tìm lỗi sai: 'be intended + to V' (được dự định/nhằm mục đích làm gì) → sửa 'allowing' thành 'to allow'."},{"id":"u4_34","unit":"Unit 4: ASEAN and Vietnam","type":"Error Identification","q":"34. Find the underlined part that needs correction:\nNot everybody [u]prefers[/u] [u]study[/u] abroad to [u]studying[/u] in his or her [u]home[/u] country.","opts":["A. prefers","B. study","C. studying","D. home"],"ans":1,"note":"Tìm lỗi sai: Cấu trúc 'prefer V-ing to V-ing' (thích làm gì hơn làm gì) → sửa 'study' thành 'studying'."},{"id":"u4_35","unit":"Unit 4: ASEAN and Vietnam","type":"Error Identification","q":"35. Find the underlined part that needs correction:\n[u]Organise[/u] cultural [u]exchange programs[/u] can help [u]promote[/u] greater understanding and appreciation of [u]different cultures[/u].","opts":["A. Organise","B. exchange programs","C. promote","D. different cultures"],"ans":0,"note":"Tìm lỗi sai: Động từ đứng đầu câu làm chủ ngữ phải dùng danh động từ V-ing → sửa 'Organise' thành 'Organising'."},{"id":"u4_36","unit":"Unit 4: ASEAN and Vietnam","type":"Closest Meaning","q":"36. CLOSEST in meaning to 'integrate':\nASEAN organised different projects and activities to integrate its members.","opts":["A. combine","B. interest","C. separate","D. upgrade"],"ans":0,"note":"Từ đồng nghĩa: integrate (v) = combine (v): hội nhập, hợp nhất, kết hợp các thành viên."},{"id":"u4_37","unit":"Unit 4: ASEAN and Vietnam","type":"Closest Meaning","q":"37. CLOSEST in meaning to 'shortcoming':\nThe major shortcoming of ASEAN as an organisation is the inability to go through many declarations, agreements, and instruments that have proliferated over the years.","opts":["A. advantage","B. benefit","C. drawback","D. success"],"ans":2,"note":"Từ đồng nghĩa: shortcoming (n) = drawback (n): thiếu sót, điểm yếu, hạn chế."},{"id":"u4_38","unit":"Unit 4: ASEAN and Vietnam","type":"Closest Meaning","q":"38. CLOSEST in meaning to 'emblem':\nThe emblem of the Association of Southeast Asian Nations was designed basing on rice - the most important crop for the Southeast Asian people.","opts":["A. banner","B. logo","C. motto","D. slogan"],"ans":1,"note":"Từ đồng nghĩa: emblem (n) = logo (n): biểu tượng, biểu trưng."},{"id":"u4_39","unit":"Unit 4: ASEAN and Vietnam","type":"Opposite Meaning","q":"39. OPPOSITE in meaning to 'prosperity':\nThe country's continued prosperity is dependent on the opportunities and achievements of all its residents.","opts":["A. poverty","B. inflation","C. insecurity","D. wealth"],"ans":0,"note":"Từ trái nghĩa: prosperity (n): sự thịnh vượng, giàu có >< poverty (n): sự nghèo đói."},{"id":"u4_40","unit":"Unit 4: ASEAN and Vietnam","type":"Opposite Meaning","q":"40. OPPOSITE in meaning to 'innocence':\nThe colour white symbolises a lot of things, and one is that it represents purity and innocence.","opts":["A. cleanness","B. immorality","C. honesty","D. guiltlessness"],"ans":1,"note":"Từ trái nghĩa: innocence (n): sự ngây thơ, trong trắng, vô tội >< immorality (n): sự vô đạo đức, đồi bại."},{"id":"u4_41","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"41. Word Form (STRENGTH): One of the important goals of ASEAN is to _____ the cultural exchange and economic development of its member countries.","opts":["A. strengthen","B. strength","C. strong","D. strongly"],"ans":0,"note":"Cấu tạo từ: Sau 'to' cần động từ nguyên mẫu (V-inf) → strengthen (v): củng cố, tăng cường (strength là danh từ, strong là tính từ)."},{"id":"u4_42","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"42. Word Form (STABLE): International programmes should aim to enhance cooperation for peace, _____ and development.","opts":["A. stable","B. stability","C. stabilize","D. stably"],"ans":1,"note":"Cấu tạo từ: Cấu trúc song song 'peace, _____ and development' (danh từ, danh từ và danh từ) → stability (n): sự ổn định."},{"id":"u4_43","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"43. Word Form (ECONOMY): In the past years, high _____ growth has enabled Viet Nam to increase people's living standards.","opts":["A. economical","B. economic","C. economy","D. economically"],"ans":1,"note":"Cấu tạo từ: Trước danh từ 'growth' cần tính từ chỉ kinh tế → economic growth (tăng trưởng kinh tế). Lưu ý: 'economical' nghĩa là tiết kiệm."},{"id":"u4_44","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"44. Word Form (CONSISTENT): Viet Nam is _____ a friend and reliable partner to all nations, and a responsible member of the international community.","opts":["A. consistent","B. consistency","C. consistently","D. inconsistent"],"ans":2,"note":"Cấu tạo từ: Bổ nghĩa cho động từ 'is' và cả cụm vị ngữ phía sau cần trạng từ → consistently (adv): một cách nhất quán, luôn luôn."},{"id":"u4_45","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"45. Word Form (SOLVE): That ASEAN Summit tried to find appropriate _____ to further accelerate the course of building the ASEAN Community.","opts":["A. solve","B. solvable","C. solutions","D. solving"],"ans":2,"note":"Cấu tạo từ: Sau tính từ 'appropriate' cần danh từ số nhiều đếm được (vì không có mạo từ a/an) → solutions (n): các giải pháp."},{"id":"u4_46","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"46. Word Form (PEACEFUL): Viet Nam always desires to work with its partners to build and reinforce strategic trust for _____, cooperation and development.","opts":["A. peaceful","B. peace","C. peacefully","D. peacemaker"],"ans":1,"note":"Cấu tạo từ: Cấu trúc song song sau giới từ 'for': '_____, cooperation and development' (danh từ) → peace (n): hòa bình."},{"id":"u4_47","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"47. Word Form (REPRESENT): Viet Nam will be the _____ of ASEAN and it will help promote regional economic integration and cooperation.","opts":["A. represent","B. representation","C. representative","D. representatively"],"ans":2,"note":"Cấu tạo từ: Sau mạo từ 'the' và trước 'of ASEAN' cần danh từ chỉ người/vai trò đại diện → representative (n): người/nước đại diện."},{"id":"u4_48","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"48. Word Form (MAINTAIN): Regular dialogue and cooperation contribute to the _____ of peace and security in the region.","opts":["A. maintain","B. maintenance","C. maintained","D. maintaining"],"ans":1,"note":"Cấu tạo từ: Sau mạo từ 'the' và trước giới từ 'of' cần danh từ → maintenance (n): sự duy trì."},{"id":"u4_49","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"49. Word Form (COOPERATIVE): The meetings stated the need to strengthen regional _____ in ASEAN.","opts":["A. cooperative","B. cooperate","C. cooperation","D. cooperatively"],"ans":2,"note":"Cấu tạo từ: Sau tính từ 'regional' cần danh từ làm tân ngữ cho 'strengthen' → cooperation (n): sự hợp tác khu vực."},{"id":"u4_50","unit":"Unit 4: ASEAN and Vietnam","type":"Word Form","q":"50. Word Form (ASSOCIATE): His mother is an active member of our school's parent-teacher _____ and she tried to arrange activities to raise money for it.","opts":["A. associate","B. associated","C. association","D. associating"],"ans":2,"note":"Cấu tạo từ: Cụm danh từ 'parent-teacher association' (hội phụ huynh - giáo viên) → association (n)."},{"id":"u5_01","unit":"Unit 5: Global Warming","type":"Phonetics","q":"1. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. [u]co[/u]nsume   B. [u]co[/u]nserve   C. [u]co[/u]mpost   D. [u]co[/u]mbust","opts":["A. consume","B. conserve","C. compost","D. combust"],"ans":2,"note":"Phát âm: A. consume /kənˈsjuːm/ (co = /kə/), B. conserve /kənˈsɜːv/ (co = /kə/), D. combust /kəmˈbʌst/ (co = /kə/) vs C. compost /ˈkɒmpɒst/ (co = /ˈkɒ/)."},{"id":"u5_02","unit":"Unit 5: Global Warming","type":"Phonetics","q":"2. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. poll[u]u[/u]tion   B. sol[u]u[/u]tion   C. cons[u]u[/u]me   D. d[u]u[/u]mping","opts":["A. pollution","B. solution","C. consume","D. dumping"],"ans":3,"note":"Phát âm: A. pollution /pəˈluːʃn/ (u = /uː/), B. solution /səˈluːʃn/ (u = /uː/), C. consume /kənˈsjuːm/ (u = /uː/) vs D. dumping /ˈdʌmpɪŋ/ (u = /ʌ/)."},{"id":"u5_03","unit":"Unit 5: Global Warming","type":"Phonetics","q":"3. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. rel[u]ea[/u]se   B. exp[u]o[/u]se   C. r[u]ai[/u]se   D. dev[u]i[/u]se","opts":["A. release","B. expose","C. raise","D. devise"],"ans":0,"note":"Phát âm: A. release /rɪˈliːs/ (ea = /iː/) vs B. expose /ɪkˈspəʊz/ (o = /əʊ/), C. raise /reɪz/ (ai = /eɪ/), D. devise /dɪˈvaɪz/ (i = /aɪ/)."},{"id":"u5_04","unit":"Unit 5: Global Warming","type":"Phonetics","q":"4. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. radi[u]a[/u]te   B. clim[u]a[/u]te   C. gener[u]a[/u]te   D. immigr[u]a[/u]te","opts":["A. radiate","B. climate","C. generate","D. immigrate"],"ans":1,"note":"Phát âm: A. radiate /ˈreɪdieɪt/ (a = /eɪ/), C. generate /ˈdʒenəreɪt/ (a = /eɪ/), D. immigrate /ˈɪmɪɡreɪt/ (a = /eɪ/) vs B. climate /ˈklaɪmət/ (a = /ə/)."},{"id":"u5_05","unit":"Unit 5: Global Warming","type":"Phonetics","q":"5. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. d[u]e[/u]stroy   B. [u]e[/u]mit   C. [u]e[/u]ffect   D. [u]e[/u]xpert","opts":["A. destroy","B. emit","C. effect","D. expert"],"ans":3,"note":"Phát âm: A. destroy /dɪˈstrɔɪ/ (e = /ɪ/), B. emit /iˈmɪt/ (e = /i/), C. effect /ɪˈfekt/ (e = /ɪ/) vs D. expert /ˈekspɜːt/ (e = /e/)."},{"id":"u5_06","unit":"Unit 5: Global Warming","type":"Stress","q":"Chọn từ có vị trí trọng âm khác các từ còn lại:\n6. A. discuss   B. decide   C. dirty   D. between","opts":["A. discuss","B. decide","C. dirty","D. between"],"ans":2,"note":"Trọng âm: A. discuss /dɪˈskʌs/ (âm 2), B. decide /dɪˈsaɪd/ (âm 2), D. between /bɪˈtwiːn/ (âm 2) vs C. dirty /ˈdɜːti/ (âm 1)."},{"id":"u5_07","unit":"Unit 5: Global Warming","type":"Stress","q":"Chọn từ có vị trí trọng âm khác các từ còn lại:\n7. A. atmosphere   B. conference   C. chemical   D. production","opts":["A. atmosphere","B. conference","C. chemical","D. production"],"ans":3,"note":"Trọng âm: A. atmosphere /ˈætməsfɪə(r)/ (âm 1), B. conference /ˈkɒnfərəns/ (âm 1), C. chemical /ˈkemɪkl/ (âm 1) vs D. production /prəˈdʌkʃn/ (âm 2)."},{"id":"u5_08","unit":"Unit 5: Global Warming","type":"Stress","q":"Chọn từ có vị trí trọng âm khác các từ còn lại:\n8. A. emission   B. contribute   C. argument   D. pollutant","opts":["A. emission","B. contribute","C. argument","D. pollutant"],"ans":2,"note":"Trọng âm: A. emission /iˈmɪʃn/ (âm 2), B. contribute /kənˈtrɪbjuːt/ (âm 2), D. pollutant /pəˈluːtənt/ (âm 2) vs C. argument /ˈɑːɡjumənt/ (âm 1)."},{"id":"u5_09","unit":"Unit 5: Global Warming","type":"Stress","q":"Chọn từ có vị trí trọng âm khác các từ còn lại:\n9. A. responsible   B. temperature   C. environment   D. renewable","opts":["A. responsible","B. temperature","C. environment","D. renewable"],"ans":1,"note":"Trọng âm: A. responsible /rɪˈspɒnsəbl/ (âm 2), C. environment /ɪnˈvaɪrənmənt/ (âm 2), D. renewable /rɪˈnjuːəbl/ (âm 2) vs B. temperature /ˈtemprətʃə(r)/ (âm 1)."},{"id":"u5_10","unit":"Unit 5: Global Warming","type":"Stress","q":"Chọn từ có vị trí trọng âm khác các từ còn lại:\n10. A. underground   B. neighborhood   C. separate   D. dangerous","opts":["A. underground","B. neighborhood","C. separate","D. dangerous"],"ans":0,"note":"Trọng âm: B. neighborhood /ˈneɪbəhʊd/ (âm 1), C. separate /ˈseprət/ (âm 1), D. dangerous /ˈdeɪndʒərəs/ (âm 1) vs A. underground /ˌʌndəˈɡraʊnd/ (âm 3)."},{"id":"u5_11","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"11. _____ that Mai is interested in environmental issues, Mike bought her a book about global warming.","opts":["A. Known","B. Knowing","C. To know","D. Know"],"ans":1,"note":"Mệnh đề phân từ hiện tại (V-ing): Chủ ngữ 'Mike' chủ động thực hiện hành động 'biết rằng' (Knowing that Mai is interested...) → dùng Knowing."},{"id":"u5_12","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"12. _____ badly by soot produced by their old coal stove, they decided to switch to an electric stove.","opts":["A. Affected","B. Affecting","C. To affect","D. Affect"],"ans":0,"note":"Mệnh đề phân từ quá khứ (V-ed/P2): Chủ ngữ 'they' bị tác động bởi bồ hóng ('by soot' — bị động) → dùng Affected (Bị ảnh hưởng nặng nề bởi bồ hóng...)."},{"id":"u5_13","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"13. The students took part in green activities, _____ more than 100 native trees in the local park.","opts":["A. plant","B. planting","C. to plant","D. planted"],"ans":1,"note":"Mệnh đề phân từ hiện tại (V-ing): Diễn tả hành động đi kèm / kết quả trực tiếp của chủ ngữ 'The students' (chủ động trồng cây) → planting."},{"id":"u5_14","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"14. _____ in open fires, rubbish and organic waste produce a great amount of black carbon.","opts":["A. Burnt","B. Burning","C. To burn","D. Burn"],"ans":0,"note":"Mệnh đề phân từ quá khứ (V-ed/P2): Chủ ngữ 'rubbish and organic waste' (rác thải) bị đốt (bị động) → Burnt (Khi bị đốt ngoài trời...)."},{"id":"u5_15","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"15. When _____ down for timber or farming, trees release a significant amount of carbon dioxide into the atmosphere.","opts":["A. cut","B. cutting","C. to cut","D. having cut"],"ans":0,"note":"Rút gọn mệnh đề trạng ngữ bị động: When (trees are) cut down... → rút gọn còn When cut (P2 của cut vẫn là cut)."},{"id":"u5_16","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"16. _____ extensive research on climate change and its global effects, Mike became deeply interested in environmental studies.","opts":["A. Done","B. Doing","C. To do","D. Do"],"ans":1,"note":"Mệnh đề phân từ hiện tại (V-ing): Chủ ngữ 'Mike' chủ động thực hiện hành động nghiên cứu → Doing extensive research..."},{"id":"u5_17","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"17. _____ widely for cooking and heating, sunlight and wind can reduce use of fossil fuels.","opts":["A. Used","B. Using","C. To use","D. Use"],"ans":0,"note":"Mệnh đề phân từ quá khứ (V-ed/P2): Chủ ngữ 'sunlight and wind' (ánh sáng mặt trời và gió) được sử dụng rộng rãi (bị động) → Used widely..."},{"id":"u5_18","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"18. _____ toxic gases into the atmosphere, factories contribute greatly to global warming.","opts":["A. Releasing","B. Released","C. Have released","D. Being released"],"ans":0,"note":"Mệnh đề phân từ hiện tại (V-ing): Chủ ngữ 'factories' chủ động thải khí độc ra môi trường → Releasing toxic gases..."},{"id":"u5_19","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"19. _____ the dark clouds gathering in the sky, Sarah is bringing an umbrella before going outside.","opts":["A. Seeing","B. Seen","C. See","D. To see"],"ans":0,"note":"Mệnh đề phân từ hiện tại (V-ing): Chủ ngữ 'Sarah' chủ động nhìn thấy mây đen kéo đến → Seeing the dark clouds..."},{"id":"u5_20","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"20. _____ by the rapid melting of polar ice, scientists have issued urgent warnings about the future impact of global warming.","opts":["A. Concern","B. Being concerned","C. Concerned","D. Concerning"],"ans":2,"note":"Mệnh đề phân từ quá khứ (V-ed/P2): Tính từ/phân từ bị động 'Concerned by...' (Lo ngại trước việc băng tan nhanh...)."},{"id":"u5_21","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"21. All of the disasters resulting from _____ will continue to have a devastating effect on socio-economic development.","opts":["A. floods","B. climate change","C. ecological balance","D. carbon footprint"],"ans":1,"note":"Từ vựng: climate change (n): biến đổi khí hậu (các thảm họa bắt nguồn từ biến đổi khí hậu)."},{"id":"u5_22","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"22. As temperature rise, polar ice caps _____ faster, adding more water to oceans.","opts":["A. flow","B. transport","C. produce","D. melt"],"ans":3,"note":"Từ vựng: melt (v): tan chảy (khi nhiệt độ tăng, các chỏm băng ở hai cực tan nhanh hơn)."},{"id":"u5_23","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"23. Higher sea levels can _____ to floods.","opts":["A. create","B. become","C. lead","D. happen"],"ans":2,"note":"Cấu trúc: lead to + N (dẫn đến điều gì) → lead to floods (gây ra lũ lụt)."},{"id":"u5_24","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"24. The consequence of global warming become more serious, and its negative _____ on the environment and people gets stronger.","opts":["A. impact","B. affect","C. result","D. consequence"],"ans":0,"note":"Từ vựng: negative impact on (n): tác động tiêu cực lên môi trường và con người ('affect' là động từ nên không đi sau tính từ 'negative')."},{"id":"u5_25","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"25. Viet Nam has been named among the 12 countries most _____ for climate change by the World Bank.","opts":["A. at risk","B. at danger","C. in risk","D. ready"],"ans":0,"note":"Cụm từ cố định: be at risk (for/of sth): gặp rủi ro, có nguy cơ cao (Việt Nam nằm trong nhóm 12 nước chịu rủi ro cao nhất do biến đổi khí hậu)."},{"id":"u5_26","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"26. Renewable energy can be replaced naturally without being _____ .","opts":["A. turned into","B. cut down","C. thrown away","D. used up"],"ans":3,"note":"Cụm động từ: be used up (bị dùng cạn kiệt) — năng lượng tái tạo có thể phục hồi tự nhiên mà không bị cạn kiệt."},{"id":"u5_27","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"27. Many species are in danger of _____ because their habitats are being destroyed.","opts":["A. extinction","B. destruction","C. pollution","D. existence"],"ans":0,"note":"Cụm từ: in danger of extinction (có nguy cơ tuyệt chủng)."},{"id":"u5_28","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"28. Everyone should take action to _____ global warming and protect our planet.","opts":["A. increase","B. accelerate","C. combat","D. promote"],"ans":2,"note":"Từ vựng: combat global warming (v): chống lại / ngăn chặn sự nóng lên toàn cầu."},{"id":"u5_29","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"29. We should reduce the use of coal, which is the dirtiest fuel and biggest _____ of CO2 emissions.","opts":["A. resource","B. source","C. origin","D. base"],"ans":1,"note":"Từ vựng: source of CO2 emissions (n): nguồn phát thải khí CO2 lớn nhất."},{"id":"u5_30","unit":"Unit 5: Global Warming","type":"Grammar & Vocab","q":"30. Rising sea levels can lead to the _____ of coastal cities and their surrounding areas.","opts":["A. appearance","B. flooding","C. overflow","D. drought"],"ans":1,"note":"Từ vựng: flooding (n): tình trạng ngập lụt (mực nước biển dâng dẫn đến ngập lụt các thành phố ven biển)."},{"id":"u5_31","unit":"Unit 5: Global Warming","type":"Error Identification","q":"31. Find the underlined part that needs correction:\nForests [u]absorb[/u] carbon dioxide [u]from[/u] the atmosphere, [u]to help[/u] to reduce [u]global[/u] temperatures.","opts":["A. absorb","B. from","C. to help","D. global"],"ans":2,"note":"Tìm lỗi sai: Mệnh đề phân từ hiện tại diễn tả kết quả/hành động bổ sung cho vế trước phải dùng V-ing → sửa 'to help' thành 'helping'."},{"id":"u5_32","unit":"Unit 5: Global Warming","type":"Error Identification","q":"32. Find the underlined part that needs correction:\n[u]When[/u] wood or coal [u]is burnt[/u], tiny pieces of black dust, [u]called[/u] soot, [u]is produced[/u].","opts":["A. When","B. is burnt","C. called","D. is produced"],"ans":3,"note":"Tìm lỗi sai: Chủ ngữ chính là 'tiny pieces' (số nhiều) nên động từ phải chia số nhiều → sửa 'is produced' thành 'are produced'."},{"id":"u5_33","unit":"Unit 5: Global Warming","type":"Error Identification","q":"33. Find the underlined part that needs correction:\n[u]Black[/u] carbon [u]contributes[/u] burning [u]crop waste[/u] and [u]wildfires[/u].","opts":["A. Black","B. contributes","C. crop waste","D. wildfires"],"ans":1,"note":"Tìm lỗi sai: Cấu trúc 'contribute to + V-ing/N' (góp phần vào việc gì) → thiếu giới từ 'to', sửa 'contributes' thành 'contributes to'."},{"id":"u5_34","unit":"Unit 5: Global Warming","type":"Error Identification","q":"34. Find the underlined part that needs correction:\n[u]Her[/u] grandpa is now [u]suffering[/u] from ill health [u]after[/u] many years of [u]works[/u] in the coal industry.","opts":["A. Her","B. suffering","C. after","D. works"],"ans":3,"note":"Tìm lỗi sai: Sau giới từ 'of' cần danh từ không đếm được 'work' (công việc/lao động) hoặc V-ing 'working', không dùng 'works' → sửa 'works' thành 'work'."},{"id":"u5_35","unit":"Unit 5: Global Warming","type":"Error Identification","q":"35. Find the underlined part that needs correction:\n[u]Grown[/u] crops in a [u]sustainable[/u] manner, people can help reduce the environmental [u]impact[/u] of [u]farming[/u].","opts":["A. Grown","B. sustainable","C. impact","D. farming"],"ans":0,"note":"Tìm lỗi sai: Chủ ngữ 'people' chủ động trồng trọt nên dùng phân từ hiện tại V-ing → sửa 'Grown' thành 'Growing'."},{"id":"u5_36","unit":"Unit 5: Global Warming","type":"Closest Meaning","q":"36. CLOSEST in meaning to 'released':\nGases released from vehicles and factories are harmful.","opts":["A. run out","B. flow out","C. let out","D. given off"],"ans":3,"note":"Từ đồng nghĩa: released (V-ed) = given off (phân từ của give off): được thải ra, tỏa ra (khí thải)."},{"id":"u5_37","unit":"Unit 5: Global Warming","type":"Closest Meaning","q":"37. CLOSEST in meaning to 'cause':\nWhich human activity is the main cause of global warming nowadays?","opts":["A. result","B. consequence","C. reason","D. impact"],"ans":2,"note":"Từ đồng nghĩa: cause (n) = reason (n): nguyên nhân, lý do chính."},{"id":"u5_38","unit":"Unit 5: Global Warming","type":"Closest Meaning","q":"38. CLOSEST in meaning to 'vulnerable':\nMany coastal communities are now vulnerable to the effects of rising sea levels caused by global warming.","opts":["A. resistant","B. sensitive","C. immune","D. protected"],"ans":1,"note":"Từ đồng nghĩa: vulnerable (adj) = sensitive (adj): dễ bị tổn thương, nhạy cảm trước tác động."},{"id":"u5_39","unit":"Unit 5: Global Warming","type":"Opposite Meaning","q":"39. OPPOSITE in meaning to 'adequate':\nWe all have the right to an adequate standard of living for ourselves and our families including adequate housing.","opts":["A. not enough","B. not important","C. not expensive","D. not luxurious"],"ans":0,"note":"Từ trái nghĩa: adequate (adj): đầy đủ, tương xứng >< not enough: không đủ."},{"id":"u5_40","unit":"Unit 5: Global Warming","type":"Opposite Meaning","q":"40. OPPOSITE in meaning to 'deforestation':\nPeople should know about the consequences of deforestation which contributes to global warming.","opts":["A. afforestation","B. modernization","C. industrialization","D. socialization"],"ans":0,"note":"Từ trái nghĩa: deforestation (n): nạn phá rừng >< afforestation (n): sự trồng rừng."},{"id":"u5_41","unit":"Unit 5: Global Warming","type":"Word Form","q":"41. Word Form (POLLUTE): These heat-trapping _____ are known as greenhouse gases and their impact is called the greenhouse effect.","opts":["A. pollute","B. pollutants","C. pollution","D. polluted"],"ans":1,"note":"Cấu tạo từ: Sau 'These heat-trapping' cần danh từ đếm được số nhiều chỉ chất gây ô nhiễm → pollutants (n): các chất gây ô nhiễm."},{"id":"u5_42","unit":"Unit 5: Global Warming","type":"Word Form","q":"42. Word Form (EMIT): The conference will require reducing global CO2 _____ by 50 percent by 2030.","opts":["A. emit","B. emitted","C. emissions","D. emitting"],"ans":2,"note":"Cấu tạo từ: Cụm danh từ 'global CO2 emissions' (lượng khí thải CO2 toàn cầu) → emissions (n)."}];
+
+let dcSession = null;
+const savedPlayer = localStorage.getItem('yuha_dc_player') || '';
+if ($('#dcPlayer')) $('#dcPlayer').value = savedPlayer;
+
+function getLeaderboardRecords() {
+  const localRecords = JSON.parse(localStorage.getItem('yuha_dc_lb') || '[]');
+  const remoteRecords = store
+    .filter(w => w.cat === LB_CAT)
+    .map(w => {
+      let meta = {};
+      try { meta = JSON.parse(w.ex || '{}'); } catch {}
+      return {
+        id: w.id,
+        name: w.word || 'Ẩn danh',
+        score: Number(meta.score) || 0,
+        total: Number(meta.total) || 1,
+        pct: Number(meta.pct) || 0,
+        sec: Number(meta.sec) || 0,
+        scope: meta.scope || 'ALL',
+        ts: Number(w.ts) || 0
+      };
+    });
+  const map = new Map();
+  [...localRecords, ...remoteRecords].forEach(r => {
+    const k = r.id || (r.name + '_' + r.ts);
+    map.set(k, r);
+  });
+  return [...map.values()];
+}
+
+async function saveLeaderboardRecord(rec) {
+  const localRecords = JSON.parse(localStorage.getItem('yuha_dc_lb') || '[]');
+  localRecords.push(rec);
+  localStorage.setItem('yuha_dc_lb', JSON.stringify(localRecords.slice(-200)));
+
+  try {
+    await api('', {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        id: rec.id,
+        cat: LB_CAT,
+        word: rec.name,
+        en: rec.scope,
+        vi: rec.score + '/' + rec.total + ' (' + rec.pct + '%)',
+        ex: JSON.stringify({ score: rec.score, total: rec.total, pct: rec.pct, sec: rec.sec, scope: rec.scope }),
+        ts: rec.ts
+      })
+    });
+    await load();
+  } catch (err) {
+    console.warn('Lưu bảng xếp hạng lên Supabase chưa thành công, đã lưu trên trình duyệt:', err);
+    renderDcLeaderboard();
+  }
+}
+
+function formatDuration(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return m > 0 ? m + 'p ' + s + 's' : s + 's';
+}
+
+function renderDcLeaderboard() {
+  const box = $('#dcLeaderboard');
+  if (!box) return;
+  const filterScope = $('#lbFilter') ? $('#lbFilter').value : 'ALL';
+  let records = getLeaderboardRecords();
+  if (filterScope !== 'ALL') {
+    records = records.filter(r => r.scope === filterScope);
+  }
+  records.sort((a, b) => (b.pct - a.pct) || (b.score - a.score) || (a.sec - b.sec) || (b.ts - a.ts));
+
+  box.replaceChildren();
+  if (!records.length) {
+    box.append(h('p', 'empty', 'Chưa có lượt làm bài nào. Nhập tên và bấm “Bắt đầu làm bài” để lên bảng xếp hạng!'));
+    return;
+  }
+
+  const table = h('table', 'lb-table');
+  const thead = document.createElement('thead');
+  const trH = document.createElement('tr');
+  ['Hạng', 'Tên học sinh', 'Điểm', 'Tỷ lệ', 'Thời gian', 'Phạm vi'].forEach(txt => trH.append(h('th', null, txt)));
+  thead.append(trH);
+  table.append(thead);
+
+  const tbody = document.createElement('tbody');
+  records.slice(0, 30).forEach((r, idx) => {
+    const tr = document.createElement('tr');
+    const tdRank = document.createElement('td');
+    const badge = h('span', 'rank-badge' + (idx < 3 ? ' rank-' + (idx + 1) : ''), String(idx + 1));
+    tdRank.append(badge);
+
+    const scopeLabel = r.scope === 'ALL' ? 'Unit 4 + 5' : r.scope.replace('Unit ', 'U').split(':')[0];
+    tr.append(
+      tdRank,
+      h('td', null, r.name),
+      h('td', null, r.score + '/' + r.total),
+      h('td', null, r.pct + '%'),
+      h('td', null, formatDuration(r.sec)),
+      h('td', null, scopeLabel)
+    );
+    tbody.append(tr);
+  });
+  table.append(tbody);
+  box.append(table);
+}
+
+if ($('#lbFilter')) $('#lbFilter').addEventListener('change', renderDcLeaderboard);
+if ($('#lbExport')) $('#lbExport').addEventListener('click', () => {
+  const recs = getLeaderboardRecords();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(recs, null, 2)], { type: 'application/json' }));
+  a.download = 'bang-xep-hang-anh11.json';
+  a.click();
+});
+
+function startDcQuiz(customPool, customScopeLabel) {
+  const nameInput = $('#dcPlayer');
+  const playerName = (nameInput.value || '').trim();
+  if (!playerName) {
+    msg('Vui lòng nhập tên người làm quiz trước khi bắt đầu!');
+    nameInput.focus();
+    return;
+  }
+  msg('');
+  localStorage.setItem('yuha_dc_player', playerName);
+
+  const unitVal = $('#dcUnit').value;
+  const typeVal = $('#dcType').value;
+  const orderVal = $('#dcOrder').value;
+  const countVal = Math.max(1, Math.min(92, parseInt($('#dcNum').value, 10) || 20));
+  $('#dcNum').value = countVal;
+
+  let pool = customPool || DE_CUONG_ANH11.filter(item =>
+    (unitVal === 'ALL' || item.unit === unitVal) &&
+    (typeVal === 'ALL' || item.type === typeVal)
+  );
+
+  if (!pool.length) {
+    msg('Không có câu hỏi nào khớp với bộ lọc đã chọn.');
+    return;
+  }
+
+  if (!customPool) {
+    pool = orderVal === 'shuffle' ? shuffle(pool) : pool.slice();
+    pool = pool.slice(0, Math.min(countVal, pool.length));
+  }
+
+  dcSession = {
+    player: playerName,
+    scope: customScopeLabel || unitVal,
+    items: pool,
+    idx: 0,
+    score: 0,
+    answered: false,
+    wrongItems: [],
+    startTime: Date.now()
+  };
+  renderDcQuestion();
+}
+
+function renderDcQuestion() {
+  const box = $('#dcBox');
+  box.replaceChildren();
+  if (!dcSession) {
+    setQuizFocus(false);
+    return;
+  }
+  setQuizFocus(true);
+
+  const s = dcSession;
+  if (s.idx >= s.items.length) {
+    const elapsedSec = Math.max(1, Math.round((Date.now() - s.startTime) / 1000));
+    const pct = Math.round((s.score / s.items.length) * 100);
+
+    const rec = {
+      id: 'lb_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      name: s.player,
+      score: s.score,
+      total: s.items.length,
+      pct: pct,
+      sec: elapsedSec,
+      scope: s.scope,
+      ts: Date.now()
+    };
+    saveLeaderboardRecord(rec);
+
+    const card = h('div', 'card');
+    card.append(
+      h('span', 'badge', 'Hoàn thành bài luyện tập'),
+      h('div', 'qprompt', 'Chúc mừng ' + s.player + '! Điểm: ' + s.score + ' / ' + s.items.length + ' (' + pct + '%)'),
+      h('div', 'en', 'Thời gian làm bài: ' + formatDuration(elapsedSec) + ' · Kết quả đã lưu vào Bảng xếp hạng.')
+    );
+
+    const actions = h('div', 'qfoot');
+    const retryBtn = h('button', 'btn te', '🔄 Làm lượt mới');
+    retryBtn.type = 'button';
+    retryBtn.onclick = () => startDcQuiz();
+    actions.append(retryBtn);
+
+    if (s.wrongItems.length > 0) {
+      const retryWrongBtn = h('button', 'btn', '⚡ Làm lại ' + s.wrongItems.length + ' câu sai');
+      retryWrongBtn.type = 'button';
+      retryWrongBtn.onclick = () => startDcQuiz(shuffle(s.wrongItems), s.scope);
+      actions.append(retryWrongBtn);
+    }
+
+    const backBtn = h('button', 'btn sec', '🏆 Xem Bảng xếp hạng & Menu');
+    backBtn.type = 'button';
+    backBtn.onclick = () => {
+      dcSession = null;
+      box.replaceChildren();
+      setQuizFocus(false);
+      renderDcLeaderboard();
+    };
+    actions.append(backBtn);
+
+    card.append(actions);
+    box.append(card);
+    return;
+  }
+
+  s.answered = false;
+  const bar = h('div', 'quiz-focus-bar');
+  bar.append(h('span', 'quiz-focus-title', '🎯 Đề Cương Anh 11 — Chế độ làm bài tập trung'));
+  const exitBtn = h('button', 'lnk dg', '✕ Thoát bài làm');
+  exitBtn.type = 'button';
+  exitBtn.onclick = () => {
+    dcSession = null;
+    box.replaceChildren();
+    setQuizFocus(false);
+  };
+  bar.append(exitBtn);
+  box.append(bar);
+
+  const item = s.items[s.idx];
+  const card = h('div', 'card');
+
+  const prog = h('div', 'prog-bar');
+  const fill = h('div', 'prog-fill');
+  fill.style.width = Math.round(((s.idx) / s.items.length) * 100) + '%';
+  prog.append(fill);
+
+  const meta = h('div', 'qmeta');
+  meta.append(
+    h('span', null, 'Thí sinh: ' + s.player + ' · Câu ' + (s.idx + 1) + '/' + s.items.length),
+    h('span', null, 'Đúng: ' + s.score)
+  );
+
+  const tags = h('div', 'top');
+  tags.append(h('span', 'badge', item.unit), h('span', 'badge', item.type));
+
+  card.append(prog, meta, tags, formatPromptNode('qprompt', item.q));
+
+  const opts = h('div', 'opts');
+  item.opts.forEach((optText, optIdx) => {
+    const btn = h('button', 'opt', optText);
+    btn.type = 'button';
+    btn.onpointerdown = () => { if (!s.answered) playQuizFx('tap'); };
+    btn.onclick = () => {
+      if (s.answered) return;
+      s.answered = true;
+      const isRight = optIdx === item.ans;
+      if (isRight) s.score++;
+      else s.wrongItems.push(item);
+      playQuizFx(isRight ? 'ok' : 'no');
+
+      btn.blur();
+      opts.querySelectorAll('button').forEach((b, idx) => {
+        b.disabled = true;
+        b.blur();
+        b.classList.remove('no', 'ok');
+        if (idx === item.ans) b.classList.add('ok');
+        else if (b === btn) b.classList.add('no');
+      });
+
+      if (item.note) {
+        card.append(formatPromptNode('qnote', '💡 Giải thích: ' + item.note));
+      }
+      const foot = h('div', 'qfoot');
+      foot.append(h('span', 'vi', isRight ? '✅ Chính xác!' : '❌ Chưa đúng — Đáp án: ' + item.opts[item.ans]));
+      const next = h('button', 'btn te', s.idx + 1 < s.items.length ? 'Câu tiếp theo →' : 'Nộp bài & Xem xếp hạng');
+      next.type = 'button';
+      next.onclick = () => { s.idx++; renderDcQuestion(); };
+      foot.append(next);
+      card.append(foot);
+    };
+    opts.append(btn);
+  });
+
+  card.append(opts);
+  box.append(card);
+}
+
+if ($('#dcStart')) $('#dcStart').addEventListener('click', () => startDcQuiz());
+if ($('#dcStartAll')) $('#dcStartAll').addEventListener('click', () => {
+  $('#dcUnit').value = 'ALL';
+  $('#dcType').value = 'ALL';
+  $('#dcOrder').value = 'seq';
+  $('#dcNum').value = DE_CUONG_ANH11.length;
+  startDcQuiz(DE_CUONG_ANH11.slice(), 'ALL');
+});
+
+
+/* ================= ĐỀ CƯƠNG LỊCH SỬ 11 & BẢNG XẾP HẠNG ================= */
+const DE_CUONG_SU11 = [{"id": "su_01", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 1. Sau cách mạng tháng Hai năm 1917, giai cấp tư sản ở nước Nga đã thành lập", "opts": ["A. Chính phủ tư sản lâm thời", "B. Chính phủ dân tộc dân chủ", "C. Chính quyền Xô viết", "D. Chính phủ dân chủ cộng hòa"], "ans": 0, "note": "Sau Cách mạng tháng Hai năm 1917, ở Nga xuất hiện cục diện hai chính quyền song song tồn tại: Chính phủ tư sản lâm thời và các Xô viết đại biểu công nhân, nông dân, binh lính."}, {"id": "su_02", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 2. Sau Cách mạng tháng Hai năm 1917, chính quyền cách mạng của quần chúng nhân dân được thiết lập ở nước Nga được gọi là", "opts": ["A. chính phủ tư sản lâm thời", "B. chính phủ dân tộc dân chủ", "C. chính quyền Xô viết", "D. chính phủ dân chủ cộng hòa"], "ans": 2, "note": "Quần chúng nhân dân (công nhân, nông dân, binh lính) đã lập ra các Xô viết — tức chính quyền Xô viết."}, {"id": "su_03", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 3. Ngay sau khi thành lập (1917), chính quyền Xô viết ở Nga do Lê-nin đứng đầu đã", "opts": ["A. ban hành “Sắc lệnh hoà bình” và “Sắc lệnh ruộng đất”.", "B. giúp đỡ các nước xã hội chủ nghĩa xây dựng đất nước.", "C. tiến hành công cuộc cải tổ toàn diện đất nước.", "D. lãnh đạo nhân dân lật đổ chế độ Nga hoàng."], "ans": 0, "note": "Đêm 25/10/1917 (lịch Nga), Đại hội Xô viết toàn Nga lần thứ II khai mạc, thành lập Chính phủ Xô viết do Lê-nin đứng đầu và thông qua “Sắc lệnh hòa bình” cùng “Sắc lệnh ruộng đất”."}, {"id": "su_04", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 4. Quốc gia nào sau đây đã thành lập nhà nước chuyên chính vô sản đầu tiên trên thế giới?", "opts": ["A. Trung Quốc.", "B. Pháp.", "C. Liên Xô.", "D. Mĩ"], "ans": 2, "note": "Cách mạng tháng Mười Nga (1917) thắng lợi dẫn tới sự ra đời của Nhà nước Xô viết (sau này là Liên Xô) — nhà nước chuyên chính vô sản đầu tiên trên thế giới."}, {"id": "su_05", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 5. Cách mạng tháng Hai năm 1917 ở Nga đã lật đổ", "opts": ["A. chế độ quân chủ chuyên chế", "B. chế độ độc tài quân sự", "C. chính phủ tư sản lâm thời.", "D. chính quyền Xô viết"], "ans": 0, "note": "Cách mạng tháng Hai năm 1917 ở Nga là cuộc cách mạng dân chủ tư sản kiểu mới, đã lật đổ chế độ quân chủ chuyên chế Nga hoàng."}, {"id": "su_06", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 6. Năm 1924, Hiến pháp đầu tiên của Liên Xô đã", "opts": ["A. hoàn thành quá trình thành lập nhà nước Liên Xô", "B. kết thúc cuộc chiến tranh bảo vệ tổ quốc.", "C. giải quyết yêu cầu hòa bình cho nhân dân", "D. giải quyết vấn đề ruộng đất cho nông dân"], "ans": 0, "note": "Tháng 1/1924, bản Hiến pháp đầu tiên của Liên Xô được thông qua, đánh dấu việc hoàn thành quá trình thành lập Nhà nước Liên bang Cộng hòa xã hội chủ nghĩa Xô viết."}, {"id": "su_07", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 7. Lãnh đạo cách mạng tháng Mười Nga năm 1917 là", "opts": ["A. Các Mác.", "B. Ăngghen.", "C. Xtalin.", "D. Lênin."], "ans": 3, "note": "V.I. Lê-nin và Đảng Bônsêvích là người trực tiếp lãnh đạo Cách mạng tháng Mười Nga năm 1917 giành thắng lợi."}, {"id": "su_08", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 8. Liên bang Cộng hoà xã hội chủ nghĩa Xô viết được thành lập trong bối cảnh lịch sử nào sau đây?", "opts": ["A. Các nước cộng hòa Xô viết phát triển không đồng đều về kinh tế.", "B. Mâu thuẫn giữa các dân tộc Nga với chế độ Nga hoàng gay gắt.", "C. Các nước cộng hòa Xô Viết có sự thống nhất về chính sách phát triển.", "D. Mâu thuẫn giữa nước Nga với các nước cộng hòa Xô viết gay gắt."], "ans": 0, "note": "Đến năm 1922, các nước cộng hòa Xô viết có sự phát triển không đồng đều về kinh tế, văn hóa, chính trị (Nga có nền công nghiệp tương đối phát triển, các nước khác còn nông nghiệp lạc hậu)."}, {"id": "su_09", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 9. Đặc điểm nổi bật của tình hình nước Nga sau cách mạng tháng Hai năm 1917 là", "opts": ["A. hai chính quyền song song tồn tại.", "B. Nhân dân lên nắm chính quyền.", "C. ba chính quyền tồn tại đồng thời.", "D. giai cấp tư sản nắm chính quyền."], "ans": 0, "note": "Đặc điểm độc đáo nhất của nước Nga sau Cách mạng tháng Hai 1917 là cục diện hai chính quyền song song tồn tại (Chính phủ tư sản lâm thời và Xô viết)."}, {"id": "su_10", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 10. Mục tiêu của việc thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết là", "opts": ["A. chống lại sự tấn công của 14 nước đế quốc.", "B. thực hiện hiệu quả chính sách kinh tế mới.", "C. hợp tác, giúp đỡ lẫn nhau để cùng phát triển.", "D. chống lại cuộc tấn công của phát xít Đức."], "ans": 2, "note": "Các nước cộng hòa Xô viết cần liên minh, hợp tác, giúp đỡ lẫn nhau về mọi mặt để cùng phát triển kinh tế, văn hóa và bảo vệ đất nước."}, {"id": "su_11", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 11. Cách mạng tháng Mười Nga năm 1917 đã", "opts": ["A. lật đổ được Chính phủ tư sản lâm thời.", "B. lật đổ được chế độ quân chủ chuyên chế.", "C. đưa nước Nga ra khỏi cuộc Chiến tranh thế giới.", "D. giải phóng các dân tộc khỏi chế độ tư bản chủ nghĩa."], "ans": 0, "note": "Cách mạng tháng Mười Nga 1917 đã lật đổ Chính phủ tư sản lâm thời, thiết lập chính quyền Xô viết trên toàn nước Nga."}, {"id": "su_12", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 12. Thắng lợi nào sau đây dẫn đến sự ra đời của Nhà nước xã hội chủ nghĩa đầu tiên trên thế giới?", "opts": ["A. Cách mạng tháng Hai (1917) ở Nga.", "B. Cách mạng tháng Mười Nga (1917).", "C. Cách mạng Nga năm 1905 - 1907.", "D. Công xã Pa-ri năm 1871 ở Pháp."], "ans": 1, "note": "Cách mạng tháng Mười Nga năm 1917 thắng lợi đã khai sinh ra Nhà nước xã hội chủ nghĩa đầu tiên trên thế giới."}, {"id": "su_13", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 13. Nhận xét nào sau đây là đúng về tình hình kinh tế - xã hội các nước Đông Âu từ năm 1950 đến nửa đầu những năm 70 của thế kỉ XX?", "opts": ["A. Phát triển, đạt nhiều thành tựu", "B. Khủng hoảng trầm trọng", "C. Phát triển xen lẫn suy thoái", "D. Phát triển thần kì"], "ans": 0, "note": "Từ năm 1950 đến nửa đầu những năm 70 của thế kỉ XX, với sự giúp đỡ của Liên Xô và nỗ lực của bản thân, các nước Đông Âu phát triển và đạt được nhiều thành tựu quan trọng."}, {"id": "su_14", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 14. Quốc gia nào sau đây ở châu Á chọn con đường phát triển lên chủ nghĩa xã hội?", "opts": ["A. Trung Quốc.", "B. Nhật Bản.", "C. Thái Lan.", "D. Hàn Quốc."], "ans": 0, "note": "Năm 1949, nước Cộng hòa Nhân dân Trung Hoa thành lập, lựa chọn con đường đi lên chủ nghĩa xã hội."}, {"id": "su_15", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 15. Quốc gia nào sau đây ở khu vực Đông Nam Á chọn con đường phát triển lên chủ nghĩa xã hội?", "opts": ["A. Việt Nam.", "B. Inđônêxia.", "C. Thái Lan.", "D. Philíppin."], "ans": 0, "note": "Ở Đông Nam Á, Việt Nam (và Lào) đã lựa chọn con đường phát triển lên chủ nghĩa xã hội."}, {"id": "su_16", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 16. Quốc gia nào sau đây ở Mĩ la tinh chọn con đường phát triển lên chủ nghĩa xã hội?", "opts": ["A. Cuba.", "B. Braxin.", "C. Áchentina.", "D. Mêhicô."], "ans": 0, "note": "Sau thắng lợi của Cách mạng Cuba (1/1/1959), từ năm 1961 Cuba bước vào thời kì xây dựng chủ nghĩa xã hội."}, {"id": "su_17", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 17. Chính sách đối ngoại của Trung Quốc từ những năm 80 của thế kỉ XX là", "opts": ["A. thiết lập quan hệ đối tác chiến lược với tất cả các quốc gia", "B. thực hiện chính sách cấm vận đối với khu vực Đông Nam Á.", "C. đa dạng hóa, đa phương hóa trong quan hệ với các nước.", "D. bắt tay với Mĩ chống lại Liên Xô và các nước Tây Âu."], "ans": 2, "note": "Từ những năm 80 của thế kỉ XX, Trung Quốc điều chỉnh chính sách đối ngoại theo hướng đa dạng hóa, đa phương hóa quan hệ quốc tế để phục vụ công cuộc hiện đại hóa."}, {"id": "su_18", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 18. Mục tiêu chủ yếu của công cuộc cải cách, mở cửa ở Trung Quốc (1978) là", "opts": ["A. đưa Trung Quốc thành quốc gia giàu mạnh, dân chủ, văn minh.", "B. mở rộng quan hệ hợp tác toàn diện với các nước tư bản phát triển.", "C. hoàn thành triệt để cuộc cách mạng dân tộc dân chủ nhân dân.", "D. phát triển kinh tế xã hội chủ nghĩa do Nhà nước nắm độc quyền."], "ans": 0, "note": "Đường lối cải cách, mở cửa (12/1978) nhằm biến Trung Quốc thành quốc gia xã hội chủ nghĩa giàu mạnh, dân chủ và văn minh."}, {"id": "su_19", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 19. Trước chiến tranh thế giới II, quốc gia duy nhất đi theo con đường xã hội chủ nghĩa là", "opts": ["A. Lào.", "B. Trung Quốc.", "C. Liên Xô.", "D. Việt Nam."], "ans": 2, "note": "Trước Chiến tranh thế giới thứ hai, Liên Xô là quốc gia duy nhất trên thế giới đi theo con đường xã hội chủ nghĩa."}, {"id": "su_20", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 20. Năm 1948, ở châu Á, quốc gia nào sau đây đi lên xây dựng chủ nghĩa xã hội?", "opts": ["A. Triều Tiên.", "B. Cu Ba.", "C. Việt Nam.", "D. Lào."], "ans": 0, "note": "Tháng 9/1948, nước Cộng hòa Dân chủ Nhân dân Triều Tiên được thành lập, đi lên xây dựng chủ nghĩa xã hội."}, {"id": "su_21", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 21. Trong công cuộc cải cách, mở cửa (12/1978), Trung Quốc xác định lấy phát triển lĩnh vực nào làm trung tâm?", "opts": ["A. kinh tế", "B. chính trị", "C. quân sự", "D. văn hóa"], "ans": 0, "note": "Đường lối cải cách, mở cửa năm 1978 của Trung Quốc chủ trương lấy phát triển kinh tế làm trung tâm."}, {"id": "su_22", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 22. Trong 30 năm thực hiện đường lối cải cách (1978 - 2008), Trung Quốc đã đạt được thành tựu nào sau đây về kinh tế?", "opts": ["A. Là quốc gia thứ ba thế giới có tàu và người bay vào vũ trụ", "B. Thiết lập được quan hệ đối ngoại với hầu hết các quốc gia", "C. Là cường quốc xuất khẩu vũ khí và trang thiết bị quân sự", "D. Là quốc gia có tốc độ phát triển kinh tế nhanh nhất thế giới."], "ans": 3, "note": "Trong 30 năm cải cách (1978 - 2008), tốc độ tăng trưởng GDP của Trung Quốc đạt mức cao nhất thế giới (bình quân gần 10%/năm)."}, {"id": "su_23", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 23. Sự ra đời của quốc gia nào sau đây đã mở rộng không gian địa lý của chủ nghĩa xã hội sang khu vực Mĩ Latinh?", "opts": ["A. Thái Lan.", "B. Cuba.", "C. Ấn Độ.", "D. Iran."], "ans": 1, "note": "Thắng lợi của cách mạng Cuba (1959) và việc Cuba đi lên chủ nghĩa xã hội (1961) đã mở rộng không gian địa lí của chủ nghĩa xã hội sang khu vực Mĩ Latinh."}, {"id": "su_24", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 24. Năm 2010, ở châu Á, quốc gia nào sau đây có quy mô kinh tế lớn thứ hai thế giới?", "opts": ["A. Trung Quốc.", "B. Ấn Độ.", "C. Anh.", "D. Pháp."], "ans": 0, "note": "Năm 2010, kinh tế Trung Quốc vượt qua Nhật Bản, vươn lên đứng thứ hai thế giới (sau Mĩ)."}, {"id": "su_25", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 25. Nguyên nhân khách quan dẫn đến sự sụp đổ chủ nghĩa xã hội ở Liên Xô và Đông Âu là", "opts": ["A. đường lối lãnh đạo chủ quan, duy ý chí.", "B. chưa khai thác tốt thành tựu khoa học kĩ thuật.", "C. công cuộc cải tổ đất nước có nhiều sai lầm.", "D. sự chống phá quyết liệt của các thế lực thù địch."], "ans": 3, "note": "Sự chống phá quyết liệt của các thế lực thù địch trong và ngoài nước (diễn biến hòa bình) là nguyên nhân khách quan dẫn tới sự sụp đổ của CNXH ở Liên Xô và Đông Âu."}, {"id": "su_26", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 26. Một trong những nguyên nhân chủ quan dẫn đến sự sụp đổ của chế độ xã hội chủ nghĩa ở Liên Xô và Đông Âu là", "opts": ["A. sự chống phá của các thế lực thù địch.", "B. đường lối lãnh đạo chủ quan, duy ý chí.", "C. không chịu tiến hành cải tổ đất nước", "D. niềm tin của các tầng lớp nhân dân suy giảm"], "ans": 1, "note": "Đường lối lãnh đạo mang tính chủ quan, duy ý chí; cơ chế tập trung quan liêu bao cấp làm cho sản xuất trì trệ là nguyên nhân chủ quan quan trọng dẫn đến sự sụp đổ."}, {"id": "su_27", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 27. Về chính trị, công cuộc cải cách mở cửa của Trung Quốc (1978) đạt được thành tựu nổi bật sau đây?", "opts": ["A. Xây dựng được hệ thống lí luận chủ nghĩa xã hội đặc sắc Trung Quốc.", "B. Duy trì được tốc độ tăng trưởng kinh tế cao liên tục trong nhiều năm", "C. Đời sống các tầng lớp nhân dân ngày càng được cải thiện và nâng cao.", "D. Trở thành cường quốc về xuất khẩu vũ khí và trong thiết bị quân sự"], "ans": 0, "note": "Về chính trị - tư tưởng, Trung Quốc đã xây dựng được hệ thống lí luận về chủ nghĩa xã hội đặc sắc Trung Quốc (các đáp án B, C thuộc về kinh tế - xã hội)."}, {"id": "su_28", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 28. Một trong những khó khăn của Cuba trong công cuộc xây dựng chủ nghĩa xã hội từ 1991 đến nay là", "opts": ["A. lệnh cấm vận kéo dài của Mĩ và phương Tây.", "B. sự chống phá quyết liệt của các thế lực thù địch.", "C. mô hình kinh tế tập trung bao cấp kém hiệu quả.", "D. mâu thuẫn sắc tộc, tôn giáo không thể điều hòa"], "ans": 0, "note": "Từ năm 1991 đến nay, sau khi hệ thống XHCN ở Liên Xô và Đông Âu tan rã, Cuba gặp nhiều khó khăn đặc biệt là lệnh bao vây, cấm vận kéo dài của Mĩ."}, {"id": "su_29", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 29. Năm 1999, Trung Quốc đã thu hồi chủ quyền đối với vùng lãnh thổ nào sau đây?", "opts": ["A. Ma Cao.", "B. Thượng Hải.", "C. Đài Loan.", "D. Hồng Kông."], "ans": 0, "note": "Trung Quốc thu hồi chủ quyền đối với Hồng Kông năm 1997 (từ Anh) và Ma Cao năm 1999 (từ Bồ Đào Nha)."}, {"id": "su_30", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 30. Miền Bắc Việt Nam tiến lên xây dựng chủ nghĩa xã hội sau thắng lợi của", "opts": ["A. cuộc kháng chiến chống thực dân Pháp năm 1954.", "B. Hiệp định Pari về Việt Nam được kí kết năm 1973.", "C. cuộc kháng chiến chống Mĩ và tay sai năm 1975.", "D. quá trình thống nhất hai miền Nam - Bắc năm 1976."], "ans": 0, "note": "Sau thắng lợi của cuộc kháng chiến chống thực dân Pháp năm 1954 (Hiệp định Giơnevơ), miền Bắc được hoàn toàn giải phóng và bước vào thời kì quá độ lên chủ nghĩa xã hội."}, {"id": "su_tf_01", "kind": "tf", "part": "Phần II: Trắc nghiệm Đúng / Sai", "q": "Câu 1. Đọc đoạn tư liệu sau đây:\n“Đến năm 1922, nước Nga Xô viết và các nước cộng hòa Xô viết đồng minh có sự phát triển không đồng đều về kinh tế, văn hóa, chính trị. Trong khi Nga là nước có nền kinh tế công nghiệp tương đối phát triển (nhờ thực hiện chính sách Kinh tế mới), các nước khác vẫn trong tình trạng nông nghiệp lạc hậu. Các nước cộng hòa Xô viết cũng chưa có sự thống nhất về các chính sách phát triển kinh tế, văn hóa, giáo dục,... Điều đó đặt ra yêu cầu phải hợp tác, giúp đỡ lẫn nhau để cùng phát triển”\n(Sách giáo khoa Lịch sử 11, Bộ Cánh diều, tr.21)", "stmts": [{"label": "a", "text": "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết được thành lập năm 1922 trong bối cảnh kinh tế nước Nga và các nước Xô viết khác có sự phát triển tương đối đồng đều", "ans": false, "note": "SAI — Tư liệu nêu rõ đến năm 1922, nước Nga và các nước cộng hòa Xô viết đồng minh có sự phát triển “không đồng đều” về kinh tế, văn hóa, chính trị."}, {"label": "b", "text": "Một trong những nguyên nhân thúc đẩy sự thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết là do nhu cầu hợp tác, giúp đỡ nhau để cùng phát triển", "ans": true, "note": "ĐÚNG — Sự chênh lệch phát triển và thiếu thống nhất chính sách đặt ra yêu cầu các nước phải hợp tác, giúp đỡ lẫn nhau để cùng phát triển."}, {"label": "c", "text": "Trước khi thành lập Liên bang Xô viết, các nước cộng hòa Xô viết đã có sự thống nhất bước đầu về các chính sách phát triển", "ans": false, "note": "SAI — Trước khi thành lập Liên bang Xô viết, các nước cộng hòa Xô viết “chưa có sự thống nhất” về các chính sách phát triển kinh tế, văn hóa, giáo dục."}, {"label": "d", "text": "Năm 1922, kinh tế nước Nga phát triển là do thực hiện chính sách Kinh tế mới do Lê - nin đề xướng", "ans": true, "note": "ĐÚNG — Nước Nga có nền kinh tế công nghiệp tương đối phát triển nhờ thực hiện Chính sách kinh tế mới (NEP) do Lê-nin đề xướng từ năm 1921."}]}, {"id": "su_tf_02", "kind": "tf", "part": "Phần II: Trắc nghiệm Đúng / Sai", "q": "Câu 2. Đọc đoạn tư liệu sau đây:\n“Liên Xô, nhà nước chuyên chính vô sản đầu tiên, đã tỏ ra có sức mạnh phi thường. Ngay từ khi mới thành lập, Liên Xô chẳng những đập tan được bọn phản cách mạng trong nước, mà còn đánh thắng cuộc can thiệp vũ trang của 14 nước đế quốc, chưa đầy 30 năm sau lại đánh thắng hoàn toàn bọn phát xít Đức - Ý - Nhật, chẳng những bảo vệ được Nhà nước Xô viết mình mà còn góp phần to lớn giải phóng nhiều nước khác, cứu cả loài người khỏi ách nô lệ của chủ nghĩa phát xít”\n(Sách giáo khoa Lịch sử 11, Bộ Cánh diều, tr.22)", "stmts": [{"label": "a", "text": "Liên Xô là nhà nước chuyên chính vô sản đầu tiên trên thế giới được thành lập sau Cách mạng tháng Hai năm 1917.", "ans": false, "note": "SAI — Nhà nước chuyên chính vô sản đầu tiên ra đời sau thắng lợi của Cách mạng tháng Mười Nga năm 1917 (không phải Cách mạng tháng Hai)."}, {"label": "b", "text": "Ngay sau khi thành lập, Liên Xô đã phải đối mặt với sự chống phá của bọn phản cách mạng trong nước và sự can thiệp của các nước đế quốc.", "ans": true, "note": "ĐÚNG — Ngay từ khi mới thành lập, Nhà nước Xô viết phải chiến đấu chống lại thù trong (phản cách mạng) và giặc ngoài (can thiệp vũ trang của 14 nước đế quốc)."}, {"label": "c", "text": "Trong Chiến tranh thế giới thứ hai, Liên Xô đóng vai trò quyết định trong việc tiêu diệt chủ nghĩa phát xít, góp phần giải phóng nhiều quốc gia.", "ans": true, "note": "ĐÚNG — Liên Xô giữ vai trò trụ cột, quyết định trong việc đánh thắng hoàn toàn phát xít Đức - Ý - Nhật và cứu loài người khỏi thảm họa phát xít."}, {"label": "d", "text": "Sức mạnh của Liên Xô chỉ thể hiện ở khả năng bảo vệ vững chắc biên giới quốc gia trước các thế lực thù địch bên ngoài.", "ans": false, "note": "SAI — Liên Xô không chỉ bảo vệ được mình mà còn đập tan phản cách mạng bên trong và góp phần to lớn giải phóng nhiều nước khác trên thế giới."}]}];
+
+let suSession = null;
+if ($('#suPlayer')) $('#suPlayer').value = localStorage.getItem('yuha_dc_player') || '';
+
+function getSuLeaderboardRecords() {
+  const localRecords = JSON.parse(localStorage.getItem('yuha_su_lb') || '[]');
+  const remoteRecords = store
+    .filter(w => w.cat === SU_LB_CAT)
+    .map(w => {
+      let meta = {};
+      try { meta = JSON.parse(w.ex || '{}'); } catch {}
+      return {
+        id: w.id,
+        name: w.word || 'Ẩn danh',
+        score: Number(meta.score) || 0,
+        total: Number(meta.total) || 1,
+        pct: Number(meta.pct) || 0,
+        sec: Number(meta.sec) || 0,
+        scope: meta.scope || 'ALL',
+        ts: Number(w.ts) || 0
+      };
+    });
+  const map = new Map();
+  [...localRecords, ...remoteRecords].forEach(r => {
+    const k = r.id || (r.name + '_' + r.ts);
+    map.set(k, r);
+  });
+  return [...map.values()];
+}
+
+async function saveSuLeaderboardRecord(rec) {
+  const localRecords = JSON.parse(localStorage.getItem('yuha_su_lb') || '[]');
+  localRecords.push(rec);
+  localStorage.setItem('yuha_su_lb', JSON.stringify(localRecords.slice(-200)));
+
+  try {
+    await api('', {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        id: rec.id,
+        cat: SU_LB_CAT,
+        word: rec.name,
+        en: rec.scope,
+        vi: rec.score + '/' + rec.total + ' (' + rec.pct + '%)',
+        ex: JSON.stringify({ score: rec.score, total: rec.total, pct: rec.pct, sec: rec.sec, scope: rec.scope }),
+        ts: rec.ts
+      })
+    });
+    await load();
+  } catch (err) {
+    console.warn('Lưu bảng xếp hạng Sử 11 lên Supabase chưa thành công, đã lưu trên trình duyệt:', err);
+    renderSuLeaderboard();
+  }
+}
+
+function renderSuLeaderboard() {
+  const box = $('#suLeaderboard');
+  if (!box) return;
+  const filterScope = $('#suLbFilter') ? $('#suLbFilter').value : 'ALL';
+  let records = getSuLeaderboardRecords();
+  if (filterScope !== 'ALL') {
+    records = records.filter(r => r.scope === filterScope);
+  }
+  records.sort((a, b) => (b.pct - a.pct) || (b.score - a.score) || (a.sec - b.sec) || (b.ts - a.ts));
+
+  box.replaceChildren();
+  if (!records.length) {
+    box.append(h('p', 'empty', 'Chưa có lượt làm bài Sử 11 nào. Nhập tên và bấm “Bắt đầu làm bài” để lên bảng xếp hạng!'));
+    return;
+  }
+
+  const table = h('table', 'lb-table');
+  const thead = document.createElement('thead');
+  const trH = document.createElement('tr');
+  ['Hạng', 'Tên học sinh', 'Điểm (ý)', 'Tỷ lệ', 'Thời gian', 'Phạm vi'].forEach(txt => trH.append(h('th', null, txt)));
+  thead.append(trH);
+  table.append(thead);
+
+  const tbody = document.createElement('tbody');
+  records.slice(0, 30).forEach((r, idx) => {
+    const tr = document.createElement('tr');
+    const tdRank = document.createElement('td');
+    const badge = h('span', 'rank-badge' + (idx < 3 ? ' rank-' + (idx + 1) : ''), String(idx + 1));
+    tdRank.append(badge);
+
+    const scopeLabel = r.scope === 'ALL' ? 'Toàn bộ Sử 11' : (r.scope.includes('Đúng / Sai') ? 'Phần II (Đ/S)' : 'Phần I (TN)');
+    tr.append(
+      tdRank,
+      h('td', null, r.name),
+      h('td', null, r.score + '/' + r.total),
+      h('td', null, r.pct + '%'),
+      h('td', null, formatDuration(r.sec)),
+      h('td', null, scopeLabel)
+    );
+    tbody.append(tr);
+  });
+  table.append(tbody);
+  box.append(table);
+}
+
+if ($('#suLbFilter')) $('#suLbFilter').addEventListener('change', renderSuLeaderboard);
+if ($('#suLbExport')) $('#suLbExport').addEventListener('click', () => {
+  const recs = getSuLeaderboardRecords();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(recs, null, 2)], { type: 'application/json' }));
+  a.download = 'bang-xep-hang-su11.json';
+  a.click();
+});
+
+function calcSuMaxPoints(items) {
+  return items.reduce((sum, it) => sum + (it.kind === 'tf' ? it.stmts.length : 1), 0);
+}
+
+function startSuQuiz(customPool, customScopeLabel) {
+  const nameInput = $('#suPlayer');
+  const playerName = (nameInput.value || '').trim();
+  if (!playerName) {
+    msg('Vui lòng nhập tên người làm quiz trước khi bắt đầu!');
+    nameInput.focus();
+    return;
+  }
+  msg('');
+  localStorage.setItem('yuha_dc_player', playerName);
+  if ($('#dcPlayer')) $('#dcPlayer').value = playerName;
+
+  const partVal = $('#suPart').value;
+  const orderVal = $('#suOrder').value;
+  const countVal = Math.max(1, Math.min(32, parseInt($('#suNum').value, 10) || 32));
+  $('#suNum').value = countVal;
+
+  let pool = customPool || DE_CUONG_SU11.filter(item =>
+    (partVal === 'ALL' || item.part === partVal)
+  );
+
+  if (!pool.length) {
+    msg('Không có câu hỏi nào khớp với bộ lọc đã chọn.');
+    return;
+  }
+
+  if (!customPool) {
+    pool = orderVal === 'shuffle' ? shuffle(pool) : pool.slice();
+    pool = pool.slice(0, Math.min(countVal, pool.length));
+  }
+
+  suSession = {
+    player: playerName,
+    scope: customScopeLabel || partVal,
+    items: pool,
+    idx: 0,
+    score: 0,
+    maxScore: calcSuMaxPoints(pool),
+    answered: false,
+    wrongItems: [],
+    startTime: Date.now()
+  };
+  renderSuQuestion();
+}
+
+function renderSuQuestion() {
+  const box = $('#suBox');
+  box.replaceChildren();
+  if (!suSession) {
+    setQuizFocus(false);
+    return;
+  }
+  setQuizFocus(true);
+
+  const s = suSession;
+  if (s.idx >= s.items.length) {
+    const elapsedSec = Math.max(1, Math.round((Date.now() - s.startTime) / 1000));
+    const pct = Math.round((s.score / Math.max(1, s.maxScore)) * 100);
+
+    const rec = {
+      id: 'sulb_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      name: s.player,
+      score: s.score,
+      total: s.maxScore,
+      pct: pct,
+      sec: elapsedSec,
+      scope: s.scope,
+      ts: Date.now()
+    };
+    saveSuLeaderboardRecord(rec);
+
+    const card = h('div', 'card');
+    card.append(
+      h('span', 'badge', 'Hoàn thành Đề cương Lịch sử 11'),
+      h('div', 'qprompt', 'Chúc mừng ' + s.player + '! Điểm: ' + s.score + ' / ' + s.maxScore + ' ý (' + pct + '%)'),
+      h('div', 'en', 'Thời gian làm bài: ' + formatDuration(elapsedSec) + ' · Kết quả đã lưu vào Bảng xếp hạng.')
+    );
+
+    const actions = h('div', 'qfoot');
+    const retryBtn = h('button', 'btn te', '🔄 Làm lượt mới');
+    retryBtn.type = 'button';
+    retryBtn.onclick = () => startSuQuiz();
+    actions.append(retryBtn);
+
+    if (s.wrongItems.length > 0) {
+      const retryWrongBtn = h('button', 'btn', '⚡ Làm lại ' + s.wrongItems.length + ' câu chưa đúng hết');
+      retryWrongBtn.type = 'button';
+      retryWrongBtn.onclick = () => startSuQuiz(shuffle(s.wrongItems), s.scope);
+      actions.append(retryWrongBtn);
+    }
+
+    const backBtn = h('button', 'btn sec', '🏆 Xem Bảng xếp hạng & Menu');
+    backBtn.type = 'button';
+    backBtn.onclick = () => {
+      suSession = null;
+      box.replaceChildren();
+      setQuizFocus(false);
+      renderSuLeaderboard();
+    };
+    actions.append(backBtn);
+
+    card.append(actions);
+    box.append(card);
+    return;
+  }
+
+  s.answered = false;
+  const bar = h('div', 'quiz-focus-bar');
+  bar.append(h('span', 'quiz-focus-title', '🏛️ Đề Cương Lịch Sử 11 — Chế độ làm bài tập trung'));
+  const exitBtn = h('button', 'lnk dg', '✕ Thoát bài làm');
+  exitBtn.type = 'button';
+  exitBtn.onclick = () => {
+    suSession = null;
+    box.replaceChildren();
+    setQuizFocus(false);
+  };
+  bar.append(exitBtn);
+  box.append(bar);
+
+  const item = s.items[s.idx];
+  const card = h('div', 'card');
+
+  const prog = h('div', 'prog-bar');
+  const fill = h('div', 'prog-fill');
+  fill.style.width = Math.round(((s.idx) / s.items.length) * 100) + '%';
+  prog.append(fill);
+
+  const meta = h('div', 'qmeta');
+  meta.append(
+    h('span', null, 'Thí sinh: ' + s.player + ' · Câu ' + (s.idx + 1) + '/' + s.items.length),
+    h('span', null, 'Điểm: ' + s.score + '/' + s.maxScore)
+  );
+
+  const tags = h('div', 'top');
+  tags.append(h('span', 'badge', 'Lịch sử 11'), h('span', 'badge', item.part));
+
+  card.append(prog, meta, tags, formatPromptNode('qprompt', item.q));
+
+  if (item.kind === 'tf') {
+    const choices = new Array(item.stmts.length).fill(null);
+    const table = h('table', 'tf-table');
+    const thead = document.createElement('thead');
+    const trH = document.createElement('tr');
+    trH.append(
+      h('th', null, 'Nội dung nhận định (Tích Đúng hoặc Sai ở 2 cột bên phải)'),
+      h('th', 'tf-col', 'Đúng'),
+      h('th', 'tf-col', 'Sai')
+    );
+    thead.append(trH);
+    table.append(thead);
+
+    const tbody = document.createElement('tbody');
+    const rowEls = [];
+    const btnPairs = [];
+
+    item.stmts.forEach((st, idx) => {
+      const tr = document.createElement('tr');
+      const tdText = document.createElement('td');
+      const lblBold = document.createElement('strong');
+      lblBold.textContent = st.label + ') ';
+      tdText.append(lblBold, document.createTextNode(st.text));
+
+      const tdTrue = h('td', 'tf-cell');
+      const btnTrue = h('button', 'tf-chk', 'Đ');
+      btnTrue.type = 'button';
+      btnTrue.title = 'Chọn Đúng';
+
+      const tdFalse = h('td', 'tf-cell');
+      const btnFalse = h('button', 'tf-chk', 'S');
+      btnFalse.type = 'button';
+      btnFalse.title = 'Chọn Sai';
+
+      const pick = (val) => {
+        if (s.answered) return;
+        playQuizFx('tap');
+        choices[idx] = val;
+        btnTrue.classList.toggle('picked', val === true);
+        btnTrue.textContent = val === true ? '✓' : 'Đ';
+        btnFalse.classList.toggle('picked', val === false);
+        btnFalse.textContent = val === false ? '✓' : 'S';
+        checkBtn.disabled = choices.some(c => c === null);
+      };
+
+      btnTrue.onclick = () => pick(true);
+      btnFalse.onclick = () => pick(false);
+
+      tdTrue.append(btnTrue);
+      tdFalse.append(btnFalse);
+      tr.append(tdText, tdTrue, tdFalse);
+      tbody.append(tr);
+
+      rowEls.push(tr);
+      btnPairs.push({ btnTrue, btnFalse });
+    });
+
+    table.append(tbody);
+    card.append(table);
+
+    const foot = h('div', 'qfoot');
+    const hint = h('span', 'en', 'Tích đủ cả ' + item.stmts.length + ' ý (a, b, c, d) để kiểm tra đáp án.');
+    const checkBtn = h('button', 'btn te', '✔ Kiểm tra đáp án');
+    checkBtn.type = 'button';
+    checkBtn.disabled = true;
+
+    checkBtn.onclick = () => {
+      if (s.answered || choices.some(c => c === null)) return;
+      s.answered = true;
+
+      let rightCount = 0;
+      const expList = h('div', 'tf-explain-list');
+
+      item.stmts.forEach((st, idx) => {
+        const userVal = choices[idx];
+        const correctVal = st.ans;
+        const ok = userVal === correctVal;
+        if (ok) rightCount++;
+
+        const { btnTrue, btnFalse } = btnPairs[idx];
+        btnTrue.disabled = true;
+        btnFalse.disabled = true;
+        btnTrue.classList.remove('picked');
+        btnFalse.classList.remove('picked');
+
+        if (correctVal === true) {
+          btnTrue.classList.add('ok');
+          btnTrue.textContent = '✓';
+        } else {
+          btnFalse.classList.add('ok');
+          btnFalse.textContent = '✓';
+        }
+
+        if (!ok) {
+          if (userVal === true) {
+            btnTrue.classList.add('no');
+            btnTrue.textContent = '✕';
+          } else {
+            btnFalse.classList.add('no');
+            btnFalse.textContent = '✕';
+          }
+          rowEls[idx].classList.add('tf-row-no');
+        } else {
+          rowEls[idx].classList.add('tf-row-ok');
+        }
+
+        const expItem = h('div', 'tf-explain-item ' + (ok ? 'ok' : 'no'));
+        const headB = document.createElement('strong');
+        headB.textContent = (ok ? '✅ Ý ' : '❌ Ý ') + st.label + ': ';
+        expItem.append(headB, document.createTextNode(st.note || (correctVal ? 'Đúng' : 'Sai')));
+        expList.append(expItem);
+      });
+
+      s.score += rightCount;
+      if (rightCount < item.stmts.length) {
+        s.wrongItems.push(item);
+      }
+      playQuizFx(rightCount === item.stmts.length ? 'ok' : 'no');
+
+      card.append(expList);
+
+      foot.replaceChildren();
+      foot.append(
+        h('span', 'vi', 'Đúng ' + rightCount + '/' + item.stmts.length + ' ý!')
+      );
+      const next = h('button', 'btn te', s.idx + 1 < s.items.length ? 'Câu tiếp theo →' : 'Nộp bài & Xem xếp hạng');
+      next.type = 'button';
+      next.onclick = () => { s.idx++; renderSuQuestion(); };
+      foot.append(next);
+    };
+
+    foot.append(hint, checkBtn);
+    card.append(foot);
+  } else {
+    const opts = h('div', 'opts');
+    item.opts.forEach((optText, optIdx) => {
+      const btn = h('button', 'opt', optText);
+      btn.type = 'button';
+      btn.onpointerdown = () => { if (!s.answered) playQuizFx('tap'); };
+      btn.onclick = () => {
+        if (s.answered) return;
+        s.answered = true;
+        const isRight = optIdx === item.ans;
+        if (isRight) s.score++;
+        else s.wrongItems.push(item);
+        playQuizFx(isRight ? 'ok' : 'no');
+
+        btn.blur();
+        opts.querySelectorAll('button').forEach((b, idx) => {
+          b.disabled = true;
+          b.blur();
+          b.classList.remove('no', 'ok');
+          if (idx === item.ans) b.classList.add('ok');
+          else if (b === btn) b.classList.add('no');
+        });
+
+        if (item.note) {
+          card.append(formatPromptNode('qnote', '💡 Giải thích: ' + item.note));
+        }
+        const foot = h('div', 'qfoot');
+        foot.append(h('span', 'vi', isRight ? '✅ Chính xác!' : '❌ Chưa đúng — Đáp án: ' + item.opts[item.ans]));
+        const next = h('button', 'btn te', s.idx + 1 < s.items.length ? 'Câu tiếp theo →' : 'Nộp bài & Xem xếp hạng');
+        next.type = 'button';
+        next.onclick = () => { s.idx++; renderSuQuestion(); };
+        foot.append(next);
+        card.append(foot);
+      };
+      opts.append(btn);
+    });
+    card.append(opts);
+  }
+
+  box.append(card);
+}
+
+if ($('#suStart')) $('#suStart').addEventListener('click', () => startSuQuiz());
+if ($('#suStartAll')) $('#suStartAll').addEventListener('click', () => {
+  $('#suPart').value = 'ALL';
+  $('#suOrder').value = 'seq';
+  $('#suNum').value = DE_CUONG_SU11.length;
+  startSuQuiz(DE_CUONG_SU11.slice(), 'ALL');
+});
+
+syncCats();
+renderList();
+renderDcLeaderboard();
+renderSuLeaderboard();
+load();
+setInterval(load,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+</script></body></html>
