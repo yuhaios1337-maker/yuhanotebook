@@ -165,54 +165,6 @@ textarea{min-height:76px;resize:vertical}
 .btn-mega:active{transform:translateY(0)}
 
 
-/* Bảng câu hỏi Đúng / Sai (tích 2 bên Đúng / Sai) */
-.tf-table{
-  width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;
-  border:1.5px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--bg)
-}
-.tf-table th{
-  background:var(--sf);color:var(--tx);font-weight:800;font-size:14px;
-  padding:11px 12px;border-bottom:1.5px solid var(--bd);text-align:left
-}
-.tf-table th.tf-col{width:76px;text-align:center;border-left:1px solid var(--bd)}
-.tf-table td{
-  padding:12px;border-bottom:1px solid var(--bd);vertical-align:middle;line-height:1.5;font-size:15px
-}
-.tf-table tr:last-child td{border-bottom:none}
-.tf-table td.tf-cell{
-  text-align:center;border-left:1px solid var(--bd);padding:8px
-}
-.tf-chk{
-  width:38px;height:38px;border-radius:10px;border:2px solid var(--bd);border-bottom-width:3.5px;
-  background:var(--bg);color:var(--tx);font-weight:900;font-size:16px;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;
-  transition:transform .08s ease,background-color .15s ease,border-color .15s ease;
-  user-select:none;-webkit-tap-highlight-color:transparent
-}
-.tf-chk:not(:disabled):active{transform:translateY(2px);border-bottom-width:2px}
-.tf-chk.picked{
-  border-color:var(--te);background:var(--te2);color:var(--te)
-}
-.tf-chk.ok{
-  border-color:var(--ok)!important;background:var(--ok2)!important;color:var(--ok)!important;
-  box-shadow:0 2px 10px rgba(21,115,71,0.18)
-}
-.tf-chk.no{
-  border-color:var(--dg)!important;background:var(--ac2)!important;color:var(--dg)!important
-}
-.tf-row-ok{background:rgba(21,115,71,0.05)}
-.tf-row-no{background:rgba(198,40,40,0.05)}
-.tf-explain-list{margin-top:12px;display:grid;gap:8px}
-.tf-explain-item{
-  font-size:13.5px;padding:9px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);line-height:1.5
-}
-.tf-explain-item.ok{border-color:var(--ok);background:var(--ok2)}
-.tf-explain-item.no{border-color:var(--dg);background:var(--ac2)}
-body.quiz-focus #suSetupCard,
-body.quiz-focus #suLbCard{display:none!important}
-body.quiz-focus .tf-table td{font-size:16.5px;padding:14px}
-body.quiz-focus .tf-chk{width:44px;height:44px;font-size:18px}
-
 /* Chế độ tập trung khi làm quiz (phóng to toàn màn hình, ẩn các phần khác) */
 body.quiz-focus .topbar,
 body.quiz-focus .hero,
@@ -228,8 +180,7 @@ body.quiz-focus .wrap{
   padding:20px 24px 68px;
 }
 body.quiz-focus #p3,
-body.quiz-focus #p5,
-body.quiz-focus #p6{
+body.quiz-focus #p5{
   width:100%;
 }
 body.quiz-focus .card{
@@ -400,7 +351,6 @@ body.quiz-focus .focus-yuha-footer{display:block}
       <button type="button" class="tab" data-t="3">Tạo quiz</button>
       <button type="button" class="tab" data-t="4">Thêm từ</button>
       <button type="button" class="tab" data-t="5">Đề cương Anh 11</button>
-      <button type="button" class="tab" data-t="6">Đề cương Sử 11</button>
     </nav>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
       <div class="palette-bar" title="Chọn bảng màu giao diện">
@@ -560,53 +510,6 @@ body.quiz-focus .focus-yuha-footer{display:block}
     </div>
   </section>
 
-  <!-- 6. ĐỀ CƯƠNG SỬ 11 -->
-  <section id="p6" hidden>
-    <div id="suSetupCard" class="form">
-      <h2>🏛️ Luyện Quiz Đề Cương Lịch Sử 11 (CK1)</h2>
-      <div class="row">
-        <input id="suPlayer" type="text" placeholder="Nhập tên của bạn (vd: Đại Nghĩa 11A1)…" maxlength="40">
-      </div>
-      <button type="button" id="suStartAll" class="btn btn-mega">🔥 LÀM TẤT CẢ ĐỀ CƯƠNG SỬ 11 (30 TRẮC NGHIỆM + 2 CÂU ĐÚNG/SAI)</button>
-      <div style="font-size:13px;font-weight:700;color:var(--mu);margin:4px 0 8px">Hoặc tuỳ chỉnh từng phần bên dưới:</div>
-      <div class="row">
-        <select id="suPart">
-          <option value="ALL">Tất cả đề cương (30 câu Trắc nghiệm + 2 câu Đúng/Sai)</option>
-          <option value="Phần I: Trắc nghiệm nhiều lựa chọn">Phần I: Trắc nghiệm nhiều lựa chọn (30 câu)</option>
-          <option value="Phần II: Trắc nghiệm Đúng / Sai">Phần II: Trắc nghiệm Đúng / Sai (2 câu — 8 ý)</option>
-        </select>
-        <div class="num-wrap">
-          <span>Số câu:</span>
-          <input id="suNum" type="number" min="1" max="32" value="32">
-        </div>
-        <select id="suOrder">
-          <option value="seq">Làm đúng thứ tự đề cương</option>
-          <option value="shuffle">Trộn ngẫu nhiên câu hỏi</option>
-        </select>
-        <button type="button" id="suStart" class="btn te">🚀 Bắt đầu làm bài</button>
-      </div>
-      <div style="font-size:13px;color:var(--mu)">
-        Phần II (Đúng / Sai) hỗ trợ <b>tích 2 cột Đúng / Sai</b> cho từng ý a, b, c, d và chấm điểm chuẩn từng ý. Kết quả lưu tự động vào Bảng xếp hạng bên dưới.
-      </div>
-    </div>
-
-    <div id="suBox"></div>
-
-    <div id="suLbCard" class="card" style="margin-top:18px">
-      <div class="top" style="justify-content:space-between">
-        <strong class="w">🏆 Bảng xếp hạng Đề Cương Lịch Sử 11</strong>
-        <div style="display:flex;gap:8px;align-items:center">
-          <select id="suLbFilter" style="width:auto;padding:6px 10px;font-size:13px">
-            <option value="ALL">Tất cả phạm vi</option>
-            <option value="Phần I: Trắc nghiệm nhiều lựa chọn">Phần I (Trắc nghiệm)</option>
-            <option value="Phần II: Trắc nghiệm Đúng / Sai">Phần II (Đúng / Sai)</option>
-          </select>
-          <button type="button" id="suLbExport" class="lnk">Xuất KQ</button>
-        </div>
-      </div>
-      <div id="suLeaderboard"></div>
-    </div>
-  </section>
 </div>
 
 <script>
@@ -708,10 +611,7 @@ function switchTab(t){
   $('#p3').hidden=key!=='3';
   $('#p4').hidden=key!=='4';
   $('#p5').hidden=key!=='5';
-  $('#p6').hidden=key!=='6';
   if(key==='5')renderDcLeaderboard();
-  if(typeof renderSuLeaderboard==='function')renderSuLeaderboard();
-  if(key==='6')renderSuLeaderboard();
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
   if(b.dataset.t==='4'&&!editId)openForm(null,false);
@@ -888,13 +788,12 @@ const api=async(path,opt={})=>{
 const newId=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const eq=id=>'?id=eq.'+encodeURIComponent(id);
 const LB_CAT='__QUIZ_LB_ANH11__';
-const SU_LB_CAT='__QUIZ_LB_SU11__';
 
 function normWord(s){return String(s||'').trim().toLowerCase().replace(/\s+/g,' ')}
 function findDuplicateIds(list){
   const seen=new Map(),dupIds=[];
   for(const w of list){
-    if(w.cat===LB_CAT||w.cat===SU_LB_CAT)continue;
+    if(w.cat===LB_CAT)continue;
     const key=normWord(w.word);
     if(!key)continue;
     if(!seen.has(key))seen.set(key,w);
@@ -908,7 +807,7 @@ function findDuplicateIds(list){
 }
 
 function refresh(){
-  words=store.filter(w=>w.cat!==LB_CAT&&w.cat!==SU_LB_CAT).sort((a,b)=>b.ts-a.ts);
+  words=store.filter(w=>w.cat!==LB_CAT).sort((a,b)=>b.ts-a.ts);
   syncCats();
   renderList();
   renderDcLeaderboard();
@@ -951,7 +850,7 @@ $('#imp').addEventListener('change',async e=>{
     const have=new Set(words.map(w=>normWord(w.word))),usedIds=new Set(store.map(w=>w.id));
     const b=Date.now(),rows=[];
     d.forEach((w,i)=>{
-      if(!w||!w.word||w.cat===LB_CAT||w.cat===SU_LB_CAT)return;
+      if(!w||!w.word||w.cat===LB_CAT)return;
       const nw=normWord(w.word);
       if(!w.id&&have.has(nw))return;
       let rid=w.id||newId();
@@ -967,7 +866,7 @@ $('#imp').addEventListener('change',async e=>{
 });
 
 /* ================= ĐỀ CƯƠNG ANH 11 & BẢNG XẾP HẠNG ================= */
-const DE_CUONG_ANH11 = [{"id": "u4_01", "unit": "Unit 4: ASEAN and Vietnam", "type": "Phonetics", "q": "1. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. [u]c[/u]ommunity   B. [u]c[/u]ompliment   C. [u]c[/u]ontribution   D. [u]h[/u]onour", "opts": ["A. community", "B. compliment", "C. contribution", "D. honour"], "ans": 3, "note": "Phát âm: A. community /kəˈmjuːnəti/ (c = /k/), B. compliment /ˈkɒmplɪmənt/ (c = /k/), C. contribution /ˌkɒntrɪˈbjuːʃn/ (c = /k/) vs D. honour /ˈɒnə(r)/ (h âm câm)."}, {"id": "u4_02", "unit": "Unit 4: ASEAN and Vietnam", "type": "Phonetics", "q": "2. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. cult[u]u[/u]ral   B. c[u]u[/u]rrent   C. volunt[u]ee[/u]r   D. disc[u]u[/u]ssion", "opts": ["A. cultural", "B. current", "C. volunteer", "D. discussion"], "ans": 2, "note": "Phát âm: A. cultural /ˈkʌltʃərəl/ (u = /ʌ/), B. current /ˈkʌrənt/ (u = /ʌ/), D. discussion /dɪˈskʌʃn/ (u = /ʌ/) vs C. volunteer /ˌvɒlənˈtɪə(r)/ (ee = /ɪə/)."}, {"id": "u4_03", "unit": "Unit 4: ASEAN and Vietnam", "type": "Phonetics", "q": "3. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. prop[u]o[/u]se   B. iss[u]u[/u]e   C. repr[u]e[/u]sent   D. org[u]a[/u]nise", "opts": ["A. propose", "B. issue", "C. represent", "D. organise"], "ans": 1, "note": "Phát âm đầu / nguyên âm: A. propose /prəˈpəʊz/ (âm đầu /p/), C. represent /ˌreprɪˈzent/ (âm đầu /r/), D. organise /ˈɔːɡənaɪz/ (âm đầu /ɔː/) vs B. issue /ˈɪʃuː/ (âm đầu /ɪ/ hoặc /ˈɪsjuː/)."}, {"id": "u4_04", "unit": "Unit 4: ASEAN and Vietnam", "type": "Phonetics", "q": "4. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. pr[u]o[/u]mote   B. pr[u]o[/u]posal   C. p[u]o[/u]litics   D. pr[u]o[/u]gramme", "opts": ["A. promote", "B. proposal", "C. politics", "D. programme"], "ans": 0, "note": "Phát âm: A. promote /prəˈməʊt/ (o = /əʊ/), B. proposal /prəˈpəʊzl/ (o = /əʊ/), D. programme /ˈprəʊɡræm/ (o = /əʊ/) vs C. politics /ˈpɒlətɪks/ (o = /ɒ/)."}, {"id": "u4_05", "unit": "Unit 4: ASEAN and Vietnam", "type": "Phonetics", "q": "5. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. repr[u]e[/u]sent   B. r[u]e[/u]lation   C. str[u]e[/u]ngthen   D. d[u]e[/u]velopment", "opts": ["A. represent", "B. relation", "C. strengthen", "D. development"], "ans": 2, "note": "Phát âm chữ 'e': A. represent /ˌreprɪˈzent/ (e = /e/), C. strengthen /ˈstreŋθn/ (e = /e/), D. development /dɪˈveləpmənt/ (e = /e/) vs B. relation /rɪˈleɪʃn/ (e = /ɪ/)."}, {"id": "u4_06", "unit": "Unit 4: ASEAN and Vietnam", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n6. A. compliment   B. leadership   C. politics   D. proposal", "opts": ["A. compliment", "B. leadership", "C. politics", "D. proposal"], "ans": 3, "note": "Trọng âm: A. compliment /ˈkɒmplɪmənt/ (âm 1), B. leadership /ˈliːdəʃɪp/ (âm 1), C. politics /ˈpɒlətɪks/ (âm 1) vs D. proposal /prəˈpəʊzl/ (âm 2)."}, {"id": "u4_07", "unit": "Unit 4: ASEAN and Vietnam", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n7. A. participant   B. beneficial   C. activity   D. traditional", "opts": ["A. participant", "B. beneficial", "C. activity", "D. traditional"], "ans": 1, "note": "Trọng âm: A. participant /pɑːˈtɪsɪpənt/ (âm 2), C. activity /ækˈtɪvəti/ (âm 2), D. traditional /trəˈdɪʃənl/ (âm 2) vs B. beneficial /ˌbenɪˈfɪʃl/ (âm 3)."}, {"id": "u4_08", "unit": "Unit 4: ASEAN and Vietnam", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n8. A. approve   B. welcome   C. programme   D. poster", "opts": ["A. approve", "B. welcome", "C. programme", "D. poster"], "ans": 0, "note": "Trọng âm: B. welcome /ˈwelkəm/ (âm 1), C. programme /ˈprəʊɡræm/ (âm 1), D. poster /ˈpəʊstə(r)/ (âm 1) vs A. approve /əˈpruːv/ (âm 2)."}, {"id": "u4_09", "unit": "Unit 4: ASEAN and Vietnam", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n9. A. equality   B. development   C. understanding   D. activity", "opts": ["A. equality", "B. development", "C. understanding", "D. activity"], "ans": 2, "note": "Trọng âm: A. equality /iˈkwɒləti/ (âm 2), B. development /dɪˈveləpmənt/ (âm 2), D. activity /ækˈtɪvəti/ (âm 2) vs C. understanding /ˌʌndəˈstændɪŋ/ (âm 3)."}, {"id": "u4_10", "unit": "Unit 4: ASEAN and Vietnam", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n10. A. appreciate   B. convenient   C. opportunity   D. environment", "opts": ["A. appreciate", "B. convenient", "C. opportunity", "D. environment"], "ans": 2, "note": "Trọng âm: A. appreciate /əˈpriːʃieɪt/ (âm 2), B. convenient /kənˈviːniənt/ (âm 2), D. environment /ɪnˈvaɪrənmənt/ (âm 2) vs C. opportunity /ˌɒpəˈtjuːnəti/ (âm 3)."}, {"id": "u4_11", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "11. _____ part in cultural exchange programs is a great way to learn about different traditions and customs.", "opts": ["A. Take", "B. Taking", "C. To take", "D. Taken"], "ans": 1, "note": "Ngữ pháp (Danh động từ làm chủ ngữ): Đứng đầu câu làm chủ ngữ chỉ hành động/hoạt động nên dùng V-ing → Taking part in... (Việc tham gia vào...)."}, {"id": "u4_12", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "12. The ASEAN Youth Volunteer Program involves _____ in community service projects throughout the region.", "opts": ["A. participation", "B. participate", "C. participating", "D. participates"], "ans": 2, "note": "Cấu trúc: involve + V-ing (bao gồm việc làm gì) → involves participating."}, {"id": "u4_13", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "13. _____ bonds with people from different backgrounds is essential for developing a sense of community.", "opts": ["A. Being created", "B. To creating", "C. To have created", "D. Creating"], "ans": 3, "note": "Ngữ pháp (Danh động từ làm chủ ngữ): Creating bonds... (Việc tạo dựng sự gắn kết...) làm chủ ngữ số ít cho động từ 'is'."}, {"id": "u4_14", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "14. One of Minh's hobbies is _____ about ASEAN civilizations, cultural heritage, and regional integration through reliable sources.", "opts": ["A. being learned", "B. to learn", "C. learns", "D. learning"], "ans": 3, "note": "Ngữ pháp (Danh động từ làm bổ ngữ sau 'to be'): One of Minh's hobbies is + V-ing → is learning (một trong những sở thích của Minh là tìm hiểu...)."}, {"id": "u4_15", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "15. Quang was upset by _____ him the truth about the revised schedule for the international exchange program.", "opts": ["A. our not telling", "B. us to tell", "C. we didn't tell", "D. not to tell"], "ans": 0, "note": "Ngữ pháp (Danh động từ phủ định có tính từ sở hữu): Giới từ 'by' + tính từ sở hữu + not + V-ing → by our not telling (bởi việc chúng tôi không nói cho anh ấy sự thật)."}, {"id": "u4_16", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "16. The students discussed _____ a project to promote sustainable tourism and preserve the region's cultural identity.", "opts": ["A. do", "B. done", "C. did", "D. doing"], "ans": 3, "note": "Cấu trúc: discuss + V-ing (thảo luận làm gì) → discussed doing."}, {"id": "u4_17", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "17. The key to strengthening relationships within ASEAN is _____ mutual respect and understanding.", "opts": ["A. promote", "B. promoted", "C. promoting", "D. to promoting"], "ans": 2, "note": "Ngữ pháp: Sau 'is' dùng danh động từ V-ing (promoting) để diễn tả nội dung/biện pháp của 'the key' (chìa khóa để củng cố quan hệ là thúc đẩy...)."}, {"id": "u4_18", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "18. The teacher emphasized the importance _____ students with knowledge about ASEAN history.", "opts": ["A. of providing", "B. with provide", "C. to be provide", "D. of provided"], "ans": 0, "note": "Cụm từ cố định: the importance of + V-ing (tầm quan trọng của việc làm gì) → of providing."}, {"id": "u4_19", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "19. Viet Nam is committed to _____ its strategic role in ASEAN by promoting regional stability and sustainable economic growth.", "opts": ["A. maintain", "B. maintaining", "C. maintained", "D. maintains"], "ans": 1, "note": "Cấu trúc: be committed to + V-ing (cam kết làm gì — lưu ý 'to' ở đây là giới từ) → committed to maintaining."}, {"id": "u4_20", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "20. Being a member of ASEAN means _____ collective responsibility for regional prosperity and long-term development.", "opts": ["A. take", "B. to take", "C. taking", "D. taken"], "ans": 2, "note": "Cấu trúc: mean + V-ing (có nghĩa là, đồng nghĩa với việc) → means taking (là thành viên ASEAN đồng nghĩa với việc cùng gánh vác trách nhiệm chung)."}, {"id": "u4_21", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "21. Our school organizes a cultural _____ with a partner school overseas to strengthen students' intercultural competence.", "opts": ["A. barter", "B. interchange", "C. swap", "D. exchange"], "ans": 3, "note": "Từ vựng: cultural exchange (n): giao lưu văn hóa. Các từ khác: barter (hàng đổi hàng), swap (trao đổi đồ)."}, {"id": "u4_22", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "22. The health clinic relies on _____ to assist healthcare professionals and support vulnerable members of the community.", "opts": ["A. charities", "B. representatives", "C. volunteers", "D. individuals"], "ans": 2, "note": "Từ vựng: volunteers (n): tình nguyện viên (phòng khám dựa vào các tình nguyện viên để hỗ trợ nhân viên y tế)."}, {"id": "u4_23", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "23. What makes you believe that you are sufficiently _____ for the position in this international non-profit organization?", "opts": ["A. qualified", "B. famous", "C. available", "D. better"], "ans": 0, "note": "Từ vựng: be qualified for (adj): đủ trình độ, đủ năng lực/tiêu chuẩn cho vị trí nào đó."}, {"id": "u4_24", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "24. The ultimate _____ of this international organization must be the preservation of the environment.", "opts": ["A. result", "B. goal", "C. object", "D. attack"], "ans": 1, "note": "Từ vựng: ultimate goal (n): mục tiêu tối thượng / mục tiêu cuối cùng."}, {"id": "u4_25", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "25. Young people will have the opportunity to join in exciting discussions on the issues and _____ cultural exchange.", "opts": ["A. eye-popping", "B. eye-catching", "C. eye-rolling", "D. eye-opening"], "ans": 3, "note": "Từ vựng: eye-opening (adj): mở mang tầm mắt, đem lại nhiều trải nghiệm mới mẻ."}, {"id": "u4_26", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "26. The cultural exchange program welcomed ASEAN _____ to showcase their traditional arts and crafts.", "opts": ["A. representatives", "B. tuberculosis", "C. pedestrian", "D. recipe"], "ans": 0, "note": "Từ vựng: representatives (n): những người đại diện (chào đón đại diện các nước ASEAN)."}, {"id": "u4_27", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "27. Attending the seminar on cultural diversity was a(n) _____ experience that challenged my perspectives.", "opts": ["A. strong", "B. voluntary", "C. eye-opening", "D. liveable"], "ans": 2, "note": "Từ vựng: an eye-opening experience: một trải nghiệm mở mang tầm mắt."}, {"id": "u4_28", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "28. The ceremony was held to _____ the volunteers who dedicated their time to community service.", "opts": ["A. operate", "B. honor", "C. influence", "D. suffer"], "ans": 1, "note": "Từ vựng: honor / honour (v): vinh danh, tôn vinh (buổi lễ được tổ chức để vinh danh các tình nguyện viên)."}, {"id": "u4_29", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "29. International conferences provide valuable opportunities for countries to strengthen their _____ and expand diplomatic cooperation.", "opts": ["A. relations", "B. expectations", "C. tradition", "D. interactions"], "ans": 0, "note": "Từ vựng: strengthen relations (v): củng cố / thắt chặt mối quan hệ ngoại giao."}, {"id": "u4_30", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "30. Don't worry about who will handle the task - that's merely a side _____; our priority is to address the underlying problem effectively.", "opts": ["A. action", "B. event", "C. issue", "D. problem"], "ans": 2, "note": "Cụm từ: side issue (n): vấn đề phụ, chuyện bên lề (trái với 'underlying problem' - vấn đề cốt lõi)."}, {"id": "u4_31", "unit": "Unit 4: ASEAN and Vietnam", "type": "Error Identification", "q": "31. Find the underlined part that needs correction:\nStudents [u]from Viet Nam[/u] who wish [u]applying for[/u] the ASEAN scholarship must be [u]approved by[/u] the [u]Ministry of[/u] Education and Training.", "opts": ["A. from Viet Nam", "B. applying for", "C. approved by", "D. Ministry of"], "ans": 1, "note": "Tìm lỗi sai: 'wish + to V' (mong muốn làm gì) → sửa 'applying for' thành 'to apply for'."}, {"id": "u4_32", "unit": "Unit 4: ASEAN and Vietnam", "type": "Error Identification", "q": "32. Find the underlined part that needs correction:\n[u]Honour[/u] ancestors is an important [u]part[/u] of many ASEAN cultures, and traditions are [u]passed[/u] down [u]through[/u] generations.", "opts": ["A. Honour", "B. part", "C. passed", "D. through"], "ans": 0, "note": "Tìm lỗi sai: Động từ đứng đầu câu làm chủ ngữ phải chia ở dạng V-ing → sửa 'Honour' thành 'Honouring'."}, {"id": "u4_33", "unit": "Unit 4: ASEAN and Vietnam", "type": "Error Identification", "q": "33. Find the underlined part that needs correction:\nThe MPAC is intended [u]allowing[/u] the AEC and [u]enhance[/u] ASEAN's inner [u]integration[/u] with the help of [u]improved[/u] infrastructure development.", "opts": ["A. allowing", "B. enhance", "C. integration", "D. improved"], "ans": 0, "note": "Tìm lỗi sai: 'be intended + to V' (được dự định/nhằm mục đích làm gì) → sửa 'allowing' thành 'to allow'."}, {"id": "u4_34", "unit": "Unit 4: ASEAN and Vietnam", "type": "Error Identification", "q": "34. Find the underlined part that needs correction:\nNot everybody [u]prefers[/u] [u]study[/u] abroad to [u]studying[/u] in his or her [u]home[/u] country.", "opts": ["A. prefers", "B. study", "C. studying", "D. home"], "ans": 1, "note": "Tìm lỗi sai: Cấu trúc 'prefer V-ing to V-ing' (thích làm gì hơn làm gì) → sửa 'study' thành 'studying'."}, {"id": "u4_35", "unit": "Unit 4: ASEAN and Vietnam", "type": "Error Identification", "q": "35. Find the underlined part that needs correction:\n[u]Organise[/u] cultural [u]exchange programs[/u] can help [u]promote[/u] greater understanding and appreciation of [u]different cultures[/u].", "opts": ["A. Organise", "B. exchange programs", "C. promote", "D. different cultures"], "ans": 0, "note": "Tìm lỗi sai: Động từ đứng đầu câu làm chủ ngữ phải dùng danh động từ V-ing → sửa 'Organise' thành 'Organising'."}, {"id": "u4_36", "unit": "Unit 4: ASEAN and Vietnam", "type": "Closest Meaning", "q": "36. CLOSEST in meaning to 'integrate':\nASEAN organised different projects and activities to integrate its members.", "opts": ["A. combine", "B. interest", "C. separate", "D. upgrade"], "ans": 0, "note": "Từ đồng nghĩa: integrate (v) = combine (v): hội nhập, hợp nhất, kết hợp các thành viên."}, {"id": "u4_37", "unit": "Unit 4: ASEAN and Vietnam", "type": "Closest Meaning", "q": "37. CLOSEST in meaning to 'shortcoming':\nThe major shortcoming of ASEAN as an organisation is the inability to go through many declarations, agreements, and instruments that have proliferated over the years.", "opts": ["A. advantage", "B. benefit", "C. drawback", "D. success"], "ans": 2, "note": "Từ đồng nghĩa: shortcoming (n) = drawback (n): thiếu sót, điểm yếu, hạn chế."}, {"id": "u4_38", "unit": "Unit 4: ASEAN and Vietnam", "type": "Closest Meaning", "q": "38. CLOSEST in meaning to 'emblem':\nThe emblem of the Association of Southeast Asian Nations was designed basing on rice - the most important crop for the Southeast Asian people.", "opts": ["A. banner", "B. logo", "C. motto", "D. slogan"], "ans": 1, "note": "Từ đồng nghĩa: emblem (n) = logo (n): biểu tượng, biểu trưng."}, {"id": "u4_39", "unit": "Unit 4: ASEAN and Vietnam", "type": "Opposite Meaning", "q": "39. OPPOSITE in meaning to 'prosperity':\nThe country's continued prosperity is dependent on the opportunities and achievements of all its residents.", "opts": ["A. poverty", "B. inflation", "C. insecurity", "D. wealth"], "ans": 0, "note": "Từ trái nghĩa: prosperity (n): sự thịnh vượng, giàu có >< poverty (n): sự nghèo đói."}, {"id": "u4_40", "unit": "Unit 4: ASEAN and Vietnam", "type": "Opposite Meaning", "q": "40. OPPOSITE in meaning to 'innocence':\nThe colour white symbolises a lot of things, and one is that it represents purity and innocence.", "opts": ["A. cleanness", "B. immorality", "C. honesty", "D. guiltlessness"], "ans": 1, "note": "Từ trái nghĩa: innocence (n): sự ngây thơ, trong trắng, vô tội >< immorality (n): sự vô đạo đức, đồi bại."}, {"id": "u4_41", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "41. Word Form (STRENGTH): One of the important goals of ASEAN is to _____ the cultural exchange and economic development of its member countries.", "opts": ["A. strengthen", "B. strength", "C. strong", "D. strongly"], "ans": 0, "note": "Cấu tạo từ: Sau 'to' cần động từ nguyên mẫu (V-inf) → strengthen (v): củng cố, tăng cường (strength là danh từ, strong là tính từ)."}, {"id": "u4_42", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "42. Word Form (STABLE): International programmes should aim to enhance cooperation for peace, _____ and development.", "opts": ["A. stable", "B. stability", "C. stabilize", "D. stably"], "ans": 1, "note": "Cấu tạo từ: Cấu trúc song song 'peace, _____ and development' (danh từ, danh từ và danh từ) → stability (n): sự ổn định."}, {"id": "u4_43", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "43. Word Form (ECONOMY): In the past years, high _____ growth has enabled Viet Nam to increase people's living standards.", "opts": ["A. economical", "B. economic", "C. economy", "D. economically"], "ans": 1, "note": "Cấu tạo từ: Trước danh từ 'growth' cần tính từ chỉ kinh tế → economic growth (tăng trưởng kinh tế). Lưu ý: 'economical' nghĩa là tiết kiệm."}, {"id": "u4_44", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "44. Word Form (CONSISTENT): Viet Nam is _____ a friend and reliable partner to all nations, and a responsible member of the international community.", "opts": ["A. consistent", "B. consistency", "C. consistently", "D. inconsistent"], "ans": 2, "note": "Cấu tạo từ: Bổ nghĩa cho động từ 'is' và cả cụm vị ngữ phía sau cần trạng từ → consistently (adv): một cách nhất quán, luôn luôn."}, {"id": "u4_45", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "45. Word Form (SOLVE): That ASEAN Summit tried to find appropriate _____ to further accelerate the course of building the ASEAN Community.", "opts": ["A. solve", "B. solvable", "C. solutions", "D. solving"], "ans": 2, "note": "Cấu tạo từ: Sau tính từ 'appropriate' cần danh từ số nhiều đếm được (vì không có mạo từ a/an) → solutions (n): các giải pháp."}, {"id": "u4_46", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "46. Word Form (PEACEFUL): Viet Nam always desires to work with its partners to build and reinforce strategic trust for _____, cooperation and development.", "opts": ["A. peaceful", "B. peace", "C. peacefully", "D. peacemaker"], "ans": 1, "note": "Cấu tạo từ: Cấu trúc song song sau giới từ 'for': '_____, cooperation and development' (danh từ) → peace (n): hòa bình."}, {"id": "u4_47", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "47. Word Form (REPRESENT): Viet Nam will be the _____ of ASEAN and it will help promote regional economic integration and cooperation.", "opts": ["A. represent", "B. representation", "C. representative", "D. representatively"], "ans": 2, "note": "Cấu tạo từ: Sau mạo từ 'the' và trước 'of ASEAN' cần danh từ chỉ người/vai trò đại diện → representative (n): người/nước đại diện."}, {"id": "u4_48", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "48. Word Form (MAINTAIN): Regular dialogue and cooperation contribute to the _____ of peace and security in the region.", "opts": ["A. maintain", "B. maintenance", "C. maintained", "D. maintaining"], "ans": 1, "note": "Cấu tạo từ: Sau mạo từ 'the' và trước giới từ 'of' cần danh từ → maintenance (n): sự duy trì."}, {"id": "u4_49", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "49. Word Form (COOPERATIVE): The meetings stated the need to strengthen regional _____ in ASEAN.", "opts": ["A. cooperative", "B. cooperate", "C. cooperation", "D. cooperatively"], "ans": 2, "note": "Cấu tạo từ: Sau tính từ 'regional' cần danh từ làm tân ngữ cho 'strengthen' → cooperation (n): sự hợp tác khu vực."}, {"id": "u4_50", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "50. Word Form (ASSOCIATE): His mother is an active member of our school's parent-teacher _____ and she tried to arrange activities to raise money for it.", "opts": ["A. associate", "B. associated", "C. association", "D. associating"], "ans": 2, "note": "Cấu tạo từ: Cụm danh từ 'parent-teacher association' (hội phụ huynh - giáo viên) → association (n)."}, {"id": "u5_01", "unit": "Unit 5: Global Warming", "type": "Phonetics", "q": "1. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. [u]co[/u]nsume   B. [u]co[/u]nserve   C. [u]co[/u]mpost   D. [u]co[/u]mbust", "opts": ["A. consume", "B. conserve", "C. compost", "D. combust"], "ans": 2, "note": "Phát âm: A. consume /kənˈsjuːm/ (co = /kə/), B. conserve /kənˈsɜːv/ (co = /kə/), D. combust /kəmˈbʌst/ (co = /kə/) vs C. compost /ˈkɒmpɒst/ (co = /ˈkɒ/)."}, {"id": "u5_02", "unit": "Unit 5: Global Warming", "type": "Phonetics", "q": "2. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. poll[u]u[/u]tion   B. sol[u]u[/u]tion   C. cons[u]u[/u]me   D. d[u]u[/u]mping", "opts": ["A. pollution", "B. solution", "C. consume", "D. dumping"], "ans": 3, "note": "Phát âm: A. pollution /pəˈluːʃn/ (u = /uː/), B. solution /səˈluːʃn/ (u = /uː/), C. consume /kənˈsjuːm/ (u = /uː/) vs D. dumping /ˈdʌmpɪŋ/ (u = /ʌ/)."}, {"id": "u5_03", "unit": "Unit 5: Global Warming", "type": "Phonetics", "q": "3. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. rel[u]ea[/u]se   B. exp[u]o[/u]se   C. r[u]ai[/u]se   D. dev[u]i[/u]se", "opts": ["A. release", "B. expose", "C. raise", "D. devise"], "ans": 0, "note": "Phát âm: A. release /rɪˈliːs/ (ea = /iː/) vs B. expose /ɪkˈspəʊz/ (o = /əʊ/), C. raise /reɪz/ (ai = /eɪ/), D. devise /dɪˈvaɪz/ (i = /aɪ/)."}, {"id": "u5_04", "unit": "Unit 5: Global Warming", "type": "Phonetics", "q": "4. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. radi[u]a[/u]te   B. clim[u]a[/u]te   C. gener[u]a[/u]te   D. immigr[u]a[/u]te", "opts": ["A. radiate", "B. climate", "C. generate", "D. immigrate"], "ans": 1, "note": "Phát âm: A. radiate /ˈreɪdieɪt/ (a = /eɪ/), C. generate /ˈdʒenəreɪt/ (a = /eɪ/), D. immigrate /ˈɪmɪɡreɪt/ (a = /eɪ/) vs B. climate /ˈklaɪmət/ (a = /ə/)."}, {"id": "u5_05", "unit": "Unit 5: Global Warming", "type": "Phonetics", "q": "5. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. d[u]e[/u]stroy   B. [u]e[/u]mit   C. [u]e[/u]ffect   D. [u]e[/u]xpert", "opts": ["A. destroy", "B. emit", "C. effect", "D. expert"], "ans": 3, "note": "Phát âm: A. destroy /dɪˈstrɔɪ/ (e = /ɪ/), B. emit /iˈmɪt/ (e = /i/), C. effect /ɪˈfekt/ (e = /ɪ/) vs D. expert /ˈekspɜːt/ (e = /e/)."}, {"id": "u5_06", "unit": "Unit 5: Global Warming", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n6. A. discuss   B. decide   C. dirty   D. between", "opts": ["A. discuss", "B. decide", "C. dirty", "D. between"], "ans": 2, "note": "Trọng âm: A. discuss /dɪˈskʌs/ (âm 2), B. decide /dɪˈsaɪd/ (âm 2), D. between /bɪˈtwiːn/ (âm 2) vs C. dirty /ˈdɜːti/ (âm 1)."}, {"id": "u5_07", "unit": "Unit 5: Global Warming", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n7. A. atmosphere   B. conference   C. chemical   D. production", "opts": ["A. atmosphere", "B. conference", "C. chemical", "D. production"], "ans": 3, "note": "Trọng âm: A. atmosphere /ˈætməsfɪə(r)/ (âm 1), B. conference /ˈkɒnfərəns/ (âm 1), C. chemical /ˈkemɪkl/ (âm 1) vs D. production /prəˈdʌkʃn/ (âm 2)."}, {"id": "u5_08", "unit": "Unit 5: Global Warming", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n8. A. emission   B. contribute   C. argument   D. pollutant", "opts": ["A. emission", "B. contribute", "C. argument", "D. pollutant"], "ans": 2, "note": "Trọng âm: A. emission /iˈmɪʃn/ (âm 2), B. contribute /kənˈtrɪbjuːt/ (âm 2), D. pollutant /pəˈluːtənt/ (âm 2) vs C. argument /ˈɑːɡjumənt/ (âm 1)."}, {"id": "u5_09", "unit": "Unit 5: Global Warming", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n9. A. responsible   B. temperature   C. environment   D. renewable", "opts": ["A. responsible", "B. temperature", "C. environment", "D. renewable"], "ans": 1, "note": "Trọng âm: A. responsible /rɪˈspɒnsəbl/ (âm 2), C. environment /ɪnˈvaɪrənmənt/ (âm 2), D. renewable /rɪˈnjuːəbl/ (âm 2) vs B. temperature /ˈtemprətʃə(r)/ (âm 1)."}, {"id": "u5_10", "unit": "Unit 5: Global Warming", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n10. A. underground   B. neighborhood   C. separate   D. dangerous", "opts": ["A. underground", "B. neighborhood", "C. separate", "D. dangerous"], "ans": 0, "note": "Trọng âm: B. neighborhood /ˈneɪbəhʊd/ (âm 1), C. separate /ˈseprət/ (âm 1), D. dangerous /ˈdeɪndʒərəs/ (âm 1) vs A. underground /ˌʌndəˈɡraʊnd/ (âm 3)."}, {"id": "u5_11", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "11. _____ that Mai is interested in environmental issues, Mike bought her a book about global warming.", "opts": ["A. Known", "B. Knowing", "C. To know", "D. Know"], "ans": 1, "note": "Mệnh đề phân từ hiện tại (V-ing): Chủ ngữ 'Mike' chủ động thực hiện hành động 'biết rằng' (Knowing that Mai is interested...) → dùng Knowing."}, {"id": "u5_12", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "12. _____ badly by soot produced by their old coal stove, they decided to switch to an electric stove.", "opts": ["A. Affected", "B. Affecting", "C. To affect", "D. Affect"], "ans": 0, "note": "Mệnh đề phân từ quá khứ (V-ed/P2): Chủ ngữ 'they' bị tác động bởi bồ hóng ('by soot' — bị động) → dùng Affected (Bị ảnh hưởng nặng nề bởi bồ hóng...)."}, {"id": "u5_13", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "13. The students took part in green activities, _____ more than 100 native trees in the local park.", "opts": ["A. plant", "B. planting", "C. to plant", "D. planted"], "ans": 1, "note": "Mệnh đề phân từ hiện tại (V-ing): Diễn tả hành động đi kèm / kết quả trực tiếp của chủ ngữ 'The students' (chủ động trồng cây) → planting."}, {"id": "u5_14", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "14. _____ in open fires, rubbish and organic waste produce a great amount of black carbon.", "opts": ["A. Burnt", "B. Burning", "C. To burn", "D. Burn"], "ans": 0, "note": "Mệnh đề phân từ quá khứ (V-ed/P2): Chủ ngữ 'rubbish and organic waste' (rác thải) bị đốt (bị động) → Burnt (Khi bị đốt ngoài trời...)."}, {"id": "u5_15", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "15. When _____ down for timber or farming, trees release a significant amount of carbon dioxide into the atmosphere.", "opts": ["A. cut", "B. cutting", "C. to cut", "D. having cut"], "ans": 0, "note": "Rút gọn mệnh đề trạng ngữ bị động: When (trees are) cut down... → rút gọn còn When cut (P2 của cut vẫn là cut)."}, {"id": "u5_16", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "16. _____ extensive research on climate change and its global effects, Mike became deeply interested in environmental studies.", "opts": ["A. Done", "B. Doing", "C. To do", "D. Do"], "ans": 1, "note": "Mệnh đề phân từ hiện tại (V-ing): Chủ ngữ 'Mike' chủ động thực hiện hành động nghiên cứu → Doing extensive research..."}, {"id": "u5_17", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "17. _____ widely for cooking and heating, sunlight and wind can reduce use of fossil fuels.", "opts": ["A. Used", "B. Using", "C. To use", "D. Use"], "ans": 0, "note": "Mệnh đề phân từ quá khứ (V-ed/P2): Chủ ngữ 'sunlight and wind' (ánh sáng mặt trời và gió) được sử dụng rộng rãi (bị động) → Used widely..."}, {"id": "u5_18", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "18. _____ toxic gases into the atmosphere, factories contribute greatly to global warming.", "opts": ["A. Releasing", "B. Released", "C. Have released", "D. Being released"], "ans": 0, "note": "Mệnh đề phân từ hiện tại (V-ing): Chủ ngữ 'factories' chủ động thải khí độc ra môi trường → Releasing toxic gases..."}, {"id": "u5_19", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "19. _____ the dark clouds gathering in the sky, Sarah is bringing an umbrella before going outside.", "opts": ["A. Seeing", "B. Seen", "C. See", "D. To see"], "ans": 0, "note": "Mệnh đề phân từ hiện tại (V-ing): Chủ ngữ 'Sarah' chủ động nhìn thấy mây đen kéo đến → Seeing the dark clouds..."}, {"id": "u5_20", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "20. _____ by the rapid melting of polar ice, scientists have issued urgent warnings about the future impact of global warming.", "opts": ["A. Concern", "B. Being concerned", "C. Concerned", "D. Concerning"], "ans": 2, "note": "Mệnh đề phân từ quá khứ (V-ed/P2): Tính từ/phân từ bị động 'Concerned by...' (Lo ngại trước việc băng tan nhanh...)."}, {"id": "u5_21", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "21. All of the disasters resulting from _____ will continue to have a devastating effect on socio-economic development.", "opts": ["A. floods", "B. climate change", "C. ecological balance", "D. carbon footprint"], "ans": 1, "note": "Từ vựng: climate change (n): biến đổi khí hậu (các thảm họa bắt nguồn từ biến đổi khí hậu)."}, {"id": "u5_22", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "22. As temperatures rise, polar ice caps _____ faster, adding more water to oceans.", "opts": ["A. flow", "B. transport", "C. produce", "D. melt"], "ans": 3, "note": "Từ vựng: melt (v): tan chảy (khi nhiệt độ tăng, các chỏm băng ở hai cực tan nhanh hơn)."}, {"id": "u5_23", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "23. Higher sea levels can _____ to floods.", "opts": ["A. create", "B. become", "C. lead", "D. happen"], "ans": 2, "note": "Cấu trúc: lead to + N (dẫn đến điều gì) → lead to floods (gây ra lũ lụt)."}, {"id": "u5_24", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "24. The consequences of global warming become more serious, and its negative _____ on the environment and people get stronger.", "opts": ["A. impact", "B. affect", "C. result", "D. consequence"], "ans": 0, "note": "Từ vựng: negative impact on (n): tác động tiêu cực lên môi trường và con người ('affect' là động từ nên không đi sau tính từ 'negative')."}, {"id": "u5_25", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "25. Viet Nam has been named among the 12 countries most _____ for climate change by the World Bank.", "opts": ["A. at risk", "B. at danger", "C. in risk", "D. ready"], "ans": 0, "note": "Cụm từ cố định: be at risk (for/of sth): gặp rủi ro, có nguy cơ cao (Việt Nam nằm trong nhóm 12 nước chịu rủi ro cao nhất do biến đổi khí hậu)."}, {"id": "u5_26", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "26. Renewable energy can be replaced naturally without being _____ .", "opts": ["A. turned into", "B. cut down", "C. thrown away", "D. used up"], "ans": 3, "note": "Cụm động từ: be used up (bị dùng cạn kiệt) — năng lượng tái tạo có thể phục hồi tự nhiên mà không bị cạn kiệt."}, {"id": "u5_27", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "27. Many species are in danger of _____ because their habitats are being destroyed.", "opts": ["A. extinction", "B. destruction", "C. pollution", "D. existence"], "ans": 0, "note": "Cụm từ: in danger of extinction (có nguy cơ tuyệt chủng)."}, {"id": "u5_28", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "28. Everyone should take action to _____ global warming and protect our planet.", "opts": ["A. increase", "B. accelerate", "C. combat", "D. promote"], "ans": 2, "note": "Từ vựng: combat global warming (v): chống lại / ngăn chặn sự nóng lên toàn cầu."}, {"id": "u5_29", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "29. We should reduce the use of coal, which is the dirtiest fuel and biggest _____ of CO2 emissions.", "opts": ["A. resource", "B. source", "C. origin", "D. base"], "ans": 1, "note": "Từ vựng: source of CO2 emissions (n): nguồn phát thải khí CO2 lớn nhất."}, {"id": "u5_30", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "30. Rising sea levels can lead to the _____ of coastal cities and their surrounding areas.", "opts": ["A. appearance", "B. flooding", "C. overflow", "D. drought"], "ans": 1, "note": "Từ vựng: flooding (n): tình trạng ngập lụt (mực nước biển dâng dẫn đến ngập lụt các thành phố ven biển)."}, {"id": "u5_31", "unit": "Unit 5: Global Warming", "type": "Error Identification", "q": "31. Find the underlined part that needs correction:\nForests [u]absorb[/u] carbon dioxide [u]from[/u] the atmosphere, [u]to help[/u] to reduce [u]global[/u] temperatures.", "opts": ["A. absorb", "B. from", "C. to help", "D. global"], "ans": 2, "note": "Tìm lỗi sai: Mệnh đề phân từ hiện tại diễn tả kết quả/hành động bổ sung cho vế trước phải dùng V-ing → sửa 'to help' thành 'helping'."}, {"id": "u5_32", "unit": "Unit 5: Global Warming", "type": "Error Identification", "q": "32. Find the underlined part that needs correction:\n[u]When[/u] wood or coal [u]is burnt[/u], tiny pieces of black dust, [u]called[/u] soot, [u]is produced[/u].", "opts": ["A. When", "B. is burnt", "C. called", "D. is produced"], "ans": 3, "note": "Tìm lỗi sai: Chủ ngữ chính là 'tiny pieces' (số nhiều) nên động từ phải chia số nhiều → sửa 'is produced' thành 'are produced'."}, {"id": "u5_33", "unit": "Unit 5: Global Warming", "type": "Error Identification", "q": "33. Find the underlined part that needs correction:\n[u]Black[/u] carbon [u]contributes[/u] burning [u]crop waste[/u] and [u]wildfires[/u].", "opts": ["A. Black", "B. contributes", "C. crop waste", "D. wildfires"], "ans": 1, "note": "Tìm lỗi sai: Cấu trúc 'contribute to + V-ing/N' (góp phần vào việc gì) → cần thêm giới từ 'to' trước 'burning' (sửa 'contributes' → 'contributes to')."}, {"id": "u5_34", "unit": "Unit 5: Global Warming", "type": "Error Identification", "q": "34. Find the underlined part that needs correction:\n[u]Her[/u] grandpa is now [u]suffering[/u] from ill health [u]after[/u] many years of [u]works[/u] in the coal industry.", "opts": ["A. Her", "B. suffering", "C. after", "D. works"], "ans": 3, "note": "Tìm lỗi sai: Sau giới từ 'of' cần danh từ không đếm được 'work' (công việc/lao động) hoặc V-ing 'working', không dùng 'works' → sửa 'works' thành 'work'."}, {"id": "u5_35", "unit": "Unit 5: Global Warming", "type": "Error Identification", "q": "35. Find the underlined part that needs correction:\n[u]Grown[/u] crops in a [u]sustainable[/u] manner, people can help reduce the environmental [u]impact[/u] of [u]farming[/u].", "opts": ["A. Grown", "B. sustainable", "C. impact", "D. farming"], "ans": 0, "note": "Tìm lỗi sai: Chủ ngữ 'people' chủ động trồng trọt nên dùng phân từ hiện tại V-ing → sửa 'Grown' thành 'Growing'."}, {"id": "u5_36", "unit": "Unit 5: Global Warming", "type": "Closest Meaning", "q": "36. CLOSEST in meaning to 'released':\nGases released from vehicles and factories are harmful.", "opts": ["A. run out", "B. flow out", "C. let out", "D. given off"], "ans": 3, "note": "Từ đồng nghĩa: released (V-ed) = given off (phân từ của give off): được thải ra, tỏa ra (khí thải)."}, {"id": "u5_37", "unit": "Unit 5: Global Warming", "type": "Closest Meaning", "q": "37. CLOSEST in meaning to 'cause':\nWhich human activity is the main cause of global warming nowadays?", "opts": ["A. result", "B. consequence", "C. reason", "D. impact"], "ans": 2, "note": "Từ đồng nghĩa: cause (n) = reason (n): nguyên nhân, lý do chính."}, {"id": "u5_38", "unit": "Unit 5: Global Warming", "type": "Closest Meaning", "q": "38. CLOSEST in meaning to 'vulnerable':\nMany coastal communities are now vulnerable to the effects of rising sea levels caused by global warming.", "opts": ["A. resistant", "B. sensitive", "C. immune", "D. protected"], "ans": 1, "note": "Từ đồng nghĩa: vulnerable (adj) = sensitive (adj): dễ bị tổn thương, nhạy cảm trước tác động."}, {"id": "u5_39", "unit": "Unit 5: Global Warming", "type": "Opposite Meaning", "q": "39. OPPOSITE in meaning to 'adequate':\nWe all have the right to an adequate standard of living for ourselves and our families including adequate housing.", "opts": ["A. not enough", "B. not important", "C. not expensive", "D. not luxurious"], "ans": 0, "note": "Từ trái nghĩa: adequate (adj): đầy đủ, tương xứng >< not enough: không đủ."}, {"id": "u5_40", "unit": "Unit 5: Global Warming", "type": "Opposite Meaning", "q": "40. OPPOSITE in meaning to 'deforestation':\nPeople should know about the consequences of deforestation which contributes to global warming.", "opts": ["A. afforestation", "B. modernization", "C. industrialization", "D. socialization"], "ans": 0, "note": "Từ trái nghĩa: deforestation (n): nạn phá rừng >< afforestation (n): sự trồng rừng."}, {"id": "u5_41", "unit": "Unit 5: Global Warming", "type": "Word Form", "q": "41. Word Form (POLLUTE): These heat-trapping _____ are known as greenhouse gases and their impact is called the greenhouse effect.", "opts": ["A. pollute", "B. pollutants", "C. pollution", "D. polluted"], "ans": 1, "note": "Cấu tạo từ: Sau 'These heat-trapping' cần danh từ đếm được số nhiều chỉ chất gây ô nhiễm → pollutants (n): các chất gây ô nhiễm."}, {"id": "u5_42", "unit": "Unit 5: Global Warming", "type": "Word Form", "q": "42. Word Form (EMIT): The conference will require reducing global CO2 _____ by 50 percent by 2030.", "opts": ["A. emit", "B. emitted", "C. emissions", "D. emitting"], "ans": 2, "note": "Cấu tạo từ: Cụm danh từ 'global CO2 emissions' (lượng khí thải CO2 toàn cầu) → emissions (n)."}];
+const DE_CUONG_ANH11 = [{"id": "u4_01", "unit": "Unit 4: ASEAN and Vietnam", "type": "Phonetics", "q": "1. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. c[u]o[/u]mmunity   B. c[u]o[/u]mpliment   C. c[u]o[/u]ntribution   D. h[u]o[/u]nour", "opts": ["A. community", "B. compliment", "C. contribution", "D. honour"], "ans": 0, "note": "Phát âm chữ 'o': A. community /kəˈmjuːnəti/ (o = /ə/) vs B. compliment /ˈkɒmplɪmənt/ (o = /ɒ/), C. contribution /ˌkɒntrɪˈbjuːʃn/ (o = /ɒ/), D. honour /ˈɒnə(r)/ (o = /ɒ/)."}, {"id": "u4_02", "unit": "Unit 4: ASEAN and Vietnam", "type": "Phonetics", "q": "2. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. cultur[u]al[/u]   B. curr[u]ent[/u]   C. volunt[u]eer[/u]   D. discuss[u]ion[/u]", "opts": ["A. cultural", "B. current", "C. volunteer", "D. discussion"], "ans": 2, "note": "Phát âm phần gạch chân: A. cultural /ˈkʌltʃərəl/ (al = /əl/), B. current /ˈkʌrənt/ (ent = /ənt/), D. discussion /dɪˈskʌʃn/ (ion = /ən/) vs C. volunteer /ˌvɒlənˈtɪə(r)/ (eer = /ɪə/)."}, {"id": "u4_03", "unit": "Unit 4: ASEAN and Vietnam", "type": "Phonetics", "q": "3. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. propo[u]s[/u]e   B. i[u]ss[/u]ue   C. repre[u]s[/u]ent   D. organi[u]s[/u]e", "opts": ["A. propose", "B. issue", "C. represent", "D. organise"], "ans": 1, "note": "Phát âm chữ 's/ss': A. propose /prəˈpəʊz/ (s = /z/), C. represent /ˌreprɪˈzent/ (s = /z/), D. organise /ˈɔːɡənaɪz/ (s = /z/) vs B. issue /ˈɪʃuː/ (ss = /ʃ/)."}, {"id": "u4_04", "unit": "Unit 4: ASEAN and Vietnam", "type": "Phonetics", "q": "4. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. prom[u]o[/u]te   B. prop[u]o[/u]sal   C. p[u]o[/u]litics   D. pr[u]o[/u]gramme", "opts": ["A. promote", "B. proposal", "C. politics", "D. programme"], "ans": 2, "note": "Phát âm chữ 'o': A. promote /prəˈməʊt/ (o = /əʊ/), B. proposal /prəˈpəʊzl/ (o = /əʊ/), D. programme /ˈprəʊɡræm/ (o = /əʊ/) vs C. politics /ˈpɒlətɪks/ (o = /ɒ/)."}, {"id": "u4_05", "unit": "Unit 4: ASEAN and Vietnam", "type": "Phonetics", "q": "5. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. r[u]e[/u]present   B. r[u]e[/u]lation   C. str[u]e[/u]ngthen   D. dev[u]e[/u]lopment", "opts": ["A. represent", "B. relation", "C. strengthen", "D. development"], "ans": 1, "note": "Phát âm chữ 'e': A. represent /ˌreprɪˈzent/ (e = /e/), C. strengthen /ˈstreŋθn/ (e = /e/), D. development /dɪˈveləpmənt/ (e = /e/) vs B. relation /rɪˈleɪʃn/ (e = /ɪ/)."}, {"id": "u4_06", "unit": "Unit 4: ASEAN and Vietnam", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n6. A. compliment   B. leadership   C. politics   D. proposal", "opts": ["A. compliment", "B. leadership", "C. politics", "D. proposal"], "ans": 3, "note": "Trọng âm: A. compliment /ˈkɒmplɪmənt/ (âm 1), B. leadership /ˈliːdəʃɪp/ (âm 1), C. politics /ˈpɒlətɪks/ (âm 1) vs D. proposal /prəˈpəʊzl/ (âm 2)."}, {"id": "u4_07", "unit": "Unit 4: ASEAN and Vietnam", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n7. A. participant   B. beneficial   C. activity   D. traditional", "opts": ["A. participant", "B. beneficial", "C. activity", "D. traditional"], "ans": 1, "note": "Trọng âm: A. participant /pɑːˈtɪsɪpənt/ (âm 2), C. activity /ækˈtɪvəti/ (âm 2), D. traditional /trəˈdɪʃənl/ (âm 2) vs B. beneficial /ˌbenɪˈfɪʃl/ (âm 3)."}, {"id": "u4_08", "unit": "Unit 4: ASEAN and Vietnam", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n8. A. approve   B. welcome   C. programme   D. poster", "opts": ["A. approve", "B. welcome", "C. programme", "D. poster"], "ans": 0, "note": "Trọng âm: B. welcome /ˈwelkəm/ (âm 1), C. programme /ˈprəʊɡræm/ (âm 1), D. poster /ˈpəʊstə(r)/ (âm 1) vs A. approve /əˈpruːv/ (âm 2)."}, {"id": "u4_09", "unit": "Unit 4: ASEAN and Vietnam", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n9. A. equality   B. development   C. understanding   D. activity", "opts": ["A. equality", "B. development", "C. understanding", "D. activity"], "ans": 2, "note": "Trọng âm: A. equality /iˈkwɒləti/ (âm 2), B. development /dɪˈveləpmənt/ (âm 2), D. activity /ækˈtɪvəti/ (âm 2) vs C. understanding /ˌʌndəˈstændɪŋ/ (âm 3)."}, {"id": "u4_10", "unit": "Unit 4: ASEAN and Vietnam", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n10. A. appreciate   B. convenient   C. opportunity   D. environment", "opts": ["A. appreciate", "B. convenient", "C. opportunity", "D. environment"], "ans": 2, "note": "Trọng âm: A. appreciate /əˈpriːʃieɪt/ (âm 2), B. convenient /kənˈviːniənt/ (âm 2), D. environment /ɪnˈvaɪrənmənt/ (âm 2) vs C. opportunity /ˌɒpəˈtjuːnəti/ (âm 3)."}, {"id": "u4_11", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "11. _____ part in cultural exchange programs is a great way to learn about different traditions and customs.", "opts": ["A. Take", "B. Taking", "C. To take", "D. Taken"], "ans": 1, "note": "Ngữ pháp (Danh động từ làm chủ ngữ): Đứng đầu câu làm chủ ngữ chỉ hành động/hoạt động nên dùng V-ing → Taking part in... (Việc tham gia vào...)."}, {"id": "u4_12", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "12. The ASEAN Youth Volunteer Program involves _____ in community service projects throughout the region.", "opts": ["A. participation", "B. participate", "C. participating", "D. participates"], "ans": 2, "note": "Cấu trúc: involve + V-ing (bao gồm việc làm gì) → involves participating."}, {"id": "u4_13", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "13. _____ bonds with people from different backgrounds is essential for developing a sense of community.", "opts": ["A. Being created", "B. To creating", "C. To have created", "D. Creating"], "ans": 3, "note": "Ngữ pháp (Danh động từ làm chủ ngữ): Creating bonds... (Việc tạo dựng sự gắn kết...) làm chủ ngữ số ít cho động từ 'is'."}, {"id": "u4_14", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "14. One of Minh's hobbies is _____ about ASEAN civilizations, cultural heritage, and regional integration through reliable sources.", "opts": ["A. being learned", "B. to learn", "C. learns", "D. learning"], "ans": 3, "note": "Ngữ pháp (Danh động từ làm bổ ngữ sau 'to be'): One of Minh's hobbies is + V-ing → is learning (một trong những sở thích của Minh là tìm hiểu...)."}, {"id": "u4_15", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "15. Quang was upset by _____ him the truth about the revised schedule for the international exchange program.", "opts": ["A. our not telling", "B. us to tell", "C. we didn't tell", "D. not to tell"], "ans": 0, "note": "Ngữ pháp (Danh động từ phủ định có tính từ sở hữu): Giới từ 'by' + tính từ sở hữu + not + V-ing → by our not telling (bởi việc chúng tôi không nói cho anh ấy sự thật)."}, {"id": "u4_16", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "16. The students discussed _____ a project to promote sustainable tourism and preserve the region's cultural identity.", "opts": ["A. do", "B. done", "C. did", "D. doing"], "ans": 3, "note": "Cấu trúc: discuss + V-ing (thảo luận làm gì) → discussed doing."}, {"id": "u4_17", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "17. The key to strengthening relationships within ASEAN is _____ mutual respect and understanding.", "opts": ["A. promote", "B. promoted", "C. promoting", "D. to promoting"], "ans": 2, "note": "Ngữ pháp: Sau 'is' dùng danh động từ V-ing (promoting) để diễn tả nội dung/biện pháp của 'the key' (chìa khóa để củng cố quan hệ là thúc đẩy...)."}, {"id": "u4_18", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "18. The teacher emphasized the importance _____ students with knowledge about ASEAN history.", "opts": ["A. of providing", "B. with provide", "C. to be provide", "D. of provided"], "ans": 0, "note": "Cụm từ cố định: the importance of + V-ing (tầm quan trọng của việc làm gì) → of providing."}, {"id": "u4_19", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "19. Viet Nam is committed to _____ its strategic role in ASEAN by promoting regional stability and sustainable economic growth.", "opts": ["A. maintain", "B. maintaining", "C. maintained", "D. maintains"], "ans": 1, "note": "Cấu trúc: be committed to + V-ing (cam kết làm gì — lưu ý 'to' ở đây là giới từ) → committed to maintaining."}, {"id": "u4_20", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "20. Being a member of ASEAN means _____ collective responsibility for regional prosperity and long-term development.", "opts": ["A. take", "B. to take", "C. taking", "D. taken"], "ans": 2, "note": "Cấu trúc: mean + V-ing (có nghĩa là, đồng nghĩa với việc) → means taking (là thành viên ASEAN đồng nghĩa với việc cùng gánh vác trách nhiệm chung)."}, {"id": "u4_21", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "21. Our school organizes a cultural _____ with a partner school overseas to strengthen students' intercultural competence.", "opts": ["A. barter", "B. interchange", "C. swap", "D. exchange"], "ans": 3, "note": "Từ vựng: cultural exchange (n): giao lưu văn hóa. Các từ khác: barter (hàng đổi hàng), swap (trao đổi đồ)."}, {"id": "u4_22", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "22. The health clinic relies on _____ to assist healthcare professionals and support vulnerable members of the community.", "opts": ["A. charities", "B. representatives", "C. volunteers", "D. individuals"], "ans": 2, "note": "Từ vựng: volunteers (n): tình nguyện viên (phòng khám dựa vào các tình nguyện viên để hỗ trợ nhân viên y tế)."}, {"id": "u4_23", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "23. What makes you believe that you are sufficiently _____ for the position in this international non-profit organization?", "opts": ["A. qualified", "B. famous", "C. available", "D. better"], "ans": 0, "note": "Từ vựng: be qualified for (adj): đủ trình độ, đủ năng lực/tiêu chuẩn cho vị trí nào đó."}, {"id": "u4_24", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "24. The ultimate _____ of this international organization must be the preservation of the environment.", "opts": ["A. result", "B. goal", "C. object", "D. attack"], "ans": 1, "note": "Từ vựng: ultimate goal (n): mục tiêu tối thượng / mục tiêu cuối cùng."}, {"id": "u4_25", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "25. Young people will have the opportunity to join in exciting discussions on the issues and _____ cultural exchange.", "opts": ["A. eye-popping", "B. eye-catching", "C. eye-rolling", "D. eye-opening"], "ans": 3, "note": "Từ vựng: eye-opening (adj): mở mang tầm mắt, đem lại nhiều trải nghiệm mới mẻ."}, {"id": "u4_26", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "26. The cultural exchange program welcomed ASEAN _____ to showcase their traditional arts and crafts.", "opts": ["A. representatives", "B. tuberculosis", "C. pedestrian", "D. recipe"], "ans": 0, "note": "Từ vựng: representatives (n): những người đại diện (chào đón đại diện các nước ASEAN)."}, {"id": "u4_27", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "27. Attending the seminar on cultural diversity was a(n) _____ experience that challenged my perspectives.", "opts": ["A. strong", "B. voluntary", "C. eye-opening", "D. liveable"], "ans": 2, "note": "Từ vựng: an eye-opening experience: một trải nghiệm mở mang tầm mắt."}, {"id": "u4_28", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "28. The ceremony was held to _____ the volunteers who dedicated their time to community service.", "opts": ["A. operate", "B. honor", "C. influence", "D. suffer"], "ans": 1, "note": "Từ vựng: honor / honour (v): vinh danh, tôn vinh (buổi lễ được tổ chức để vinh danh các tình nguyện viên)."}, {"id": "u4_29", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "29. International conferences provide valuable opportunities for countries to strengthen their _____ and expand diplomatic cooperation.", "opts": ["A. relations", "B. expectations", "C. tradition", "D. interactions"], "ans": 0, "note": "Từ vựng: strengthen relations (v): củng cố / thắt chặt mối quan hệ ngoại giao."}, {"id": "u4_30", "unit": "Unit 4: ASEAN and Vietnam", "type": "Grammar & Vocab", "q": "30. Don't worry about who will handle the task - that's merely a side _____; our priority is to address the underlying problem effectively.", "opts": ["A. action", "B. event", "C. issue", "D. problem"], "ans": 2, "note": "Cụm từ: side issue (n): vấn đề phụ, chuyện bên lề (trái với 'underlying problem' - vấn đề cốt lõi)."}, {"id": "u4_31", "unit": "Unit 4: ASEAN and Vietnam", "type": "Error Identification", "q": "31. Find the underlined part that needs correction:\nStudents [u]from Viet Nam[/u] who wish [u]applying for[/u] the ASEAN scholarship must be [u]approved by[/u] the [u]Ministry of[/u] Education and Training.", "opts": ["A. from Viet Nam", "B. applying for", "C. approved by", "D. Ministry of"], "ans": 1, "note": "Tìm lỗi sai: 'wish + to V' (mong muốn làm gì) → sửa 'applying for' thành 'to apply for'."}, {"id": "u4_32", "unit": "Unit 4: ASEAN and Vietnam", "type": "Error Identification", "q": "32. Find the underlined part that needs correction:\n[u]Honour[/u] ancestors is an important [u]part[/u] of many ASEAN cultures, and traditions are [u]passed[/u] down [u]through[/u] generations.", "opts": ["A. Honour", "B. part", "C. passed", "D. through"], "ans": 0, "note": "Tìm lỗi sai: Động từ đứng đầu câu làm chủ ngữ phải chia ở dạng V-ing → sửa 'Honour' thành 'Honouring'."}, {"id": "u4_33", "unit": "Unit 4: ASEAN and Vietnam", "type": "Error Identification", "q": "33. Find the underlined part that needs correction:\nThe MPAC is intended [u]allowing[/u] the AEC and [u]enhance[/u] ASEAN's inner [u]integration[/u] with the help of [u]improved[/u] infrastructure development.", "opts": ["A. allowing", "B. enhance", "C. integration", "D. improved"], "ans": 0, "note": "Tìm lỗi sai: 'be intended + to V' (được dự định/nhằm mục đích làm gì) → sửa 'allowing' thành 'to allow'."}, {"id": "u4_34", "unit": "Unit 4: ASEAN and Vietnam", "type": "Error Identification", "q": "34. Find the underlined part that needs correction:\nNot everybody [u]prefers[/u] [u]study[/u] abroad to [u]studying[/u] in his or her [u]home[/u] country.", "opts": ["A. prefers", "B. study", "C. studying", "D. home"], "ans": 1, "note": "Tìm lỗi sai: Cấu trúc 'prefer V-ing to V-ing' (thích làm gì hơn làm gì) → sửa 'study' thành 'studying'."}, {"id": "u4_35", "unit": "Unit 4: ASEAN and Vietnam", "type": "Error Identification", "q": "35. Find the underlined part that needs correction:\n[u]Organise[/u] cultural [u]exchange programs[/u] can help [u]promote[/u] greater understanding and appreciation of [u]different cultures[/u].", "opts": ["A. Organise", "B. exchange programs", "C. promote", "D. different cultures"], "ans": 0, "note": "Tìm lỗi sai: Động từ đứng đầu câu làm chủ ngữ phải dùng danh động từ V-ing → sửa 'Organise' thành 'Organising'."}, {"id": "u4_36", "unit": "Unit 4: ASEAN and Vietnam", "type": "Closest Meaning", "q": "36. CLOSEST in meaning to 'integrate':\nASEAN organised different projects and activities to integrate its members.", "opts": ["A. combine", "B. interest", "C. separate", "D. upgrade"], "ans": 0, "note": "Từ đồng nghĩa: integrate (v) = combine (v): hội nhập, hợp nhất, kết hợp các thành viên."}, {"id": "u4_37", "unit": "Unit 4: ASEAN and Vietnam", "type": "Closest Meaning", "q": "37. CLOSEST in meaning to 'shortcoming':\nThe major shortcoming of ASEAN as an organisation is the inability to go through many declarations, agreements, and instruments that have proliferated over the years.", "opts": ["A. advantage", "B. benefit", "C. drawback", "D. success"], "ans": 2, "note": "Từ đồng nghĩa: shortcoming (n) = drawback (n): thiếu sót, điểm yếu, hạn chế."}, {"id": "u4_38", "unit": "Unit 4: ASEAN and Vietnam", "type": "Closest Meaning", "q": "38. CLOSEST in meaning to 'emblem':\nThe emblem of the Association of Southeast Asian Nations was designed basing on rice - the most important crop for the Southeast Asian people.", "opts": ["A. banner", "B. logo", "C. motto", "D. slogan"], "ans": 1, "note": "Từ đồng nghĩa: emblem (n) = logo (n): biểu tượng, biểu trưng."}, {"id": "u4_39", "unit": "Unit 4: ASEAN and Vietnam", "type": "Opposite Meaning", "q": "39. OPPOSITE in meaning to 'prosperity':\nThe country's continued prosperity is dependent on the opportunities and achievements of all its residents.", "opts": ["A. poverty", "B. inflation", "C. insecurity", "D. wealth"], "ans": 0, "note": "Từ trái nghĩa: prosperity (n): sự thịnh vượng, giàu có >< poverty (n): sự nghèo đói."}, {"id": "u4_40", "unit": "Unit 4: ASEAN and Vietnam", "type": "Opposite Meaning", "q": "40. OPPOSITE in meaning to 'innocence':\nThe colour white symbolises a lot of things, and one is that it represents purity and innocence.", "opts": ["A. cleanness", "B. immorality", "C. honesty", "D. guiltlessness"], "ans": 1, "note": "Từ trái nghĩa: innocence (n): sự ngây thơ, trong trắng, vô tội >< immorality (n): sự vô đạo đức, đồi bại."}, {"id": "u4_41", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "41. Word Form (STRENGTH): One of the important goals of ASEAN is to _____ the cultural exchange and economic development of its member countries.", "opts": ["A. strengthen", "B. strength", "C. strong", "D. strongly"], "ans": 0, "note": "Cấu tạo từ: Sau 'to' cần động từ nguyên mẫu (V-inf) → strengthen (v): củng cố, tăng cường (strength là danh từ, strong là tính từ)."}, {"id": "u4_42", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "42. Word Form (STABLE): International programmes should aim to enhance cooperation for peace, _____ and development.", "opts": ["A. stable", "B. stability", "C. stabilize", "D. stably"], "ans": 1, "note": "Cấu tạo từ: Cấu trúc song song 'peace, _____ and development' (danh từ, danh từ và danh từ) → stability (n): sự ổn định."}, {"id": "u4_43", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "43. Word Form (ECONOMY): In the past years, high _____ growth has enabled Viet Nam to increase people's living standards.", "opts": ["A. economical", "B. economic", "C. economy", "D. economically"], "ans": 1, "note": "Cấu tạo từ: Trước danh từ 'growth' cần tính từ chỉ kinh tế → economic growth (tăng trưởng kinh tế). Lưu ý: 'economical' nghĩa là tiết kiệm."}, {"id": "u4_44", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "44. Word Form (CONSISTENT): Viet Nam is _____ a friend and reliable partner to all nations, and a responsible member of the international community.", "opts": ["A. consistent", "B. consistency", "C. consistently", "D. inconsistent"], "ans": 2, "note": "Cấu tạo từ: Bổ nghĩa cho động từ 'is' và cả cụm vị ngữ phía sau cần trạng từ → consistently (adv): một cách nhất quán, luôn luôn."}, {"id": "u4_45", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "45. Word Form (SOLVE): That ASEAN Summit tried to find appropriate _____ to further accelerate the course of building the ASEAN Community.", "opts": ["A. solve", "B. solvable", "C. solutions", "D. solving"], "ans": 2, "note": "Cấu tạo từ: Sau tính từ 'appropriate' cần danh từ số nhiều đếm được (vì không có mạo từ a/an) → solutions (n): các giải pháp."}, {"id": "u4_46", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "46. Word Form (PEACEFUL): Viet Nam always desires to work with its partners to build and reinforce strategic trust for _____, cooperation and development.", "opts": ["A. peaceful", "B. peace", "C. peacefully", "D. peacemaker"], "ans": 1, "note": "Cấu tạo từ: Cấu trúc song song sau giới từ 'for': '_____, cooperation and development' (danh từ) → peace (n): hòa bình."}, {"id": "u4_47", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "47. Word Form (REPRESENT): Viet Nam will be the _____ of ASEAN and it will help promote regional economic integration and cooperation.", "opts": ["A. represent", "B. representation", "C. representative", "D. representatively"], "ans": 2, "note": "Cấu tạo từ: Sau mạo từ 'the' và trước 'of ASEAN' cần danh từ chỉ người/vai trò đại diện → representative (n): người/nước đại diện."}, {"id": "u4_48", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "48. Word Form (MAINTAIN): Regular dialogue and cooperation contribute to the _____ of peace and security in the region.", "opts": ["A. maintain", "B. maintenance", "C. maintained", "D. maintaining"], "ans": 1, "note": "Cấu tạo từ: Sau mạo từ 'the' và trước giới từ 'of' cần danh từ → maintenance (n): sự duy trì."}, {"id": "u4_49", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "49. Word Form (COOPERATIVE): The meetings stated the need to strengthen regional _____ in ASEAN.", "opts": ["A. cooperative", "B. cooperate", "C. cooperation", "D. cooperatively"], "ans": 2, "note": "Cấu tạo từ: Sau tính từ 'regional' cần danh từ làm tân ngữ cho 'strengthen' → cooperation (n): sự hợp tác khu vực."}, {"id": "u4_50", "unit": "Unit 4: ASEAN and Vietnam", "type": "Word Form", "q": "50. Word Form (ASSOCIATE): His mother is an active member of our school's parent-teacher _____ and she tried to arrange activities to raise money for it.", "opts": ["A. associate", "B. associated", "C. association", "D. associating"], "ans": 2, "note": "Cấu tạo từ: Cụm danh từ 'parent-teacher association' (hội phụ huynh - giáo viên) → association (n)."}, {"id": "u5_01", "unit": "Unit 5: Global Warming", "type": "Phonetics", "q": "1. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. c[u]o[/u]nsume   B. c[u]o[/u]nserve   C. c[u]o[/u]mpost   D. c[u]o[/u]mbust", "opts": ["A. consume", "B. conserve", "C. compost", "D. combust"], "ans": 2, "note": "Phát âm chữ 'o': A. consume /kənˈsjuːm/ (o = /ə/), B. conserve /kənˈsɜːv/ (o = /ə/), D. combust /kəmˈbʌst/ (o = /ə/) vs C. compost /ˈkɒmpɒst/ (o = /ɒ/)."}, {"id": "u5_02", "unit": "Unit 5: Global Warming", "type": "Phonetics", "q": "2. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. poll[u]u[/u]tion   B. sol[u]u[/u]tion   C. cons[u]u[/u]me   D. d[u]u[/u]mping", "opts": ["A. pollution", "B. solution", "C. consume", "D. dumping"], "ans": 3, "note": "Phát âm chữ 'u': A. pollution /pəˈluːʃn/ (u = /uː/), B. solution /səˈluːʃn/ (u = /uː/), C. consume /kənˈsjuːm/ (u = /uː/) vs D. dumping /ˈdʌmpɪŋ/ (u = /ʌ/)."}, {"id": "u5_03", "unit": "Unit 5: Global Warming", "type": "Phonetics", "q": "3. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. relea[u]s[/u]e   B. expo[u]s[/u]e   C. rai[u]s[/u]e   D. devi[u]s[/u]e", "opts": ["A. release", "B. expose", "C. raise", "D. devise"], "ans": 0, "note": "Phát âm chữ 's': A. release /rɪˈliːs/ (s = /s/) vs B. expose /ɪkˈspəʊz/ (s = /z/), C. raise /reɪz/ (s = /z/), D. devise /dɪˈvaɪz/ (s = /z/)."}, {"id": "u5_04", "unit": "Unit 5: Global Warming", "type": "Phonetics", "q": "4. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. radi[u]a[/u]te   B. clim[u]a[/u]te   C. gener[u]a[/u]te   D. immigr[u]a[/u]te", "opts": ["A. radiate", "B. climate", "C. generate", "D. immigrate"], "ans": 1, "note": "Phát âm chữ 'a': A. radiate /ˈreɪdieɪt/ (a = /eɪ/), C. generate /ˈdʒenəreɪt/ (a = /eɪ/), D. immigrate /ˈɪmɪɡreɪt/ (a = /eɪ/) vs B. climate /ˈklaɪmət/ (a = /ə/)."}, {"id": "u5_05", "unit": "Unit 5: Global Warming", "type": "Phonetics", "q": "5. Chọn từ có phần gạch chân phát âm khác các từ còn lại:\nA. d[u]e[/u]stroy   B. [u]e[/u]mit   C. [u]e[/u]ffect   D. [u]e[/u]xpert", "opts": ["A. destroy", "B. emit", "C. effect", "D. expert"], "ans": 3, "note": "Phát âm chữ 'e': A. destroy /dɪˈstrɔɪ/ (e = /ɪ/), B. emit /iˈmɪt/ (e = /i/), C. effect /ɪˈfekt/ (e = /ɪ/) vs D. expert /ˈekspɜːt/ (e = /e/)."}, {"id": "u5_06", "unit": "Unit 5: Global Warming", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n6. A. discuss   B. decide   C. dirty   D. between", "opts": ["A. discuss", "B. decide", "C. dirty", "D. between"], "ans": 2, "note": "Trọng âm: A. discuss /dɪˈskʌs/ (âm 2), B. decide /dɪˈsaɪd/ (âm 2), D. between /bɪˈtwiːn/ (âm 2) vs C. dirty /ˈdɜːti/ (âm 1)."}, {"id": "u5_07", "unit": "Unit 5: Global Warming", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n7. A. atmosphere   B. conference   C. chemical   D. production", "opts": ["A. atmosphere", "B. conference", "C. chemical", "D. production"], "ans": 3, "note": "Trọng âm: A. atmosphere /ˈætməsfɪə(r)/ (âm 1), B. conference /ˈkɒnfərəns/ (âm 1), C. chemical /ˈkemɪkl/ (âm 1) vs D. production /prəˈdʌkʃn/ (âm 2)."}, {"id": "u5_08", "unit": "Unit 5: Global Warming", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n8. A. emission   B. contribute   C. argument   D. pollutant", "opts": ["A. emission", "B. contribute", "C. argument", "D. pollutant"], "ans": 2, "note": "Trọng âm: A. emission /iˈmɪʃn/ (âm 2), B. contribute /kənˈtrɪbjuːt/ (âm 2), D. pollutant /pəˈluːtənt/ (âm 2) vs C. argument /ˈɑːɡjumənt/ (âm 1)."}, {"id": "u5_09", "unit": "Unit 5: Global Warming", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n9. A. responsible   B. temperature   C. environment   D. renewable", "opts": ["A. responsible", "B. temperature", "C. environment", "D. renewable"], "ans": 1, "note": "Trọng âm: A. responsible /rɪˈspɒnsəbl/ (âm 2), C. environment /ɪnˈvaɪrənmənt/ (âm 2), D. renewable /rɪˈnjuːəbl/ (âm 2) vs B. temperature /ˈtemprətʃə(r)/ (âm 1)."}, {"id": "u5_10", "unit": "Unit 5: Global Warming", "type": "Stress", "q": "Chọn từ có vị trí trọng âm khác các từ còn lại:\n10. A. underground   B. neighborhood   C. separate   D. dangerous", "opts": ["A. underground", "B. neighborhood", "C. separate", "D. dangerous"], "ans": 0, "note": "Trọng âm: B. neighborhood /ˈneɪbəhʊd/ (âm 1), C. separate /ˈseprət/ (âm 1), D. dangerous /ˈdeɪndʒərəs/ (âm 1) vs A. underground /ˌʌndəˈɡraʊnd/ (âm 3)."}, {"id": "u5_11", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "11. _____ that Mai is interested in environmental issues, Mike bought her a book about global warming.", "opts": ["A. Known", "B. Knowing", "C. To know", "D. Know"], "ans": 1, "note": "Mệnh đề phân từ hiện tại (V-ing): Chủ ngữ 'Mike' chủ động thực hiện hành động 'biết rằng' (Knowing that Mai is interested...) → dùng Knowing."}, {"id": "u5_12", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "12. _____ badly by soot produced by their old coal stove, they decided to switch to an electric stove.", "opts": ["A. Affected", "B. Affecting", "C. To affect", "D. Affect"], "ans": 0, "note": "Mệnh đề phân từ quá khứ (V-ed/P2): Chủ ngữ 'they' bị tác động bởi bồ hóng ('by soot' — bị động) → dùng Affected (Bị ảnh hưởng nặng nề bởi bồ hóng...)."}, {"id": "u5_13", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "13. The students took part in green activities, _____ more than 100 native trees in the local park.", "opts": ["A. plant", "B. planting", "C. to plant", "D. planted"], "ans": 1, "note": "Mệnh đề phân từ hiện tại (V-ing): Diễn tả hành động đi kèm / kết quả trực tiếp của chủ ngữ 'The students' (chủ động trồng cây) → planting."}, {"id": "u5_14", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "14. _____ in open fires, rubbish and organic waste produce a great amount of black carbon.", "opts": ["A. Burnt", "B. Burning", "C. To burn", "D. Burn"], "ans": 0, "note": "Mệnh đề phân từ quá khứ (V-ed/P2): Chủ ngữ 'rubbish and organic waste' (rác thải) bị đốt (bị động) → Burnt (Khi bị đốt ngoài trời...)."}, {"id": "u5_15", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "15. When _____ down for timber or farming, trees release a significant amount of carbon dioxide into the atmosphere.", "opts": ["A. cut", "B. cutting", "C. to cut", "D. having cut"], "ans": 0, "note": "Rút gọn mệnh đề trạng ngữ bị động: When (trees are) cut down... → rút gọn còn When cut (P2 của cut vẫn là cut)."}, {"id": "u5_16", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "16. _____ extensive research on climate change and its global effects, Mike became deeply interested in environmental studies.", "opts": ["A. Done", "B. Doing", "C. To do", "D. Do"], "ans": 1, "note": "Mệnh đề phân từ hiện tại (V-ing): Chủ ngữ 'Mike' chủ động thực hiện hành động nghiên cứu → Doing extensive research..."}, {"id": "u5_17", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "17. _____ widely for cooking and heating, sunlight and wind can reduce use of fossil fuels.", "opts": ["A. Used", "B. Using", "C. To use", "D. Use"], "ans": 0, "note": "Mệnh đề phân từ quá khứ (V-ed/P2): Chủ ngữ 'sunlight and wind' (ánh sáng mặt trời và gió) được sử dụng rộng rãi (bị động) → Used widely..."}, {"id": "u5_18", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "18. _____ toxic gases into the atmosphere, factories contribute greatly to global warming.", "opts": ["A. Releasing", "B. Released", "C. Have released", "D. Being released"], "ans": 0, "note": "Mệnh đề phân từ hiện tại (V-ing): Chủ ngữ 'factories' chủ động thải khí độc ra môi trường → Releasing toxic gases..."}, {"id": "u5_19", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "19. _____ the dark clouds gathering in the sky, Sarah is bringing an umbrella before going outside.", "opts": ["A. Seeing", "B. Seen", "C. See", "D. To see"], "ans": 0, "note": "Mệnh đề phân từ hiện tại (V-ing): Chủ ngữ 'Sarah' chủ động nhìn thấy mây đen kéo đến → Seeing the dark clouds..."}, {"id": "u5_20", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "20. _____ by the rapid melting of polar ice, scientists have issued urgent warnings about the future impact of global warming.", "opts": ["A. Concern", "B. Being concerned", "C. Concerned", "D. Concerning"], "ans": 2, "note": "Mệnh đề phân từ quá khứ (V-ed/P2): Tính từ/phân từ bị động 'Concerned by...' (Lo ngại trước việc băng tan nhanh...)."}, {"id": "u5_21", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "21. All of the disasters resulting from _____ will continue to have a devastating effect on socio-economic development.", "opts": ["A. floods", "B. climate change", "C. ecological balance", "D. carbon footprint"], "ans": 1, "note": "Từ vựng: climate change (n): biến đổi khí hậu (các thảm họa bắt nguồn từ biến đổi khí hậu)."}, {"id": "u5_22", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "22. As temperatures rise, polar ice caps _____ faster, adding more water to oceans.", "opts": ["A. flow", "B. transport", "C. produce", "D. melt"], "ans": 3, "note": "Từ vựng: melt (v): tan chảy (khi nhiệt độ tăng, các chỏm băng ở hai cực tan nhanh hơn)."}, {"id": "u5_23", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "23. Higher sea levels can _____ to floods.", "opts": ["A. create", "B. become", "C. lead", "D. happen"], "ans": 2, "note": "Cấu trúc: lead to + N (dẫn đến điều gì) → lead to floods (gây ra lũ lụt)."}, {"id": "u5_24", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "24. The consequence of global warming become more serious, and its negative _____ on the environment and people gets stronger.", "opts": ["A. impact", "B. affect", "C. result", "D. consequence"], "ans": 0, "note": "Từ vựng: negative impact on (n): tác động tiêu cực lên môi trường và con người ('affect' là động từ nên không đi sau tính từ 'negative')."}, {"id": "u5_25", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "25. Viet Nam has been named among the 12 countries most _____ for climate change by the World Bank.", "opts": ["A. at risk", "B. at danger", "C. in risk", "D. ready"], "ans": 0, "note": "Cụm từ cố định: be at risk (for/of sth): gặp rủi ro, có nguy cơ cao (Việt Nam nằm trong nhóm 12 nước chịu rủi ro cao nhất do biến đổi khí hậu)."}, {"id": "u5_26", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "26. Renewable energy can be replaced naturally without being _____ .", "opts": ["A. turned into", "B. cut down", "C. thrown away", "D. used up"], "ans": 3, "note": "Cụm động từ: be used up (bị dùng cạn kiệt) — năng lượng tái tạo có thể phục hồi tự nhiên mà không bị cạn kiệt."}, {"id": "u5_27", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "27. Many species are in danger of _____ because their habitats are being destroyed.", "opts": ["A. extinction", "B. destruction", "C. pollution", "D. existence"], "ans": 0, "note": "Cụm từ: in danger of extinction (có nguy cơ tuyệt chủng)."}, {"id": "u5_28", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "28. Everyone should take action to _____ global warming and protect our planet.", "opts": ["A. increase", "B. accelerate", "C. combat", "D. promote"], "ans": 2, "note": "Từ vựng: combat global warming (v): chống lại / ngăn chặn sự nóng lên toàn cầu."}, {"id": "u5_29", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "29. We should reduce the use of coal, which is the dirtiest fuel and biggest _____ of CO2 emissions.", "opts": ["A. resource", "B. source", "C. origin", "D. base"], "ans": 1, "note": "Từ vựng: source of CO2 emissions (n): nguồn phát thải khí CO2 lớn nhất."}, {"id": "u5_30", "unit": "Unit 5: Global Warming", "type": "Grammar & Vocab", "q": "30. Rising sea levels can lead to the _____ of coastal cities and their surrounding areas.", "opts": ["A. appearance", "B. flooding", "C. overflow", "D. drought"], "ans": 1, "note": "Từ vựng: flooding (n): tình trạng ngập lụt (mực nước biển dâng dẫn đến ngập lụt các thành phố ven biển)."}, {"id": "u5_31", "unit": "Unit 5: Global Warming", "type": "Error Identification", "q": "31. Find the underlined part that needs correction:\nForests [u]absorb[/u] carbon dioxide [u]from[/u] the atmosphere, [u]to help[/u] to reduce [u]global[/u] temperatures.", "opts": ["A. absorb", "B. from", "C. to help", "D. global"], "ans": 2, "note": "Tìm lỗi sai: Mệnh đề phân từ hiện tại diễn tả kết quả/hành động bổ sung cho vế trước phải dùng V-ing → sửa 'to help' thành 'helping'."}, {"id": "u5_32", "unit": "Unit 5: Global Warming", "type": "Error Identification", "q": "32. Find the underlined part that needs correction:\n[u]When[/u] wood or coal [u]is burnt[/u], tiny pieces of black dust, [u]called[/u] soot, [u]is produced[/u].", "opts": ["A. When", "B. is burnt", "C. called", "D. is produced"], "ans": 3, "note": "Tìm lỗi sai: Chủ ngữ chính là 'tiny pieces' (số nhiều) nên động từ phải chia số nhiều → sửa 'is produced' thành 'are produced'."}, {"id": "u5_33", "unit": "Unit 5: Global Warming", "type": "Error Identification", "q": "33. Find the underlined part that needs correction:\n[u]Black[/u] carbon [u]contributes[/u] burning [u]crop waste[/u] and [u]wildfires[/u].", "opts": ["A. Black", "B. contributes", "C. crop waste", "D. wildfires"], "ans": 1, "note": "Tìm lỗi sai: Cấu trúc 'contribute to + V-ing/N' (góp phần vào việc gì) → cần thêm giới từ 'to' trước 'burning' (sửa 'contributes' → 'contributes to')."}, {"id": "u5_34", "unit": "Unit 5: Global Warming", "type": "Error Identification", "q": "34. Find the underlined part that needs correction:\n[u]Her[/u] grandpa is now [u]suffering[/u] from ill health [u]after[/u] many years of [u]works[/u] in the coal industry.", "opts": ["A. Her", "B. suffering", "C. after", "D. works"], "ans": 3, "note": "Tìm lỗi sai: Sau giới từ 'of' cần danh từ không đếm được 'work' (công việc/lao động) hoặc V-ing 'working', không dùng 'works' → sửa 'works' thành 'work'."}, {"id": "u5_35", "unit": "Unit 5: Global Warming", "type": "Error Identification", "q": "35. Find the underlined part that needs correction:\n[u]Grown[/u] crops in a [u]sustainable[/u] manner, people can help reduce the environmental [u]impact[/u] of [u]farming[/u].", "opts": ["A. Grown", "B. sustainable", "C. impact", "D. farming"], "ans": 0, "note": "Tìm lỗi sai: Chủ ngữ 'people' chủ động trồng trọt nên dùng phân từ hiện tại V-ing → sửa 'Grown' thành 'Growing'."}, {"id": "u5_36", "unit": "Unit 5: Global Warming", "type": "Closest Meaning", "q": "36. CLOSEST in meaning to 'released':\nGases released from vehicles and factories are harmful.", "opts": ["A. run out", "B. flow out", "C. let out", "D. given off"], "ans": 3, "note": "Từ đồng nghĩa: released (V-ed) = given off (phân từ của give off): được thải ra, tỏa ra (khí thải)."}, {"id": "u5_37", "unit": "Unit 5: Global Warming", "type": "Closest Meaning", "q": "37. CLOSEST in meaning to 'cause':\nWhich human activity is the main cause of global warming nowadays?", "opts": ["A. result", "B. consequence", "C. reason", "D. impact"], "ans": 2, "note": "Từ đồng nghĩa: cause (n) = reason (n): nguyên nhân, lý do chính."}, {"id": "u5_38", "unit": "Unit 5: Global Warming", "type": "Closest Meaning", "q": "38. CLOSEST in meaning to 'vulnerable':\nMany coastal communities are now vulnerable to the effects of rising sea levels caused by global warming.", "opts": ["A. resistant", "B. sensitive", "C. immune", "D. protected"], "ans": 1, "note": "Từ đồng nghĩa: vulnerable (adj) = sensitive (adj): dễ bị tổn thương, nhạy cảm trước tác động."}, {"id": "u5_39", "unit": "Unit 5: Global Warming", "type": "Opposite Meaning", "q": "39. OPPOSITE in meaning to 'adequate':\nWe all have the right to an adequate standard of living for ourselves and our families including adequate housing.", "opts": ["A. not enough", "B. not important", "C. not expensive", "D. not luxurious"], "ans": 0, "note": "Từ trái nghĩa: adequate (adj): đầy đủ, tương xứng >< not enough: không đủ."}, {"id": "u5_40", "unit": "Unit 5: Global Warming", "type": "Opposite Meaning", "q": "40. OPPOSITE in meaning to 'deforestation':\nPeople should know about the consequences of deforestation which contributes to global warming.", "opts": ["A. afforestation", "B. modernization", "C. industrialization", "D. socialization"], "ans": 0, "note": "Từ trái nghĩa: deforestation (n): nạn phá rừng >< afforestation (n): sự trồng rừng."}, {"id": "u5_41", "unit": "Unit 5: Global Warming", "type": "Word Form", "q": "41. Word Form (POLLUTE): These heat-trapping _____ are known as greenhouse gases and their impact is called the greenhouse effect.", "opts": ["A. pollute", "B. pollutants", "C. pollution", "D. polluted"], "ans": 1, "note": "Cấu tạo từ: Sau 'These heat-trapping' cần danh từ đếm được số nhiều chỉ chất gây ô nhiễm → pollutants (n): các chất gây ô nhiễm."}, {"id": "u5_42", "unit": "Unit 5: Global Warming", "type": "Word Form", "q": "42. Word Form (EMIT): The conference will require reducing global CO2 _____ by 50 percent by 2030.", "opts": ["A. emit", "B. emitted", "C. emissions", "D. emitting"], "ans": 2, "note": "Cấu tạo từ: Cụm danh từ 'global CO2 emissions' (lượng khí thải CO2 toàn cầu) → emissions (n)."}];
 
 let dcSession = null;
 const savedPlayer = localStorage.getItem('yuha_dc_player') || '';
@@ -1275,449 +1174,9 @@ if ($('#dcStartAll')) $('#dcStartAll').addEventListener('click', () => {
 });
 
 
-/* ================= ĐỀ CƯƠNG LỊCH SỬ 11 & BẢNG XẾP HẠNG ================= */
-const DE_CUONG_SU11 = [{"id": "su_01", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 1. Sau cách mạng tháng Hai năm 1917, giai cấp tư sản ở nước Nga đã thành lập", "opts": ["A. Chính phủ tư sản lâm thời", "B. Chính phủ dân tộc dân chủ", "C. Chính quyền Xô viết", "D. Chính phủ dân chủ cộng hòa"], "ans": 0, "note": "Sau Cách mạng tháng Hai năm 1917, ở Nga xuất hiện cục diện hai chính quyền song song tồn tại: Chính phủ tư sản lâm thời và các Xô viết đại biểu công nhân, nông dân, binh lính."}, {"id": "su_02", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 2. Sau Cách mạng tháng Hai năm 1917, chính quyền cách mạng của quần chúng nhân dân được thiết lập ở nước Nga được gọi là", "opts": ["A. chính phủ tư sản lâm thời", "B. chính phủ dân tộc dân chủ", "C. chính quyền Xô viết", "D. chính phủ dân chủ cộng hòa"], "ans": 2, "note": "Quần chúng nhân dân (công nhân, nông dân, binh lính) đã lập ra các Xô viết — tức chính quyền Xô viết."}, {"id": "su_03", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 3. Ngay sau khi thành lập (1917), chính quyền Xô viết ở Nga do Lê-nin đứng đầu đã", "opts": ["A. ban hành “Sắc lệnh hoà bình” và “Sắc lệnh ruộng đất”.", "B. giúp đỡ các nước xã hội chủ nghĩa xây dựng đất nước.", "C. tiến hành công cuộc cải tổ toàn diện đất nước.", "D. lãnh đạo nhân dân lật đổ chế độ Nga hoàng."], "ans": 0, "note": "Đêm 25/10/1917 (lịch Nga), Đại hội Xô viết toàn Nga lần thứ II khai mạc, thành lập Chính phủ Xô viết do Lê-nin đứng đầu và thông qua “Sắc lệnh hòa bình” cùng “Sắc lệnh ruộng đất”."}, {"id": "su_04", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 4. Quốc gia nào sau đây đã thành lập nhà nước chuyên chính vô sản đầu tiên trên thế giới?", "opts": ["A. Trung Quốc.", "B. Pháp.", "C. Liên Xô.", "D. Mĩ"], "ans": 2, "note": "Cách mạng tháng Mười Nga (1917) thắng lợi dẫn tới sự ra đời của Nhà nước Xô viết (sau này là Liên Xô) — nhà nước chuyên chính vô sản đầu tiên trên thế giới."}, {"id": "su_05", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 5. Cách mạng tháng Hai năm 1917 ở Nga đã lật đổ", "opts": ["A. chế độ quân chủ chuyên chế", "B. chế độ độc tài quân sự", "C. chính phủ tư sản lâm thời.", "D. chính quyền Xô viết"], "ans": 0, "note": "Cách mạng tháng Hai năm 1917 ở Nga là cuộc cách mạng dân chủ tư sản kiểu mới, đã lật đổ chế độ quân chủ chuyên chế Nga hoàng."}, {"id": "su_06", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 6. Năm 1924, Hiến pháp đầu tiên của Liên Xô đã", "opts": ["A. hoàn thành quá trình thành lập nhà nước Liên Xô", "B. kết thúc cuộc chiến tranh bảo vệ tổ quốc.", "C. giải quyết yêu cầu hòa bình cho nhân dân", "D. giải quyết vấn đề ruộng đất cho nông dân"], "ans": 0, "note": "Tháng 1/1924, bản Hiến pháp đầu tiên của Liên Xô được thông qua, đánh dấu việc hoàn thành quá trình thành lập Nhà nước Liên bang Cộng hòa xã hội chủ nghĩa Xô viết."}, {"id": "su_07", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 7. Lãnh đạo cách mạng tháng Mười Nga năm 1917 là", "opts": ["A. Các Mác.", "B. Ăngghen.", "C. Xtalin.", "D. Lênin."], "ans": 3, "note": "V.I. Lê-nin và Đảng Bônsêvích là người trực tiếp lãnh đạo Cách mạng tháng Mười Nga năm 1917 giành thắng lợi."}, {"id": "su_08", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 8. Liên bang Cộng hoà xã hội chủ nghĩa Xô viết được thành lập trong bối cảnh lịch sử nào sau đây?", "opts": ["A. Các nước cộng hòa Xô viết phát triển không đồng đều về kinh tế.", "B. Mâu thuẫn giữa các dân tộc Nga với chế độ Nga hoàng gay gắt.", "C. Các nước cộng hòa Xô Viết có sự thống nhất về chính sách phát triển.", "D. Mâu thuẫn giữa nước Nga với các nước cộng hòa Xô viết gay gắt."], "ans": 0, "note": "Đến năm 1922, các nước cộng hòa Xô viết có sự phát triển không đồng đều về kinh tế, văn hóa, chính trị (Nga có nền công nghiệp tương đối phát triển, các nước khác còn nông nghiệp lạc hậu)."}, {"id": "su_09", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 9. Đặc điểm nổi bật của tình hình nước Nga sau cách mạng tháng Hai năm 1917 là", "opts": ["A. hai chính quyền song song tồn tại.", "B. Nhân dân lên nắm chính quyền.", "C. ba chính quyền tồn tại đồng thời.", "D. giai cấp tư sản nắm chính quyền."], "ans": 0, "note": "Đặc điểm độc đáo nhất của nước Nga sau Cách mạng tháng Hai 1917 là cục diện hai chính quyền song song tồn tại (Chính phủ tư sản lâm thời và Xô viết)."}, {"id": "su_10", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 10. Mục tiêu của việc thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết là", "opts": ["A. chống lại sự tấn công của 14 nước đế quốc.", "B. thực hiện hiệu quả chính sách kinh tế mới.", "C. hợp tác, giúp đỡ lẫn nhau để cùng phát triển.", "D. chống lại cuộc tấn công của phát xít Đức."], "ans": 2, "note": "Các nước cộng hòa Xô viết cần liên minh, hợp tác, giúp đỡ lẫn nhau về mọi mặt để cùng phát triển kinh tế, văn hóa và bảo vệ đất nước."}, {"id": "su_11", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 11. Cách mạng tháng Mười Nga năm 1917 đã", "opts": ["A. lật đổ được Chính phủ tư sản lâm thời.", "B. lật đổ được chế độ quân chủ chuyên chế.", "C. đưa nước Nga ra khỏi cuộc Chiến tranh thế giới.", "D. giải phóng các dân tộc khỏi chế độ tư bản chủ nghĩa."], "ans": 0, "note": "Cách mạng tháng Mười Nga 1917 đã lật đổ Chính phủ tư sản lâm thời, thiết lập chính quyền Xô viết trên toàn nước Nga."}, {"id": "su_12", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 12. Thắng lợi nào sau đây dẫn đến sự ra đời của Nhà nước xã hội chủ nghĩa đầu tiên trên thế giới?", "opts": ["A. Cách mạng tháng Hai (1917) ở Nga.", "B. Cách mạng tháng Mười Nga (1917).", "C. Cách mạng Nga năm 1905 - 1907.", "D. Công xã Pa-ri năm 1871 ở Pháp."], "ans": 1, "note": "Cách mạng tháng Mười Nga năm 1917 thắng lợi đã khai sinh ra Nhà nước xã hội chủ nghĩa đầu tiên trên thế giới."}, {"id": "su_13", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 13. Nhận xét nào sau đây là đúng về tình hình kinh tế - xã hội các nước Đông Âu từ năm 1950 đến nửa đầu những năm 70 của thế kỉ XX?", "opts": ["A. Phát triển, đạt nhiều thành tựu", "B. Khủng hoảng trầm trọng", "C. Phát triển xen lẫn suy thoái", "D. Phát triển thần kì"], "ans": 0, "note": "Từ năm 1950 đến nửa đầu những năm 70 của thế kỉ XX, với sự giúp đỡ của Liên Xô và nỗ lực của bản thân, các nước Đông Âu phát triển và đạt được nhiều thành tựu quan trọng."}, {"id": "su_14", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 14. Quốc gia nào sau đây ở châu Á chọn con đường phát triển lên chủ nghĩa xã hội?", "opts": ["A. Trung Quốc.", "B. Nhật Bản.", "C. Thái Lan.", "D. Hàn Quốc."], "ans": 0, "note": "Năm 1949, nước Cộng hòa Nhân dân Trung Hoa thành lập, lựa chọn con đường đi lên chủ nghĩa xã hội."}, {"id": "su_15", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 15. Quốc gia nào sau đây ở khu vực Đông Nam Á chọn con đường phát triển lên chủ nghĩa xã hội?", "opts": ["A. Việt Nam.", "B. Inđônêxia.", "C. Thái Lan.", "D. Philíppin."], "ans": 0, "note": "Ở Đông Nam Á, Việt Nam (và Lào) đã lựa chọn con đường phát triển lên chủ nghĩa xã hội."}, {"id": "su_16", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 16. Quốc gia nào sau đây ở Mĩ la tinh chọn con đường phát triển lên chủ nghĩa xã hội?", "opts": ["A. Cuba.", "B. Braxin.", "C. Áchentina.", "D. Mêhicô."], "ans": 0, "note": "Sau thắng lợi của Cách mạng Cuba (1/1/1959), từ năm 1961 Cuba bước vào thời kì xây dựng chủ nghĩa xã hội."}, {"id": "su_17", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 17. Chính sách đối ngoại của Trung Quốc từ những năm 80 của thế kỉ XX là", "opts": ["A. thiết lập quan hệ đối tác chiến lược với tất cả các quốc gia", "B. thực hiện chính sách cấm vận đối với khu vực Đông Nam Á.", "C. đa dạng hóa, đa phương hóa trong quan hệ với các nước.", "D. bắt tay với Mĩ chống lại Liên Xô và các nước Tây Âu."], "ans": 2, "note": "Từ những năm 80 của thế kỉ XX, Trung Quốc điều chỉnh chính sách đối ngoại theo hướng đa dạng hóa, đa phương hóa quan hệ quốc tế để phục vụ công cuộc hiện đại hóa."}, {"id": "su_18", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 18. Mục tiêu chủ yếu của công cuộc cải cách, mở cửa ở Trung Quốc (1978) là", "opts": ["A. đưa Trung Quốc thành quốc gia giàu mạnh, dân chủ, văn minh.", "B. mở rộng quan hệ hợp tác toàn diện với các nước tư bản phát triển.", "C. hoàn thành triệt để cuộc cách mạng dân tộc dân chủ nhân dân.", "D. phát triển kinh tế xã hội chủ nghĩa do Nhà nước nắm độc quyền."], "ans": 0, "note": "Đường lối cải cách, mở cửa (12/1978) nhằm biến Trung Quốc thành quốc gia xã hội chủ nghĩa giàu mạnh, dân chủ và văn minh."}, {"id": "su_19", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 19. Trước chiến tranh thế giới II, quốc gia duy nhất đi theo con đường xã hội chủ nghĩa là", "opts": ["A. Lào.", "B. Trung Quốc.", "C. Liên Xô.", "D. Việt Nam."], "ans": 2, "note": "Trước Chiến tranh thế giới thứ hai, Liên Xô là quốc gia duy nhất trên thế giới đi theo con đường xã hội chủ nghĩa."}, {"id": "su_20", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 20. Năm 1948, ở châu Á, quốc gia nào sau đây đi lên xây dựng chủ nghĩa xã hội?", "opts": ["A. Triều Tiên.", "B. Cu Ba.", "C. Việt Nam.", "D. Lào."], "ans": 0, "note": "Tháng 9/1948, nước Cộng hòa Dân chủ Nhân dân Triều Tiên được thành lập, đi lên xây dựng chủ nghĩa xã hội."}, {"id": "su_21", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 21. Trong công cuộc cải cách, mở cửa (12/1978), Trung Quốc xác định lấy phát triển lĩnh vực nào làm trung tâm?", "opts": ["A. kinh tế", "B. chính trị", "C. quân sự", "D. văn hóa"], "ans": 0, "note": "Đường lối cải cách, mở cửa năm 1978 của Trung Quốc chủ trương lấy phát triển kinh tế làm trung tâm."}, {"id": "su_22", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 22. Trong 30 năm thực hiện đường lối cải cách (1978 - 2008), Trung Quốc đã đạt được thành tựu nào sau đây về kinh tế?", "opts": ["A. Là quốc gia thứ ba thế giới có tàu và người bay vào vũ trụ", "B. Thiết lập được quan hệ đối ngoại với hầu hết các quốc gia", "C. Là cường quốc xuất khẩu vũ khí và trang thiết bị quân sự", "D. Là quốc gia có tốc độ phát triển kinh tế nhanh nhất thế giới."], "ans": 3, "note": "Trong 30 năm cải cách (1978 - 2008), tốc độ tăng trưởng GDP của Trung Quốc đạt mức cao nhất thế giới (bình quân gần 10%/năm)."}, {"id": "su_23", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 23. Sự ra đời của quốc gia nào sau đây đã mở rộng không gian địa lý của chủ nghĩa xã hội sang khu vực Mĩ Latinh?", "opts": ["A. Thái Lan.", "B. Cuba.", "C. Ấn Độ.", "D. Iran."], "ans": 1, "note": "Thắng lợi của cách mạng Cuba (1959) và việc Cuba đi lên chủ nghĩa xã hội (1961) đã mở rộng không gian địa lí của chủ nghĩa xã hội sang khu vực Mĩ Latinh."}, {"id": "su_24", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 24. Năm 2010, ở châu Á, quốc gia nào sau đây có quy mô kinh tế lớn thứ hai thế giới?", "opts": ["A. Trung Quốc.", "B. Ấn Độ.", "C. Anh.", "D. Pháp."], "ans": 0, "note": "Năm 2010, kinh tế Trung Quốc vượt qua Nhật Bản, vươn lên đứng thứ hai thế giới (sau Mĩ)."}, {"id": "su_25", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 25. Nguyên nhân khách quan dẫn đến sự sụp đổ chủ nghĩa xã hội ở Liên Xô và Đông Âu là", "opts": ["A. đường lối lãnh đạo chủ quan, duy ý chí.", "B. chưa khai thác tốt thành tựu khoa học kĩ thuật.", "C. công cuộc cải tổ đất nước có nhiều sai lầm.", "D. sự chống phá quyết liệt của các thế lực thù địch."], "ans": 3, "note": "Sự chống phá quyết liệt của các thế lực thù địch trong và ngoài nước (diễn biến hòa bình) là nguyên nhân khách quan dẫn tới sự sụp đổ của CNXH ở Liên Xô và Đông Âu."}, {"id": "su_26", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 26. Một trong những nguyên nhân chủ quan dẫn đến sự sụp đổ của chế độ xã hội chủ nghĩa ở Liên Xô và Đông Âu là", "opts": ["A. sự chống phá của các thế lực thù địch.", "B. đường lối lãnh đạo chủ quan, duy ý chí.", "C. không chịu tiến hành cải tổ đất nước", "D. niềm tin của các tầng lớp nhân dân suy giảm"], "ans": 1, "note": "Đường lối lãnh đạo mang tính chủ quan, duy ý chí; cơ chế tập trung quan liêu bao cấp làm cho sản xuất trì trệ là nguyên nhân chủ quan quan trọng dẫn đến sự sụp đổ."}, {"id": "su_27", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 27. Về chính trị, công cuộc cải cách mở cửa của Trung Quốc (1978) đạt được thành tựu nổi bật sau đây?", "opts": ["A. Xây dựng được hệ thống lí luận chủ nghĩa xã hội đặc sắc Trung Quốc.", "B. Duy trì được tốc độ tăng trưởng kinh tế cao liên tục trong nhiều năm", "C. Đời sống các tầng lớp nhân dân ngày càng được cải thiện và nâng cao.", "D. Trở thành cường quốc về xuất khẩu vũ khí và trong thiết bị quân sự"], "ans": 0, "note": "Về chính trị - tư tưởng, Trung Quốc đã xây dựng được hệ thống lí luận về chủ nghĩa xã hội đặc sắc Trung Quốc (các đáp án B, C thuộc về kinh tế - xã hội)."}, {"id": "su_28", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 28. Một trong những khó khăn của Cuba trong công cuộc xây dựng chủ nghĩa xã hội từ 1991 đến nay là", "opts": ["A. lệnh cấm vận kéo dài của Mĩ và phương Tây.", "B. sự chống phá quyết liệt của các thế lực thù địch.", "C. mô hình kinh tế tập trung bao cấp kém hiệu quả.", "D. mâu thuẫn sắc tộc, tôn giáo không thể điều hòa"], "ans": 0, "note": "Từ năm 1991 đến nay, sau khi hệ thống XHCN ở Liên Xô và Đông Âu tan rã, Cuba gặp nhiều khó khăn đặc biệt là lệnh bao vây, cấm vận kéo dài của Mĩ."}, {"id": "su_29", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 29. Năm 1999, Trung Quốc đã thu hồi chủ quyền đối với vùng lãnh thổ nào sau đây?", "opts": ["A. Ma Cao.", "B. Thượng Hải.", "C. Đài Loan.", "D. Hồng Kông."], "ans": 0, "note": "Trung Quốc thu hồi chủ quyền đối với Hồng Kông năm 1997 (từ Anh) và Ma Cao năm 1999 (từ Bồ Đào Nha)."}, {"id": "su_30", "kind": "mcq", "part": "Phần I: Trắc nghiệm nhiều lựa chọn", "q": "Câu 30. Miền Bắc Việt Nam tiến lên xây dựng chủ nghĩa xã hội sau thắng lợi của", "opts": ["A. cuộc kháng chiến chống thực dân Pháp năm 1954.", "B. Hiệp định Pari về Việt Nam được kí kết năm 1973.", "C. cuộc kháng chiến chống Mĩ và tay sai năm 1975.", "D. quá trình thống nhất hai miền Nam - Bắc năm 1976."], "ans": 0, "note": "Sau thắng lợi của cuộc kháng chiến chống thực dân Pháp năm 1954 (Hiệp định Giơnevơ), miền Bắc được hoàn toàn giải phóng và bước vào thời kì quá độ lên chủ nghĩa xã hội."}, {"id": "su_tf_01", "kind": "tf", "part": "Phần II: Trắc nghiệm Đúng / Sai", "q": "Câu 1. Đọc đoạn tư liệu sau đây:\n“Đến năm 1922, nước Nga Xô viết và các nước cộng hòa Xô viết đồng minh có sự phát triển không đồng đều về kinh tế, văn hóa, chính trị. Trong khi Nga là nước có nền kinh tế công nghiệp tương đối phát triển (nhờ thực hiện chính sách Kinh tế mới), các nước khác vẫn trong tình trạng nông nghiệp lạc hậu. Các nước cộng hòa Xô viết cũng chưa có sự thống nhất về các chính sách phát triển kinh tế, văn hóa, giáo dục,... Điều đó đặt ra yêu cầu phải hợp tác, giúp đỡ lẫn nhau để cùng phát triển”\n(Sách giáo khoa Lịch sử 11, Bộ Cánh diều, tr.21)", "stmts": [{"label": "a", "text": "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết được thành lập năm 1922 trong bối cảnh kinh tế nước Nga và các nước Xô viết khác có sự phát triển tương đối đồng đều", "ans": false, "note": "SAI — Tư liệu nêu rõ đến năm 1922, nước Nga và các nước cộng hòa Xô viết đồng minh có sự phát triển “không đồng đều” về kinh tế, văn hóa, chính trị."}, {"label": "b", "text": "Một trong những nguyên nhân thúc đẩy sự thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết là do nhu cầu hợp tác, giúp đỡ nhau để cùng phát triển", "ans": true, "note": "ĐÚNG — Sự chênh lệch phát triển và thiếu thống nhất chính sách đặt ra yêu cầu các nước phải hợp tác, giúp đỡ lẫn nhau để cùng phát triển."}, {"label": "c", "text": "Trước khi thành lập Liên bang Xô viết, các nước cộng hòa Xô viết đã có sự thống nhất bước đầu về các chính sách phát triển", "ans": false, "note": "SAI — Trước khi thành lập Liên bang Xô viết, các nước cộng hòa Xô viết “chưa có sự thống nhất” về các chính sách phát triển kinh tế, văn hóa, giáo dục."}, {"label": "d", "text": "Năm 1922, kinh tế nước Nga phát triển là do thực hiện chính sách Kinh tế mới do Lê - nin đề xướng", "ans": true, "note": "ĐÚNG — Nước Nga có nền kinh tế công nghiệp tương đối phát triển nhờ thực hiện Chính sách kinh tế mới (NEP) do Lê-nin đề xướng từ năm 1921."}]}, {"id": "su_tf_02", "kind": "tf", "part": "Phần II: Trắc nghiệm Đúng / Sai", "q": "Câu 2. Đọc đoạn tư liệu sau đây:\n“Liên Xô, nhà nước chuyên chính vô sản đầu tiên, đã tỏ ra có sức mạnh phi thường. Ngay từ khi mới thành lập, Liên Xô chẳng những đập tan được bọn phản cách mạng trong nước, mà còn đánh thắng cuộc can thiệp vũ trang của 14 nước đế quốc, chưa đầy 30 năm sau lại đánh thắng hoàn toàn bọn phát xít Đức - Ý - Nhật, chẳng những bảo vệ được Nhà nước Xô viết mình mà còn góp phần to lớn giải phóng nhiều nước khác, cứu cả loài người khỏi ách nô lệ của chủ nghĩa phát xít”\n(Sách giáo khoa Lịch sử 11, Bộ Cánh diều, tr.22)", "stmts": [{"label": "a", "text": "Liên Xô là nhà nước chuyên chính vô sản đầu tiên trên thế giới được thành lập sau Cách mạng tháng Hai năm 1917.", "ans": false, "note": "SAI — Nhà nước chuyên chính vô sản đầu tiên ra đời sau thắng lợi của Cách mạng tháng Mười Nga năm 1917 (không phải Cách mạng tháng Hai)."}, {"label": "b", "text": "Ngay sau khi thành lập, Liên Xô đã phải đối mặt với sự chống phá của bọn phản cách mạng trong nước và sự can thiệp của các nước đế quốc.", "ans": true, "note": "ĐÚNG — Ngay từ khi mới thành lập, Nhà nước Xô viết phải chiến đấu chống lại thù trong (phản cách mạng) và giặc ngoài (can thiệp vũ trang của 14 nước đế quốc)."}, {"label": "c", "text": "Trong Chiến tranh thế giới thứ hai, Liên Xô đóng vai trò quyết định trong việc tiêu diệt chủ nghĩa phát xít, góp phần giải phóng nhiều quốc gia.", "ans": true, "note": "ĐÚNG — Liên Xô giữ vai trò trụ cột, quyết định trong việc đánh thắng hoàn toàn phát xít Đức - Ý - Nhật và cứu loài người khỏi thảm họa phát xít."}, {"label": "d", "text": "Sức mạnh của Liên Xô chỉ thể hiện ở khả năng bảo vệ vững chắc biên giới quốc gia trước các thế lực thù địch bên ngoài.", "ans": false, "note": "SAI — Liên Xô không chỉ bảo vệ được mình mà còn đập tan phản cách mạng bên trong và góp phần to lớn giải phóng nhiều nước khác trên thế giới."}]}];
-
-let suSession = null;
-if ($('#suPlayer')) $('#suPlayer').value = localStorage.getItem('yuha_dc_player') || '';
-
-function getSuLeaderboardRecords() {
-  const localRecords = JSON.parse(localStorage.getItem('yuha_su_lb') || '[]');
-  const remoteRecords = store
-    .filter(w => w.cat === SU_LB_CAT)
-    .map(w => {
-      let meta = {};
-      try { meta = JSON.parse(w.ex || '{}'); } catch {}
-      return {
-        id: w.id,
-        name: w.word || 'Ẩn danh',
-        score: Number(meta.score) || 0,
-        total: Number(meta.total) || 1,
-        pct: Number(meta.pct) || 0,
-        sec: Number(meta.sec) || 0,
-        scope: meta.scope || 'ALL',
-        ts: Number(w.ts) || 0
-      };
-    });
-  const map = new Map();
-  [...localRecords, ...remoteRecords].forEach(r => {
-    const k = r.id || (r.name + '_' + r.ts);
-    map.set(k, r);
-  });
-  return [...map.values()];
-}
-
-async function saveSuLeaderboardRecord(rec) {
-  const localRecords = JSON.parse(localStorage.getItem('yuha_su_lb') || '[]');
-  localRecords.push(rec);
-  localStorage.setItem('yuha_su_lb', JSON.stringify(localRecords.slice(-200)));
-
-  try {
-    await api('', {
-      method: 'POST',
-      headers: { Prefer: 'return=minimal' },
-      body: JSON.stringify({
-        id: rec.id,
-        cat: SU_LB_CAT,
-        word: rec.name,
-        en: rec.scope,
-        vi: rec.score + '/' + rec.total + ' (' + rec.pct + '%)',
-        ex: JSON.stringify({ score: rec.score, total: rec.total, pct: rec.pct, sec: rec.sec, scope: rec.scope }),
-        ts: rec.ts
-      })
-    });
-    await load();
-  } catch (err) {
-    console.warn('Lưu bảng xếp hạng Sử 11 lên Supabase chưa thành công, đã lưu trên trình duyệt:', err);
-    renderSuLeaderboard();
-  }
-}
-
-function renderSuLeaderboard() {
-  const box = $('#suLeaderboard');
-  if (!box) return;
-  const filterScope = $('#suLbFilter') ? $('#suLbFilter').value : 'ALL';
-  let records = getSuLeaderboardRecords();
-  if (filterScope !== 'ALL') {
-    records = records.filter(r => r.scope === filterScope);
-  }
-  records.sort((a, b) => (b.pct - a.pct) || (b.score - a.score) || (a.sec - b.sec) || (b.ts - a.ts));
-
-  box.replaceChildren();
-  if (!records.length) {
-    box.append(h('p', 'empty', 'Chưa có lượt làm bài Sử 11 nào. Nhập tên và bấm “Bắt đầu làm bài” để lên bảng xếp hạng!'));
-    return;
-  }
-
-  const table = h('table', 'lb-table');
-  const thead = document.createElement('thead');
-  const trH = document.createElement('tr');
-  ['Hạng', 'Tên học sinh', 'Điểm (ý)', 'Tỷ lệ', 'Thời gian', 'Phạm vi'].forEach(txt => trH.append(h('th', null, txt)));
-  thead.append(trH);
-  table.append(thead);
-
-  const tbody = document.createElement('tbody');
-  records.slice(0, 30).forEach((r, idx) => {
-    const tr = document.createElement('tr');
-    const tdRank = document.createElement('td');
-    const badge = h('span', 'rank-badge' + (idx < 3 ? ' rank-' + (idx + 1) : ''), String(idx + 1));
-    tdRank.append(badge);
-
-    const scopeLabel = r.scope === 'ALL' ? 'Toàn bộ Sử 11' : (r.scope.includes('Đúng / Sai') ? 'Phần II (Đ/S)' : 'Phần I (TN)');
-    tr.append(
-      tdRank,
-      h('td', null, r.name),
-      h('td', null, r.score + '/' + r.total),
-      h('td', null, r.pct + '%'),
-      h('td', null, formatDuration(r.sec)),
-      h('td', null, scopeLabel)
-    );
-    tbody.append(tr);
-  });
-  table.append(tbody);
-  box.append(table);
-}
-
-if ($('#suLbFilter')) $('#suLbFilter').addEventListener('change', renderSuLeaderboard);
-if ($('#suLbExport')) $('#suLbExport').addEventListener('click', () => {
-  const recs = getSuLeaderboardRecords();
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(recs, null, 2)], { type: 'application/json' }));
-  a.download = 'bang-xep-hang-su11.json';
-  a.click();
-});
-
-function calcSuMaxPoints(items) {
-  return items.reduce((sum, it) => sum + (it.kind === 'tf' ? it.stmts.length : 1), 0);
-}
-
-function startSuQuiz(customPool, customScopeLabel) {
-  const nameInput = $('#suPlayer');
-  const playerName = (nameInput.value || '').trim();
-  if (!playerName) {
-    msg('Vui lòng nhập tên người làm quiz trước khi bắt đầu!');
-    nameInput.focus();
-    return;
-  }
-  msg('');
-  localStorage.setItem('yuha_dc_player', playerName);
-  if ($('#dcPlayer')) $('#dcPlayer').value = playerName;
-
-  const partVal = $('#suPart').value;
-  const orderVal = $('#suOrder').value;
-  const countVal = Math.max(1, Math.min(32, parseInt($('#suNum').value, 10) || 32));
-  $('#suNum').value = countVal;
-
-  let pool = customPool || DE_CUONG_SU11.filter(item =>
-    (partVal === 'ALL' || item.part === partVal)
-  );
-
-  if (!pool.length) {
-    msg('Không có câu hỏi nào khớp với bộ lọc đã chọn.');
-    return;
-  }
-
-  if (!customPool) {
-    pool = orderVal === 'shuffle' ? shuffle(pool) : pool.slice();
-    pool = pool.slice(0, Math.min(countVal, pool.length));
-  }
-
-  suSession = {
-    player: playerName,
-    scope: customScopeLabel || partVal,
-    items: pool,
-    idx: 0,
-    score: 0,
-    maxScore: calcSuMaxPoints(pool),
-    answered: false,
-    wrongItems: [],
-    startTime: Date.now()
-  };
-  renderSuQuestion();
-}
-
-function renderSuQuestion() {
-  const box = $('#suBox');
-  box.replaceChildren();
-  if (!suSession) {
-    setQuizFocus(false);
-    return;
-  }
-  setQuizFocus(true);
-
-  const s = suSession;
-  if (s.idx >= s.items.length) {
-    const elapsedSec = Math.max(1, Math.round((Date.now() - s.startTime) / 1000));
-    const pct = Math.round((s.score / Math.max(1, s.maxScore)) * 100);
-
-    const rec = {
-      id: 'sulb_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
-      name: s.player,
-      score: s.score,
-      total: s.maxScore,
-      pct: pct,
-      sec: elapsedSec,
-      scope: s.scope,
-      ts: Date.now()
-    };
-    saveSuLeaderboardRecord(rec);
-
-    const card = h('div', 'card');
-    card.append(
-      h('span', 'badge', 'Hoàn thành Đề cương Lịch sử 11'),
-      h('div', 'qprompt', 'Chúc mừng ' + s.player + '! Điểm: ' + s.score + ' / ' + s.maxScore + ' ý (' + pct + '%)'),
-      h('div', 'en', 'Thời gian làm bài: ' + formatDuration(elapsedSec) + ' · Kết quả đã lưu vào Bảng xếp hạng.')
-    );
-
-    const actions = h('div', 'qfoot');
-    const retryBtn = h('button', 'btn te', '🔄 Làm lượt mới');
-    retryBtn.type = 'button';
-    retryBtn.onclick = () => startSuQuiz();
-    actions.append(retryBtn);
-
-    if (s.wrongItems.length > 0) {
-      const retryWrongBtn = h('button', 'btn', '⚡ Làm lại ' + s.wrongItems.length + ' câu chưa đúng hết');
-      retryWrongBtn.type = 'button';
-      retryWrongBtn.onclick = () => startSuQuiz(shuffle(s.wrongItems), s.scope);
-      actions.append(retryWrongBtn);
-    }
-
-    const backBtn = h('button', 'btn sec', '🏆 Xem Bảng xếp hạng & Menu');
-    backBtn.type = 'button';
-    backBtn.onclick = () => {
-      suSession = null;
-      box.replaceChildren();
-      setQuizFocus(false);
-      renderSuLeaderboard();
-    };
-    actions.append(backBtn);
-
-    card.append(actions);
-    box.append(card);
-    return;
-  }
-
-  s.answered = false;
-  const bar = h('div', 'quiz-focus-bar');
-  bar.append(h('span', 'quiz-focus-title', '🏛️ Đề Cương Lịch Sử 11 — Chế độ làm bài tập trung'));
-  const exitBtn = h('button', 'lnk dg', '✕ Thoát bài làm');
-  exitBtn.type = 'button';
-  exitBtn.onclick = () => {
-    suSession = null;
-    box.replaceChildren();
-    setQuizFocus(false);
-  };
-  bar.append(exitBtn);
-  box.append(bar);
-
-  const item = s.items[s.idx];
-  const card = h('div', 'card');
-
-  const prog = h('div', 'prog-bar');
-  const fill = h('div', 'prog-fill');
-  fill.style.width = Math.round(((s.idx) / s.items.length) * 100) + '%';
-  prog.append(fill);
-
-  const meta = h('div', 'qmeta');
-  meta.append(
-    h('span', null, 'Thí sinh: ' + s.player + ' · Câu ' + (s.idx + 1) + '/' + s.items.length),
-    h('span', null, 'Điểm: ' + s.score + '/' + s.maxScore)
-  );
-
-  const tags = h('div', 'top');
-  tags.append(h('span', 'badge', 'Lịch sử 11'), h('span', 'badge', item.part));
-
-  card.append(prog, meta, tags, formatPromptNode('qprompt', item.q));
-
-  if (item.kind === 'tf') {
-    const choices = new Array(item.stmts.length).fill(null);
-    const table = h('table', 'tf-table');
-    const thead = document.createElement('thead');
-    const trH = document.createElement('tr');
-    trH.append(
-      h('th', null, 'Nội dung nhận định (Tích Đúng hoặc Sai ở 2 cột bên phải)'),
-      h('th', 'tf-col', 'Đúng'),
-      h('th', 'tf-col', 'Sai')
-    );
-    thead.append(trH);
-    table.append(thead);
-
-    const tbody = document.createElement('tbody');
-    const rowEls = [];
-    const btnPairs = [];
-
-    item.stmts.forEach((st, idx) => {
-      const tr = document.createElement('tr');
-      const tdText = document.createElement('td');
-      const lblBold = document.createElement('strong');
-      lblBold.textContent = st.label + ') ';
-      tdText.append(lblBold, document.createTextNode(st.text));
-
-      const tdTrue = h('td', 'tf-cell');
-      const btnTrue = h('button', 'tf-chk', 'Đ');
-      btnTrue.type = 'button';
-      btnTrue.title = 'Chọn Đúng';
-
-      const tdFalse = h('td', 'tf-cell');
-      const btnFalse = h('button', 'tf-chk', 'S');
-      btnFalse.type = 'button';
-      btnFalse.title = 'Chọn Sai';
-
-      const pick = (val) => {
-        if (s.answered) return;
-        playQuizFx('tap');
-        choices[idx] = val;
-        btnTrue.classList.toggle('picked', val === true);
-        btnTrue.textContent = val === true ? '✓' : 'Đ';
-        btnFalse.classList.toggle('picked', val === false);
-        btnFalse.textContent = val === false ? '✓' : 'S';
-        checkBtn.disabled = choices.some(c => c === null);
-      };
-
-      btnTrue.onclick = () => pick(true);
-      btnFalse.onclick = () => pick(false);
-
-      tdTrue.append(btnTrue);
-      tdFalse.append(btnFalse);
-      tr.append(tdText, tdTrue, tdFalse);
-      tbody.append(tr);
-
-      rowEls.push(tr);
-      btnPairs.push({ btnTrue, btnFalse });
-    });
-
-    table.append(tbody);
-    card.append(table);
-
-    const foot = h('div', 'qfoot');
-    const hint = h('span', 'en', 'Tích đủ cả ' + item.stmts.length + ' ý (a, b, c, d) để kiểm tra đáp án.');
-    const checkBtn = h('button', 'btn te', '✔ Kiểm tra đáp án');
-    checkBtn.type = 'button';
-    checkBtn.disabled = true;
-
-    checkBtn.onclick = () => {
-      if (s.answered || choices.some(c => c === null)) return;
-      s.answered = true;
-
-      let rightCount = 0;
-      const expList = h('div', 'tf-explain-list');
-
-      item.stmts.forEach((st, idx) => {
-        const userVal = choices[idx];
-        const correctVal = st.ans;
-        const ok = userVal === correctVal;
-        if (ok) rightCount++;
-
-        const { btnTrue, btnFalse } = btnPairs[idx];
-        btnTrue.disabled = true;
-        btnFalse.disabled = true;
-        btnTrue.classList.remove('picked');
-        btnFalse.classList.remove('picked');
-
-        if (correctVal === true) {
-          btnTrue.classList.add('ok');
-          btnTrue.textContent = '✓';
-        } else {
-          btnFalse.classList.add('ok');
-          btnFalse.textContent = '✓';
-        }
-
-        if (!ok) {
-          if (userVal === true) {
-            btnTrue.classList.add('no');
-            btnTrue.textContent = '✕';
-          } else {
-            btnFalse.classList.add('no');
-            btnFalse.textContent = '✕';
-          }
-          rowEls[idx].classList.add('tf-row-no');
-        } else {
-          rowEls[idx].classList.add('tf-row-ok');
-        }
-
-        const expItem = h('div', 'tf-explain-item ' + (ok ? 'ok' : 'no'));
-        const headB = document.createElement('strong');
-        headB.textContent = (ok ? '✅ Ý ' : '❌ Ý ') + st.label + ': ';
-        expItem.append(headB, document.createTextNode(st.note || (correctVal ? 'Đúng' : 'Sai')));
-        expList.append(expItem);
-      });
-
-      s.score += rightCount;
-      if (rightCount < item.stmts.length) {
-        s.wrongItems.push(item);
-      }
-      playQuizFx(rightCount === item.stmts.length ? 'ok' : 'no');
-
-      card.append(expList);
-
-      foot.replaceChildren();
-      foot.append(
-        h('span', 'vi', 'Đúng ' + rightCount + '/' + item.stmts.length + ' ý!')
-      );
-      const next = h('button', 'btn te', s.idx + 1 < s.items.length ? 'Câu tiếp theo →' : 'Nộp bài & Xem xếp hạng');
-      next.type = 'button';
-      next.onclick = () => { s.idx++; renderSuQuestion(); };
-      foot.append(next);
-    };
-
-    foot.append(hint, checkBtn);
-    card.append(foot);
-  } else {
-    const opts = h('div', 'opts');
-    const letters4 = ['A', 'B', 'C', 'D'];
-    item.opts.forEach((optText, optIdx) => {
-      const btn = h('button', 'opt c4-' + (optIdx % 4), optText);
-      btn.type = 'button';
-      btn.dataset.key = letters4[optIdx] || '';
-      btn.onpointerdown = () => { if (!s.answered) playQuizFx('tap'); };
-      btn.onclick = () => {
-        if (s.answered) return;
-        s.answered = true;
-        const isRight = optIdx === item.ans;
-        if (isRight) s.score++;
-        else s.wrongItems.push(item);
-        playQuizFx(isRight ? 'ok' : 'no');
-        btn.blur();
-        opts.querySelectorAll('button').forEach((b, idx) => {
-          b.disabled = true;
-          b.blur();
-          b.classList.remove('no', 'ok', 'dimmed');
-          if (idx === item.ans) b.classList.add('ok');
-          else if (b === btn) b.classList.add('no');
-          else b.classList.add('dimmed');
-        });
-
-        if (item.note) {
-          card.append(formatPromptNode('qnote', '💡 Giải thích: ' + item.note));
-        }
-        const foot = h('div', 'qfoot');
-        foot.append(h('span', 'vi', isRight ? '✅ Chính xác!' : '❌ Chưa đúng — Đáp án: ' + item.opts[item.ans]));
-        const next = h('button', 'btn te', s.idx + 1 < s.items.length ? 'Câu tiếp theo →' : 'Nộp bài & Xem xếp hạng');
-        next.type = 'button';
-        next.onclick = () => { s.idx++; renderSuQuestion(); };
-        foot.append(next);
-        card.append(foot);
-      };
-      opts.append(btn);
-    });
-    card.append(opts);
-  }
-
-  box.append(card);
-}
-
-if ($('#suStart')) $('#suStart').addEventListener('click', () => startSuQuiz());
-if ($('#suStartAll')) $('#suStartAll').addEventListener('click', () => {
-  $('#suPart').value = 'ALL';
-  $('#suOrder').value = 'seq';
-  $('#suNum').value = DE_CUONG_SU11.length;
-  startSuQuiz(DE_CUONG_SU11.slice(), 'ALL');
-});
-
 syncCats();
 renderList();
 renderDcLeaderboard();
-renderSuLeaderboard();
 load();
 setInterval(load,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
